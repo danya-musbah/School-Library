@@ -1,0 +1,19 @@
+{
+  "name": "libyan-school-digital-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "scan": "node scripts/scan-books.mjs",
+    "validate": "node scripts/validate-catalog.mjs",
+    "extract-text": "node scripts/extract-pdf-text.mjs",
+    "build-search": "node scripts/build-search.mjs",
+    "generate-covers": "node scripts/generate-covers.mjs",
+    "build": "node scripts/copy-pdfjs.mjs && node scripts/validate-catalog.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.68",
+    "pdfjs-dist": "4.10.38"
+  }
+}
