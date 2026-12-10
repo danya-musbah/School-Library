@@ -7,6 +7,7 @@
     "dev": "node scripts/serve.mjs",
     "scan": "node scripts/scan-books.mjs",
     "validate": "node scripts/validate-catalog.mjs",
+    "verify-files": "node scripts/verify-file-access.mjs",
     "extract-text": "node scripts/extract-pdf-text.mjs",
     "build-search": "node scripts/build-search.mjs",
     "generate-covers": "node scripts/generate-covers.mjs",

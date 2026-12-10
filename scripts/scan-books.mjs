@@ -19,7 +19,12 @@ const subjects = [
 ];
 
 async function walk(dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
+  let entries;
+  try { entries = await readdir(dir, { withFileTypes: true }); }
+  catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
   const files = [];
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
@@ -51,16 +56,43 @@ async function metadata(file) {
   const { size } = await stat(file);
   const partName = title.match(/الجزء\s+(الأول|الثاني|1|2)/)?.[1];
   const part = partName === "الأول" || partName === "1" ? 1 : partName === "الثاني" || partName === "2" ? 2 : null;
-  return { id, title, filename, subject, stage, grade, semester, part, type, edition: null, year, pdf: relative, cover: `covers/${id}.webp`, size, keywords: subject ? [subject] : [], description: "" };
+  return { id, title, filename, subject, stage, grade, semester, part, type, edition: null, year, pdf: relative, cover: `covers/${id}.webp`, size, keywords: subject ? [subject] : [], description: "", fileSource: "local", fileStatus: "unverified" };
 }
 
 await mkdir(output, { recursive: true });
+let existingBooks = [];
+try { existingBooks = JSON.parse(await readFile(path.join(output, "library.json"), "utf8")).books || []; }
+catch (error) { if (error.code !== "ENOENT") throw error; }
 const files = (await walk(curriculum)).sort((a, b) => a.localeCompare(b, "ar"));
 const books = await Promise.all(files.map(metadata));
 let overrides = {};
 try { overrides = JSON.parse(await readFile(overridesPath, "utf8")); }
 catch (error) { if (error.code !== "ENOENT") throw error; }
-const curated = books.map((book) => ({ ...book, ...overrides[book.id], id: book.id, pdf: book.pdf, filename: book.filename, cover: book.cover, size: book.size }));
+const existingById = new Map(existingBooks.map((book) => [book.id, book]));
+const scannedIds = new Set(books.map((book) => book.id));
+const scanned = books.map((book) => ({
+  ...book,
+  ...existingById.get(book.id),
+  ...overrides[book.id],
+  id: book.id,
+  pdf: book.pdf,
+  filename: book.filename,
+  cover: book.cover,
+  size: book.size,
+  fileSource: "local",
+  fileStatus: "unverified",
+}));
+const retained = existingBooks.filter((book) => !scannedIds.has(book.id)).map((book) => {
+  const override = overrides[book.id] || {};
+  const fileSource = override.fileSource || book.fileSource || (book.driveFileId ? "drive" : "local");
+  return {
+    ...book,
+    ...override,
+    fileSource,
+    fileStatus: override.fileStatus || book.fileStatus || (fileSource === "drive" ? "unverified" : "missing"),
+  };
+});
+const curated = [...scanned, ...retained];
 await writeFile(path.join(output, "library.json"), `${JSON.stringify({ version: 1, generatedAt: new Date().toISOString(), books: curated }, null, 2)}\n`, "utf8");
 const unclassified = curated.filter((book) => !book.grade || !book.subject || book.type === "unknown");
 await writeFile(path.join(output, "unclassified.json"), `${JSON.stringify(unclassified.map(({ id, title, pdf, grade, subject, type }) => ({ id, title, pdf, grade, subject, type })), null, 2)}\n`, "utf8");

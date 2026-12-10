@@ -12,11 +12,22 @@ const driveFileURL = (fileId, action) => {
   if (!/^[A-Za-z0-9_-]+$/.test(fileId)) throw new Error("معرّف ملف Google Drive غير صالح.");
   return `https://drive.google.com/file/d/${fileId}/${action}`;
 };
+const driveDownloadURL = (fileId) => {
+  if (!/^[A-Za-z0-9_-]+$/.test(fileId)) throw new Error("معرّف ملف Google Drive غير صالح.");
+  return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
+};
 const state = { books: [], stage: "", grade: "", query: "", reader: null, toastTimer: 0 };
 const readerDialog = $("#reader-dialog");
 const controls = $("#filters");
 const toast = (message) => { const el = $("#toast"); el.textContent = message; el.classList.add("show"); clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => el.classList.remove("show"), 2800); };
 const available = (book) => [book.title, book.subject, book.grade ? `الصف ${gradeNames[book.grade - 1]}` : "", book.semester && semesterNames[book.semester], book.type && typeNames[book.type], book.edition, book.year, ...(book.keywords || [])].filter(Boolean).join(" ");
+const canOpenBook = (book) => book.fileStatus === "available" && ["drive", "local"].includes(book.fileSource) && (book.fileSource !== "drive" || Boolean(book.driveFileId));
+const fileStatusMessage = (book) => {
+  if (book.fileStatus === "requires-login") return "ملف Drive يتطلب إتاحة عامة (أي شخص لديه الرابط — مشاهد).";
+  if (book.fileStatus === "invalid") return "الملف الموجود لا يحتوي على ملف PDF صالح.";
+  if (book.fileStatus === "missing") return "ملف PDF غير موجود في النشر.";
+  return "لم يتم التحقق من إتاحة ملف PDF بعد.";
+};
 
 function renderGrades() {
   const counts = Array.from({ length: 9 }, (_, i) => state.books.filter((book) => book.grade === i + 1).length);
@@ -77,10 +88,17 @@ function bookCard(book) {
   const size = book.size ? `${new Intl.NumberFormat("ar", { maximumFractionDigits: 1 }).format(book.size / (1024 * 1024))} ميجابايت` : "";
   const details = [book.grade ? `الصف ${gradeNames[book.grade - 1]}` : "صف غير محدد", book.subject || "مادة غير محددة", book.semester && book.semester !== "none" ? semesterNames[book.semester] : "", size].filter(Boolean);
   const cover = book.cover ? `<img loading="lazy" decoding="async" src="${assetURL(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">` : "";
-  const fileLink = book.driveFileId
-    ? `<a href="${driveFileURL(book.driveFileId, "view")}" target="_blank" rel="noopener noreferrer">فتح في Drive</a>`
-    : `<a href="${assetURL(book.pdf)}" download="${escapeHTML(book.filename || book.title + ".pdf")}">تنزيل</a>`;
-  return `<article class="book-card"><button class="book-cover" type="button" data-open="${book.id}" aria-label="اقرأ ${escapeHTML(book.title)}">${cover}<span class="cover-label"><small>${escapeHTML(book.subject || "من المناهج الدراسية")}</small><strong>${escapeHTML(book.title)}</strong><span>${book.grade ? `الصف ${gradeNames[book.grade - 1]}` : "صف غير محدد"}</span></span></button><div class="book-meta"><h3>${escapeHTML(book.title)}</h3><p>${details.map(escapeHTML).join(" · ")}</p><div class="book-actions"><button type="button" data-open="${book.id}">اقرأ</button>${fileLink}<button type="button" data-share="${book.id}">مشاركة</button></div></div></article>`;
+  const coverContent = `${cover}<span class="cover-label"><small>${escapeHTML(book.subject || "من المناهج الدراسية")}</small><strong>${escapeHTML(book.title)}</strong><span>${book.grade ? `الصف ${gradeNames[book.grade - 1]}` : "صف غير محدد"}</span></span>`;
+  const coverControl = canOpenBook(book)
+    ? `<button class="book-cover" type="button" data-open="${escapeHTML(book.id)}" aria-label="اقرأ ${escapeHTML(book.title)}">${coverContent}</button>`
+    : `<div class="book-cover">${coverContent}</div>`;
+  const fileAction = canOpenBook(book)
+    ? book.fileSource === "drive"
+      ? `<a href="${driveDownloadURL(book.driveFileId)}" target="_blank" rel="noopener noreferrer">تحميل PDF</a>`
+      : `<a href="${assetURL(book.pdf)}" download="${escapeHTML(book.filename || book.title + ".pdf")}">تحميل PDF</a>`
+    : `<span class="file-status" role="status">${escapeHTML(fileStatusMessage(book))}</span>`;
+  const readAction = canOpenBook(book) ? `<button type="button" data-open="${escapeHTML(book.id)}">اقرأ</button>` : "";
+  return `<article class="book-card">${coverControl}<div class="book-meta"><h3>${escapeHTML(book.title)}</h3><p>${details.map(escapeHTML).join(" · ")}</p><div class="book-actions">${readAction}${fileAction}<button type="button" data-share="${escapeHTML(book.id)}">مشاركة</button></div></div></article>`;
 }
 
 async function shareBook(book) {
@@ -96,13 +114,14 @@ async function shareBook(book) {
 }
 
 function openBook(book, page = 1) {
+  if (!canOpenBook(book)) { toast(fileStatusMessage(book)); return; }
   state.reader?.destroy();
   $("#reader-title").textContent = book.title;
-  const driveBacked = Boolean(book.driveFileId);
+  const driveBacked = book.fileSource === "drive";
   const pdfUrl = driveBacked ? driveFileURL(book.driveFileId, "preview") : assetURL(book.pdf);
   const openLink = $("#download-book");
-  openLink.href = driveBacked ? driveFileURL(book.driveFileId, "view") : pdfUrl;
-  openLink.textContent = driveBacked ? "فتح في Google Drive" : "تنزيل الملف الأصلي";
+  openLink.href = driveBacked ? driveDownloadURL(book.driveFileId) : pdfUrl;
+  openLink.textContent = "تحميل PDF";
   if (driveBacked) {
     openLink.removeAttribute("download");
     openLink.target = "_blank";
@@ -136,7 +155,7 @@ function openBook(book, page = 1) {
 
 async function updateOfflineButton(book) {
   const button = $("#offline-book");
-  if (book.driveFileId) {
+  if (book.fileSource === "drive") {
     button.textContent = "غير متاح دون اتصال لملفات Drive";
     button.disabled = true;
     return;
@@ -159,7 +178,7 @@ async function updateOfflineButton(book) {
 }
 
 async function toggleOffline(book) {
-  if (book.driveFileId) { toast("لا يتاح التخزين دون اتصال لملفات Google Drive."); return; }
+  if (book.fileSource === "drive") { toast("لا يتاح التخزين دون اتصال لملفات Google Drive."); return; }
   if (!("caches" in window)) { toast("التخزين دون اتصال غير مدعوم في هذا المتصفح."); return; }
   const key = "school-library-books-v1";
   const url = assetURL(book.pdf);
@@ -227,7 +246,10 @@ function routeFromHash() {
   if (!match) { if (readerDialog.open) readerDialog.close(); return; }
   const id = decodeURIComponent(match[1]);
   const book = state.books.find((item) => item.id === id);
-  if (book && !readerDialog.open) openBook(book, Number(match[2]) || 1);
+  if (book && !readerDialog.open) {
+    if (canOpenBook(book)) openBook(book, Number(match[2]) || 1);
+    else { toast(fileStatusMessage(book)); history.replaceState(null, "", `${location.pathname}${location.search}#library`); }
+  }
 }
 
 async function init() {
@@ -269,7 +291,10 @@ async function init() {
   $("#fulltext-results").addEventListener("click", (event) => {
     const button = event.target.closest("[data-open-page]");
     const book = button && state.books.find((item) => item.id === button.dataset.openPage);
-    if (book) openBook(book, Number(button.dataset.page) || 1);
+    if (book) {
+      if (canOpenBook(book)) openBook(book, Number(button.dataset.page) || 1);
+      else toast(fileStatusMessage(book));
+    }
   });
   $("#close-reader").addEventListener("click", () => readerDialog.close());
   readerDialog.addEventListener("close", () => { state.reader?.destroy(); state.reader = null; if (location.hash.startsWith("#/book/")) history.replaceState(null, "", `${location.pathname}${location.search}#library`); });
