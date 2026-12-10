@@ -28,11 +28,8 @@ export class Reader {
     this.frame.hidden = false;
     this.flip.hidden = true;
     if (this.externalPreview) {
+      this.onStatus("إذا طلب Google تسجيل الدخول، فتأكد من مشاركة الملف مع أي شخص لديه الرابط بصفة مشاهد.");
       this.frame.src = this.pdfUrl;
-      this.onStatus("جارٍ تحميل معاينة Google Drive…");
-      this.frame.addEventListener("load", () => {
-        if (!this.destroyed) this.onStatus("إذا لم تظهر المعاينة، استخدم رابط فتح الملف في Google Drive.");
-      }, { once: true });
       return;
     }
     this.frame.src = `${this.pdfUrl}#page=${this.page}&toolbar=1&navpanes=0`;

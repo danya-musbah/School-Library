@@ -114,7 +114,7 @@ function openBook(book, page = 1) {
   }
   $("#reader-toolbar").hidden = driveBacked;
   $("#reader-note").textContent = driveBacked
-    ? "تُعرض المعاينة من Google Drive. إذا لم تظهر، استخدم رابط فتح الملف في Drive."
+    ? "تُعرض المعاينة من Google Drive. إذا طُلب تسجيل الدخول، فتأكد من مشاركة الملف مع أي شخص لديه الرابط بصفة مشاهد."
     : "قد يعرض قارئ PDF المدمج بعض عناصر التحكم وفقًا للمتصفح. وضع الكتاب يحتاج اتصالًا بمكتبة PDF.js المثبتة على الموقع.";
   state.reader = new Reader({ pdfUrl, page, externalPreview: driveBacked, onStatus: (message) => { $("#reader-status").textContent = message; }, onPage: (value, total) => { $("#reader-page").value = String(value); $("#reader-total").textContent = total ? `/ ${total}` : ""; } });
   state.reader.mount();
