@@ -2,8 +2,9 @@ const PDFJS_MODULE = new URL("../vendor/pdfjs/pdf.min.mjs", import.meta.url).hre
 const PDFJS_WORKER = new URL("../vendor/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
 
 export class Reader {
-  constructor({ pdfUrl, page = 1, onStatus = () => {}, onPage = () => {} }) {
+  constructor({ pdfUrl, page = 1, externalPreview = false, onStatus = () => {}, onPage = () => {} }) {
     this.pdfUrl = pdfUrl;
+    this.externalPreview = externalPreview;
     this.page = Math.max(1, Number(page) || 1);
     this.onStatus = onStatus;
     this.onPage = onPage;
@@ -26,6 +27,14 @@ export class Reader {
   mount() {
     this.frame.hidden = false;
     this.flip.hidden = true;
+    if (this.externalPreview) {
+      this.frame.src = this.pdfUrl;
+      this.onStatus("جارٍ تحميل معاينة Google Drive…");
+      this.frame.addEventListener("load", () => {
+        if (!this.destroyed) this.onStatus("إذا لم تظهر المعاينة، استخدم رابط فتح الملف في Google Drive.");
+      }, { once: true });
+      return;
+    }
     this.frame.src = `${this.pdfUrl}#page=${this.page}&toolbar=1&navpanes=0`;
     this.onStatus("يعرض الملف باستخدام قارئ PDF في المتصفح.");
     this.onPage(this.page, null);
@@ -35,6 +44,7 @@ export class Reader {
   }
 
   async loadPDF() {
+    if (this.externalPreview) throw new Error("وضع الكتاب غير متاح لمعاينة Google Drive.");
     if (this.pdf) return this.pdf;
     if (this.loading) return this.loading;
     this.loading = (async () => {
@@ -55,6 +65,10 @@ export class Reader {
   }
 
   async toggleMode() {
+    if (this.externalPreview) {
+      this.onStatus("استخدم أدوات المعاينة المضمنة في Google Drive.");
+      return;
+    }
     if (this.mode === "flip") {
       this.mode = "standard";
       this.flip.hidden = true;
@@ -150,12 +164,14 @@ export class Reader {
   }
 
   zoomBy(delta) {
+    if (this.externalPreview) return;
     this.zoom = Math.max(0.7, Math.min(2, this.zoom + delta));
     if (this.mode === "flip" && this.pdf) this.renderPage().catch(() => this.switchToStandard("تعذر تكبير الصفحة؛ تمت العودة إلى قارئ PDF."));
     else this.frame.src = `${this.pdfUrl}#page=${this.page}&zoom=${Math.round(this.zoom * 100)}&toolbar=1&navpanes=0`;
   }
 
   async goTo(page) {
+    if (this.externalPreview) return;
     const next = Math.max(1, Math.min(Number(page) || 1, this.pdf?.numPages || Number.MAX_SAFE_INTEGER));
     if (next === this.page && this.mode !== "flip") return;
     const direction = next > this.page ? "next" : "prev";

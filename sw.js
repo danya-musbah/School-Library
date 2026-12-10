@@ -1,4 +1,4 @@
-const CACHE = "libyan-school-library-shell-v3";
+const CACHE = "libyan-school-library-shell-v4";
 const SHELL = ["./", "./index.html", "./offline.html", "./manifest.webmanifest", "./assets/css/main.css", "./assets/js/app.js", "./assets/js/reader.js", "./assets/vendor/pdfjs/pdf.min.mjs", "./assets/vendor/pdfjs/pdf.worker.min.mjs", "./assets/logo.png", "./assets/fonts/Amiri-Regular.ttf", "./assets/favicon_io/favicon-32x32.png", "./data/library.json"];
 self.addEventListener("install", (event) => event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (event) => event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key !== "school-library-books-v1").map((key) => caches.delete(key)))).then(() => self.clients.claim())));
