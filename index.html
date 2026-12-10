@@ -1,118 +1,327 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#493326">
-  <meta name="description" content="تصفّح مناهجك الدراسية الليبية واقرأ الكتب أو حمّلها.">
-  <title>المكتبة الرقمية للمناهج الدراسية الليبية</title>
-  <link rel="icon" href="./assets/favicon_io/favicon.ico">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./assets/css/main.css">
-  <script type="module" src="./assets/js/app.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="المكتبة الرقمية، الصفحة الرئيسية">
-      <img src="./assets/logo.png" alt="" width="50" height="50">
-      <span><strong>المكتبة الرقمية</strong><small>للمناهج الدراسية الليبية</small></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">القائمة</button>
-    <nav id="primary-nav" class="primary-nav" aria-label="التنقل الرئيسي">
-      <a href="#home">الرئيسية</a><a href="#library">المكتبة</a><a href="#about">عن المكتبة</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#493326" />
+    <meta
+      name="description"
+      content="تصفّح مناهجك الدراسية الليبية واقرأ الكتب أو حمّلها."
+    />
+    <title>المكتبة الرقمية للمناهج الدراسية الليبية</title>
+    <link rel="icon" href="./assets/favicon_io/favicon.ico" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <script type="module" src="./assets/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+    <header class="site-header">
+      <a
+        class="brand"
+        href="#home"
+        aria-label="المكتبة الرقمية، الصفحة الرئيسية"
+      >
+        <img src="./assets/logo.png" alt="" width="50" height="50" />
+        <span
+          ><strong>المكتبة الرقمية</strong
+          ><small>للمناهج الدراسية الليبية</small></span
+        >
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        القائمة
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="التنقل الرئيسي">
+        <a href="#home">الرئيسية</a><a href="#library">المكتبة</a
+        ><a href="#about">عن المكتبة</a>
+      </nav>
+    </header>
 
-  <main id="main">
-    <section id="home" class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">معرفة أقرب إليك</p>
-        <h1>معرفتك تبدأ <em>من هنا</em></h1>
-        <p class="hero-lede">تصفّح مناهجك الدراسية، اقرأ كتبك، وحمّلها في أي وقت ومن أي مكان.</p>
-        <form id="search-form" class="search-form" role="search">
-          <label class="sr-only" for="search-input">ابحث في الكتب</label>
-          <input id="search-input" type="search" placeholder="ابحث عن كتاب أو مادة أو صف…" autocomplete="off">
-          <button type="submit">ابحث</button>
+    <main id="main">
+      <section id="home" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">معرفة أقرب إليك</p>
+          <h1>معرفتك تبدأ <em>من هنا</em></h1>
+          <p class="hero-lede">
+            تصفّح مناهجك الدراسية، اقرأ كتبك، وحمّلها في أي وقت ومن أي مكان.
+          </p>
+          <form id="search-form" class="search-form" role="search">
+            <label class="sr-only" for="search-input">ابحث في الكتب</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="ابحث عن كتاب أو مادة أو صف…"
+              autocomplete="off"
+            />
+            <button type="submit">ابحث</button>
+          </form>
+          <div class="hero-links" aria-label="المراحل الدراسية">
+            <a href="#library" data-stage-link="primary">المرحلة الابتدائية</a>
+            <a href="#library" data-stage-link="preparatory"
+              >المرحلة الإعدادية</a
+            >
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun-disc"></div>
+          <img
+            src="./assets/images/Schoolboy-Curly-Hair-Smiling-Waving-Looking-Right.png"
+            alt=""
+            fetchpriority="high"
+          />
+          <span class="art-caption">رفوف من المعرفة</span>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <span>اقرأ</span><b>تعلّم</b><span>اكتشف</span>
+        </div>
+      </section>
+
+      <section class="grade-section" aria-labelledby="grades-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">اختر صفك</p>
+            <h2 id="grades-title">رحلتك الدراسية</h2>
+          </div>
+          <p>
+            مجموعتنا تضم الكتب المتاحة حاليًا، وقد تختلف التغطية بين الصفوف.
+          </p>
+        </div>
+        <div
+          id="grade-list"
+          class="grade-list"
+          aria-label="التصفية حسب الصف"
+        ></div>
+      </section>
+
+      <section
+        id="library"
+        class="library-section"
+        aria-labelledby="library-title"
+      >
+        <div class="section-heading library-heading">
+          <div>
+            <p class="eyebrow">تصفّح المجموعات</p>
+            <h2 id="library-title">رفوف المكتبة</h2>
+          </div>
+          <div id="result-count" class="result-count" aria-live="polite"></div>
+        </div>
+        <form id="filters" class="filter-panel" aria-label="تصفية الكتب">
+          <label
+            >المرحلة<select name="stage">
+              <option value="">كل المراحل</option>
+              <option value="primary">ابتدائي</option>
+              <option value="preparatory">إعدادي</option>
+              <option value="unclassified">غير مصنّف</option>
+            </select></label
+          >
+          <label
+            >الصف<select name="grade">
+              <option value="">كل الصفوف</option>
+            </select></label
+          >
+          <label
+            >المادة<select name="subject">
+              <option value="">كل المواد</option>
+            </select></label
+          >
+          <label
+            >الفصل<select name="semester">
+              <option value="">كل الفصول</option>
+              <option value="first">الأول</option>
+              <option value="second">الثاني</option>
+              <option value="both">الفصلان</option>
+              <option value="none">غير محدد</option>
+            </select></label
+          >
+          <label
+            >النوع<select name="type">
+              <option value="">كل الأنواع</option>
+              <option value="student-book">كتاب تلميذ</option>
+              <option value="workbook">كراسة تدريبات</option>
+              <option value="activity-book">كراسة أنشطة</option>
+              <option value="teacher-guide">دليل معلم</option>
+              <option value="handwriting-book">كراسة خط</option>
+              <option value="unknown">غير محدد</option>
+            </select></label
+          >
+          <label
+            >ترتيب<select name="sort">
+              <option value="grade">حسب الصف</option>
+              <option value="title">حسب العنوان</option>
+              <option value="subject">حسب المادة</option>
+            </select></label
+          >
+          <button id="clear-filters" class="text-button" type="reset">
+            مسح التصفية
+          </button>
         </form>
-        <div class="hero-links" aria-label="المراحل الدراسية">
-          <a href="#library" data-stage-link="primary">المرحلة الابتدائية</a>
-          <a href="#library" data-stage-link="preparatory">المرحلة الإعدادية</a>
+        <p id="active-filters" class="active-filters" aria-live="polite"></p>
+        <div id="book-shelves" class="book-shelves" aria-live="polite"></div>
+        <div class="text-search">
+          <div>
+            <h3>البحث داخل الكتب</h3>
+            <p>
+              يفحص الفهرس النصي المُنشأ محليًا، عند توفره. الكتب المصوّرة دون نص
+              قابل للاستخراج لن تظهر فيه.
+            </p>
+          </div>
+          <form id="fulltext-form">
+            <label class="sr-only" for="fulltext-input"
+              >كلمات البحث داخل محتوى الكتب</label
+            ><input
+              id="fulltext-input"
+              type="search"
+              placeholder="ابحث في نص الكتب"
+            /><button type="submit">بحث في المحتوى</button>
+          </form>
+        </div>
+        <div
+          id="fulltext-results"
+          class="fulltext-results"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section id="about" class="about-section" aria-labelledby="about-title">
+        <div class="about-icon" aria-hidden="true">❧</div>
+        <div>
+          <p class="eyebrow">مكتبة في متناولك</p>
+          <h2 id="about-title">عن المكتبة</h2>
+          <p>
+            تنظّم هذه المكتبة ملفات المناهج الدراسية المتاحة لتسهيل تصفّحها
+            لطلاب مدرسة رواد العلم الأولى للتعليم الحديث وأسرهم ومعلميهم. اختر
+            الصف أو المادة، ثم اقرأ الكتاب عبر قارئ جهازك أو نزّل الملف الأصلي.
+          </p>
+          <p>
+            يمكن إتاحة كتاب بعينه دون اتصال من زر الكتاب؛ وتعتمد إمكانية ذلك على
+            المتصفح ومساحة التخزين. إذا واجهت رابطًا معطّلًا، أبلغ عنه عبر
+            البريد الإلكتروني أدناه. حقوق الكتب ومحتواها لأصحابها، ولا تدّعي
+            المكتبة ملكيتها أو حقوق نشرها.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <section>
+          <h2>مدرسة رواد العلم الأولى للتعليم الحديث</h2>
+          <p lang="en" dir="ltr">Pioneers of Science School</p>
+          <p>مقدمة من مدرسة رواد العلم الأولى للتعليم الحديث لطلابها</p>
+          <small
+            >دولة ليبيا — وزارة التربية والتعليم — مراقبة تعليم تاجوراء</small
+          >
+        </section>
+        <section>
+          <h2>المكتبة الرقمية</h2>
+          <p>مساحة منظّمة للوصول إلى الملفات التعليمية المتاحة وقراءتها.</p>
+          <a href="#library">تصفّح الكتب</a>
+        </section>
+        <section class="developer">
+          <h2>التطوير والملكية</h2>
+          <p>
+            تطوير مستقل بواسطة <strong>Danya Mahmoud Saleh Musbah</strong
+            ><br /><span>Software Engineering Graduate · Tripoli, Libya</span>
+          </p>
+          <a href="mailto:danyamusbah8@gmail.com">danyamusbah8@gmail.com</a>
+          <div class="social-links">
+            <a
+              href="https://github.com/danya-musbah"
+              target="_blank"
+              rel="noreferrer"
+              >GitHub</a
+            ><a
+              href="https://linkedin.com/in/danya-musbah-87098838b"
+              target="_blank"
+              rel="noreferrer"
+              >LinkedIn</a
+            ><a
+              href="https://youtube.com/@danya-musbah"
+              target="_blank"
+              rel="noreferrer"
+              >YouTube</a
+            ><a
+              href="https://danya-musbah.github.io/portfolio/"
+              target="_blank"
+              rel="noreferrer"
+              >Portfolio</a
+            >
+          </div>
+        </section>
+      </div>
+      <div class="copyright">
+        <span
+          >واجهة مستقلة مقدّمة لطلاب المدرسة وليست الموقع الرسمي للمدرسة.</span
+        ><span>© <span id="year"></span> المكتبة الرقمية</span>
+      </div>
+    </footer>
+
+    <dialog
+      id="reader-dialog"
+      class="reader-dialog"
+      aria-labelledby="reader-title"
+    >
+      <div class="reader-header">
+        <div>
+          <p class="eyebrow">قارئ الكتب</p>
+          <h2 id="reader-title"></h2>
+        </div>
+        <button
+          id="close-reader"
+          class="icon-button"
+          type="button"
+          aria-label="إغلاق القارئ"
+        >
+          ×
+        </button>
+      </div>
+      <div class="reader-toolbar">
+        <button id="reader-prev" type="button" aria-label="الصفحة السابقة">
+          السابق
+        </button>
+        <label
+          >الصفحة
+          <input
+            id="reader-page"
+            type="number"
+            min="1"
+            value="1"
+            inputmode="numeric" />
+          <span id="reader-total"></span
+        ></label>
+        <button id="reader-next" type="button" aria-label="الصفحة التالية">
+          التالي
+        </button>
+        <button id="reader-mode" type="button">وضع الكتاب</button>
+        <button id="reader-zoom-out" type="button" aria-label="تصغير">−</button>
+        <button id="reader-zoom-in" type="button" aria-label="تكبير">+</button>
+        <button id="reader-fullscreen" type="button">ملء الشاشة</button>
+      </div>
+      <p id="reader-status" class="reader-status" role="status"></p>
+      <div id="reader-stage" class="reader-stage">
+        <iframe id="pdf-frame" title="عارض ملف الكتاب" loading="lazy"></iframe>
+        <div id="flip-view" class="flip-view single-page" hidden>
+          <canvas id="flip-canvas"></canvas
+          ><canvas id="flip-canvas-next" hidden></canvas>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="sun-disc"></div>
-        <img src="./assets/images/Friendly Schoolboy Conversational Pose.png" alt="" fetchpriority="high">
-        <span class="art-caption">رفوف من المعرفة</span>
+      <div class="reader-actions">
+        <a id="download-book" class="button-link" download>تنزيل الملف الأصلي</a
+        ><button id="share-book" type="button">مشاركة الكتاب</button
+        ><button id="offline-book" type="button">
+          إتاحة للقراءة دون إنترنت
+        </button>
       </div>
-      <div class="hero-stamp" aria-hidden="true"><span>اقرأ</span><b>تعلّم</b><span>اكتشف</span></div>
-    </section>
-
-    <section class="grade-section" aria-labelledby="grades-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">اختر صفك</p><h2 id="grades-title">رحلتك الدراسية</h2></div>
-        <p>مجموعتنا تضم الكتب المتاحة حاليًا، وقد تختلف التغطية بين الصفوف.</p>
-      </div>
-      <div id="grade-list" class="grade-list" aria-label="التصفية حسب الصف"></div>
-    </section>
-
-    <section id="library" class="library-section" aria-labelledby="library-title">
-      <div class="section-heading library-heading">
-        <div><p class="eyebrow">تصفّح المجموعات</p><h2 id="library-title">رفوف المكتبة</h2></div>
-        <div id="result-count" class="result-count" aria-live="polite"></div>
-      </div>
-      <form id="filters" class="filter-panel" aria-label="تصفية الكتب">
-        <label>المرحلة<select name="stage"><option value="">كل المراحل</option><option value="primary">ابتدائي</option><option value="preparatory">إعدادي</option><option value="unclassified">غير مصنّف</option></select></label>
-        <label>الصف<select name="grade"><option value="">كل الصفوف</option></select></label>
-        <label>المادة<select name="subject"><option value="">كل المواد</option></select></label>
-        <label>الفصل<select name="semester"><option value="">كل الفصول</option><option value="first">الأول</option><option value="second">الثاني</option><option value="both">الفصلان</option><option value="none">غير محدد</option></select></label>
-        <label>النوع<select name="type"><option value="">كل الأنواع</option><option value="student-book">كتاب تلميذ</option><option value="workbook">كراسة تدريبات</option><option value="activity-book">كراسة أنشطة</option><option value="teacher-guide">دليل معلم</option><option value="handwriting-book">كراسة خط</option><option value="unknown">غير محدد</option></select></label>
-        <label>ترتيب<select name="sort"><option value="grade">حسب الصف</option><option value="title">حسب العنوان</option><option value="subject">حسب المادة</option></select></label>
-        <button id="clear-filters" class="text-button" type="reset">مسح التصفية</button>
-      </form>
-      <p id="active-filters" class="active-filters" aria-live="polite"></p>
-      <div id="book-shelves" class="book-shelves" aria-live="polite"></div>
-      <div class="text-search">
-        <div><h3>البحث داخل الكتب</h3><p>يفحص الفهرس النصي المُنشأ محليًا، عند توفره. الكتب المصوّرة دون نص قابل للاستخراج لن تظهر فيه.</p></div>
-        <form id="fulltext-form"><label class="sr-only" for="fulltext-input">كلمات البحث داخل محتوى الكتب</label><input id="fulltext-input" type="search" placeholder="ابحث في نص الكتب"><button type="submit">بحث في المحتوى</button></form>
-      </div>
-      <div id="fulltext-results" class="fulltext-results" aria-live="polite"></div>
-    </section>
-
-    <section id="about" class="about-section" aria-labelledby="about-title">
-      <div class="about-icon" aria-hidden="true">❧</div>
-      <div><p class="eyebrow">مكتبة في متناولك</p><h2 id="about-title">عن المكتبة</h2>
-        <p>تنظّم هذه المكتبة ملفات المناهج الدراسية المتاحة لتسهيل تصفّحها لطلاب مدرسة رواد العلم الأولى للتعليم الحديث وأسرهم ومعلميهم. اختر الصف أو المادة، ثم اقرأ الكتاب عبر قارئ جهازك أو نزّل الملف الأصلي.</p>
-        <p>يمكن إتاحة كتاب بعينه دون اتصال من زر الكتاب؛ وتعتمد إمكانية ذلك على المتصفح ومساحة التخزين. إذا واجهت رابطًا معطّلًا، أبلغ عنه عبر البريد الإلكتروني أدناه. حقوق الكتب ومحتواها لأصحابها، ولا تدّعي المكتبة ملكيتها أو حقوق نشرها.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <section><h2>مدرسة رواد العلم الأولى للتعليم الحديث</h2><p lang="en" dir="ltr">Pioneers of Science School</p><p>مقدمة من مدرسة رواد العلم الأولى للتعليم الحديث لطلابها</p><small>دولة ليبيا — وزارة التربية والتعليم — مراقبة تعليم تاجوراء</small></section>
-      <section><h2>المكتبة الرقمية</h2><p>مساحة منظّمة للوصول إلى الملفات التعليمية المتاحة وقراءتها.</p><a href="#library">تصفّح الكتب</a></section>
-      <section class="developer"><h2>التطوير والملكية</h2><p>تطوير مستقل بواسطة <strong>Danya Mahmoud Saleh Musbah</strong><br><span>Software Engineering Graduate · Tripoli, Libya</span></p><a href="mailto:danyamusbah8@gmail.com">danyamusbah8@gmail.com</a><div class="social-links"><a href="https://github.com/danya-musbah" target="_blank" rel="noreferrer">GitHub</a><a href="https://linkedin.com/in/danya-musbah-87098838b" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://youtube.com/@danya-musbah" target="_blank" rel="noreferrer">YouTube</a><a href="https://danya-musbah.github.io/portfolio/" target="_blank" rel="noreferrer">Portfolio</a></div></section>
-    </div>
-    <div class="copyright"><span>واجهة مستقلة مقدّمة لطلاب المدرسة وليست الموقع الرسمي للمدرسة.</span><span>© <span id="year"></span> المكتبة الرقمية</span></div>
-  </footer>
-
-  <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-title">
-    <div class="reader-header"><div><p class="eyebrow">قارئ الكتب</p><h2 id="reader-title"></h2></div><button id="close-reader" class="icon-button" type="button" aria-label="إغلاق القارئ">×</button></div>
-    <div class="reader-toolbar">
-      <button id="reader-prev" type="button" aria-label="الصفحة السابقة">السابق</button>
-      <label>الصفحة <input id="reader-page" type="number" min="1" value="1" inputmode="numeric"> <span id="reader-total"></span></label>
-      <button id="reader-next" type="button" aria-label="الصفحة التالية">التالي</button>
-      <button id="reader-mode" type="button">وضع الكتاب</button>
-      <button id="reader-zoom-out" type="button" aria-label="تصغير">−</button>
-      <button id="reader-zoom-in" type="button" aria-label="تكبير">+</button>
-      <button id="reader-fullscreen" type="button">ملء الشاشة</button>
-    </div>
-    <p id="reader-status" class="reader-status" role="status"></p>
-    <div id="reader-stage" class="reader-stage"><iframe id="pdf-frame" title="عارض ملف الكتاب" loading="lazy"></iframe><div id="flip-view" class="flip-view single-page" hidden><canvas id="flip-canvas"></canvas><canvas id="flip-canvas-next" hidden></canvas></div></div>
-    <div class="reader-actions"><a id="download-book" class="button-link" download>تنزيل الملف الأصلي</a><button id="share-book" type="button">مشاركة الكتاب</button><button id="offline-book" type="button">إتاحة للقراءة دون إنترنت</button></div>
-    <p class="reader-note">قد يعرض قارئ PDF المدمج بعض عناصر التحكم وفقًا للمتصفح. وضع الكتاب يحتاج اتصالًا بمكتبة PDF.js المثبتة على الموقع.</p>
-  </dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-</body>
+      <p class="reader-note">
+        قد يعرض قارئ PDF المدمج بعض عناصر التحكم وفقًا للمتصفح. وضع الكتاب يحتاج
+        اتصالًا بمكتبة PDF.js المثبتة على الموقع.
+      </p>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>

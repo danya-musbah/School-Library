@@ -1,0 +1,5243 @@
+{
+  "reportVersion": 2,
+  "generatedAt": "2026-12-10T09:06:49.752Z",
+  "sources": {
+    "catalog": "data/library.json",
+    "firstMatchingReport": "data/google-drive-matching-report.json",
+    "authoritativeCsv": "C:/Users/danya/Downloads/school-library-drive-files.csv",
+    "csvRows": 49
+  },
+  "scope": {
+    "missingCataloguedBooks": 29,
+    "allCsvRowsComparedForEachMissingBook": true,
+    "pairwiseComparisons": 1421
+  },
+  "methodology": {
+    "grade": "Derived only from an explicit grade folder/name, using the grade context rather than treating term numbers as grade numbers.",
+    "subject": "Compared catalog subject and informative title tokens against the filename.",
+    "term": "Compared catalog semester/title against explicit first/second-term text in the Drive filename.",
+    "confidence": "High requires exact filename and consistent grade; medium requires same grade plus multiple title/subject signals and no term/type conflict. All other suggestions are low. Similar names are evidence only, never automatic mappings.",
+    "scopeLimit": "The analysis covers all 49 rows in the supplied export; it cannot reveal files omitted from the CSV."
+  },
+  "counts": {
+    "missingBooksInvestigated": 29,
+    "driveCsvRows": 49,
+    "pairwiseComparisons": 1421,
+    "booksWithCandidateLeads": 29,
+    "booksWithNoMeaningfulCandidate": 0,
+    "suggestionPairs": 137,
+    "highConfidence": 0,
+    "mediumConfidence": 0,
+    "lowConfidence": 137,
+    "extraFilesReviewed": 12,
+    "extraFilesWithCandidateLeads": 8,
+    "grade1ArtFilenameCopies": 2,
+    "automaticAssignments": 0
+  },
+  "missingBookInvestigations": [
+    {
+      "catalogBook": {
+        "catalogId": "book-4e357c12260f",
+        "title": "الرياضيات كتاب التلميذ الصف الأول الجزء الأول",
+        "filename": "الرياضيات كتاب التلميذ الصف الأول الجزء الأول.pdf",
+        "grade": 1,
+        "subject": "الرياضيات",
+        "semester": "unknown",
+        "type": "student-book",
+        "relativePath": "المناهج-الدراسية/الصف الأول/الرياضيات كتاب التلميذ الصف الأول الجزء الأول.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف السادس.pdf",
+          "fileId": "1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-af98b0bc5a3e",
+        "title": "الرياضيات كتاب التلميذ الصف الأول الجزء الثاني",
+        "filename": "الرياضيات كتاب التلميذ الصف الأول الجزء الثاني.pdf",
+        "grade": 1,
+        "subject": "الرياضيات",
+        "semester": "unknown",
+        "type": "student-book",
+        "relativePath": "المناهج-الدراسية/الصف الأول/الرياضيات كتاب التلميذ الصف الأول الجزء الثاني.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف السادس.pdf",
+          "fileId": "1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-a9a013dfd605",
+        "title": "الرياضيات كراسة التدريبات الصف الأول الجزء الثاني",
+        "filename": "الرياضيات كراسة التدريبات الصف الأول الجزء الثاني.pdf",
+        "grade": 1,
+        "subject": "الرياضيات",
+        "semester": "unknown",
+        "type": "workbook",
+        "relativePath": "المناهج-الدراسية/الصف الأول/الرياضيات كراسة التدريبات الصف الأول الجزء الثاني.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الثالث.pdf",
+          "fileId": "1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات",
+              "تدريبات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات, تدريبات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثاني; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثاني; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-b44e2215a185",
+        "title": "دليل المعلم للتربية البدنية - الصف الأول",
+        "filename": "دليل المعلم للتربية البدنية - الصف الأول.pdf",
+        "grade": 1,
+        "subject": null,
+        "semester": "unknown",
+        "type": "teacher-guide",
+        "relativePath": "المناهج-الدراسية/الصف الأول/دليل المعلم للتربية البدنية - الصف الأول.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "دليل المعلم للتربية البدنية - الصف الثالث.pdf",
+          "fileId": "1kh204NVnDiNeUSgbbqEVyBjQDgUpI4eS",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه",
+              "بدنيه"
+            ],
+            "titleTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه",
+              "بدنيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: دليل, معلم, للتربيه, بدنيه; subject terms overlap: دليل, معلم, للتربيه, بدنيه; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "دليل المعلم للتربية الفنية - الصف الثاني.pdf",
+          "fileId": "1FybreiJHP9KD2-tkX6aqgfAJaMGU8M5r",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "titleTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: دليل, معلم, للتربيه; subject terms overlap: دليل, معلم, للتربيه; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "دليل المعلم للتربية الفنية الصف الثالث.pdf",
+          "fileId": "1FplpKNvE2c7k222Rm1h17mhrg0IED2Ur",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "titleTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: دليل, معلم, للتربيه; subject terms overlap: دليل, معلم, للتربيه; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 0,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-e55051947ae4",
+        "title": "دليل المعلم للتربية الموسيقية - الصف الأول",
+        "filename": "دليل المعلم للتربية الموسيقية - الصف الأول.pdf",
+        "grade": 1,
+        "subject": null,
+        "semester": "unknown",
+        "type": "teacher-guide",
+        "relativePath": "المناهج-الدراسية/الصف الأول/دليل المعلم للتربية الموسيقية - الصف الأول.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "دليل المعلم للتربية البدنية - الصف الثالث.pdf",
+          "fileId": "1kh204NVnDiNeUSgbbqEVyBjQDgUpI4eS",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "titleTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: دليل, معلم, للتربيه; subject terms overlap: دليل, معلم, للتربيه; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "دليل المعلم للتربية الفنية - الصف الثاني.pdf",
+          "fileId": "1FybreiJHP9KD2-tkX6aqgfAJaMGU8M5r",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "titleTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: دليل, معلم, للتربيه; subject terms overlap: دليل, معلم, للتربيه; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "دليل المعلم للتربية الفنية الصف الثالث.pdf",
+          "fileId": "1FplpKNvE2c7k222Rm1h17mhrg0IED2Ur",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "titleTerms": [
+              "دليل",
+              "معلم",
+              "للتربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: دليل, معلم, للتربيه; subject terms overlap: دليل, معلم, للتربيه; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 0,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-a95035685ad8",
+        "title": "رياضيات كراسة التدريبات الصف الأول الجزء الأول",
+        "filename": "رياضيات كراسة التدريبات الصف الأول الجزء الأول.pdf",
+        "grade": 1,
+        "subject": "الرياضيات",
+        "semester": "unknown",
+        "type": "workbook",
+        "relativePath": "المناهج-الدراسية/الصف الأول/رياضيات كراسة التدريبات الصف الأول الجزء الأول.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الثالث.pdf",
+          "fileId": "1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات",
+              "تدريبات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات, تدريبات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثالث; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثاني; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الأول, Drive الثاني; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-51e3dee0a146",
+        "title": "كتاب التربية الإسلامية الصف الأول",
+        "filename": "كتاب التربية الإسلامية الصف الأول.pdf",
+        "grade": 1,
+        "subject": "التربية الإسلامية",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف الأول/كتاب التربية الإسلامية الصف الأول.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "التربية الإسلامية الصف الثالث.pdf",
+          "fileId": "1up5BdVZ213B3LuluBGDKNvZEDmeKj7L9",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "titleTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه, اسلاميه; subject terms overlap: تربيه, اسلاميه; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "التربية الإسلامية الصف الثاني.pdf",
+          "fileId": "1y93XKP9JKxyx7_bGLHnbDu0sn8valT6C",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "titleTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه, اسلاميه; subject terms overlap: تربيه, اسلاميه; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "التربية الاسلامية للصف الثامن.pdf",
+          "fileId": "1bMfrOuBrYP1-3ObeK2BUSixWCNsbafZN",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "titleTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه, اسلاميه; subject terms overlap: تربيه, اسلاميه; grade mismatch: catalog الأول, Drive الثامن; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب التربية الفنية  الصف السادس.pdf",
+          "fileId": "1ndjFIqaYgZZcxBEQYhECIjLDLyGThZNW",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه"
+            ],
+            "titleTerms": [
+              "تربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه; subject terms overlap: تربيه; grade mismatch: catalog الأول, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كراسة_التربية_الفنية_المصورة.pdf",
+          "fileId": "17r-U1q95z8y7N068BfAgjyA9r6gwhNTE",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه"
+            ],
+            "titleTerms": [
+              "تربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه; subject terms overlap: تربيه; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 6,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-befc26b6e561",
+        "title": "كتاب الحاسوب الصف الأول",
+        "filename": "كتاب الحاسوب الصف الأول.pdf",
+        "grade": 1,
+        "subject": "الحاسوب",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف الأول/كتاب الحاسوب الصف الأول.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "كتاب الحاسوب الصف التاسع.pdf",
+          "fileId": "1SgQrihScfdtRvPymvP8bjRF3QWTsDB1y",
+          "relativePath": "المناهج-الدراسية/الصف التاسع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 9,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الأول, Drive التاسع; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف الثالث.pdf",
+          "fileId": "1Gj1F_3xaJjYAFymajHRQ1YOSbk6Qeqkl",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف الثامن.pdf",
+          "fileId": "1d4if-KFlun_EZTbLB-YKJqrVbBJIl-ZO",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الأول, Drive الثامن; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف الثاني.pdf",
+          "fileId": "14bPwCeKdmqdJP1-X6YbIcF-cJvishyiu",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف السادس.pdf",
+          "fileId": "1VGJlnZce5BdYn7fbsN-jBbBce2LUv7x5",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الأول, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 0,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-bd94666f590c",
+        "title": "كتاب اللغة العربية الصف الأول",
+        "filename": "كتاب اللغة العربية الصف الأول.pdf",
+        "grade": 1,
+        "subject": "اللغة العربية",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف الأول/كتاب اللغة العربية الصف الأول.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "اللغة الأمازيغية - الصف الأول - [libyabooks.com].pdf",
+          "fileId": "1h66TqbTbezw-Pcqmt5UuEdDejQ172Ndo",
+          "relativePath": "المناهج-الدراسية",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 1,
+              "match": true,
+              "conflict": false
+            },
+            "subjectTerms": [
+              "لغه"
+            ],
+            "titleTerms": [
+              "لغه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه; subject terms overlap: لغه; grade matches: الأول; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "اللغة العربية الصف الثاني.pdf",
+          "fileId": "1T33Idl8lwBFLSuoSCrCNdXLCaUCf2JII",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "titleTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "اللغة العربية الصف السادس.pdf",
+          "fileId": "16xHfTjBLUF8jwzgwFOymxCvwSfqGCWAd",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "titleTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog الأول, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب اللغة العربية الصف الثالث.pdf",
+          "fileId": "1pXRMWvRkmCxm-YQXohs4z5AYl-dEAUpW",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "titleTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "اللغة الأمازيغية - الصف الثاني - [libyabooks.com].pdf",
+          "fileId": "1ZmWgPQB_f7_Wq_wmzMX_n93U5pt8mSEV",
+          "relativePath": "المناهج-الدراسية",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 1,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه"
+            ],
+            "titleTerms": [
+              "لغه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه; subject terms overlap: لغه; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-3981f75796de",
+        "title": "الرياضيات كتاب التلميذ الصف الخامس",
+        "filename": "الرياضيات كتاب التلميذ الصف الخامس.pdf",
+        "grade": 5,
+        "subject": "الرياضيات",
+        "semester": "unknown",
+        "type": "student-book",
+        "relativePath": "المناهج-الدراسية/الصف الخامس/الرياضيات كتاب التلميذ الصف الخامس.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الخامس, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الخامس, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الخامس, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الخامس, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف السادس.pdf",
+          "fileId": "1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الخامس, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-d4e763b2058f",
+        "title": "العلوم كتاب التلميذ الفصل الأول الصف الخامس",
+        "filename": "العلوم كتاب التلميذ الفصل الأول الصف الخامس.pdf",
+        "grade": 5,
+        "subject": "العلوم",
+        "semester": "first",
+        "type": "student-book",
+        "relativePath": "المناهج-الدراسية/الصف الخامس/العلوم كتاب التلميذ الفصل الأول الصف الخامس.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول الصف الثالث.pdf",
+          "fileId": "1aqRFchgF07_2oA29oha9Hq589LkzFw7c",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive الثالث; term matches: first; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول الصف السادس.pdf",
+          "fileId": "1uVSgMUEIrtRCrW2MWU6gckUzOV1_zVrJ",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive السادس; term matches: first; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول.pdf",
+          "fileId": "1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G",
+          "relativePath": "المناهج-الدراسية/الصف السابع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 7,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive السابع; term matches: first; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "علوم كتاب التلميذ الفصل الأول الصف الثامن.pdf",
+          "fileId": "1q-uI_v7Dqt2nKxYanTDDilpF5SB7pgfI",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive الثامن; term matches: first; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "علوم كراسة النشاط الفصل الأول الصف الثامن.pdf",
+          "fileId": "1EIiPqMVIcbglW_RpqMy5721pWlHbVMN3",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive الثامن; term matches: first; type mismatch: student-book vs. workbook; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-0100f3685fc3",
+        "title": "العلوم كتاب التلميذ الفصل الثاني الصف الخامس",
+        "filename": "العلوم كتاب التلميذ الفصل الثاني الصف الخامس.pdf",
+        "grade": 5,
+        "subject": "العلوم",
+        "semester": "second",
+        "type": "student-book",
+        "relativePath": "المناهج-الدراسية/الصف الخامس/العلوم كتاب التلميذ الفصل الثاني الصف الخامس.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "علوم كتاب التلميذ الفصل الثاني الصف الثامن.pdf",
+          "fileId": "1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "second",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive الثامن; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس.pdf",
+          "fileId": "10r5c1zeNaKANh_Ihs17uMTOFFWx9Iyk1",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "second",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive السادس; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الجزء الأول الصف التاسع.pdf",
+          "fileId": "1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0",
+          "relativePath": "المناهج-الدراسية/الصف التاسع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 9,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive التاسع; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الجزء الثاني.pdf",
+          "fileId": "18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive الثالث; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول الصف الثالث.pdf",
+          "fileId": "1aqRFchgF07_2oA29oha9Hq589LkzFw7c",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 5,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "first",
+              "match": false,
+              "conflict": true
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive الثالث; term mismatch: catalog second, Drive first; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-1bdd802391eb",
+        "title": "إجتماعيات الصف الرابع",
+        "filename": "إجتماعيات الصف الرابع.pdf",
+        "grade": 4,
+        "subject": null,
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/إجتماعيات الصف الرابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "كتاب الاجتماعيات الصف السادس.pdf",
+          "fileId": "1LQbVYMuz-DQzKlpH9AJO9ibkrwthrlDX",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "اجتماعيات"
+            ],
+            "titleTerms": [
+              "اجتماعيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: اجتماعيات; subject terms overlap: اجتماعيات; grade mismatch: catalog الرابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 0,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-ff721385c878",
+        "title": "التربية الإسلامية الصف الرابع",
+        "filename": "التربية الإسلامية الصف الرابع.pdf",
+        "grade": 4,
+        "subject": "التربية الإسلامية",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/التربية الإسلامية الصف الرابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "كتاب-القران-الكريم-الصف-الرابع.pdf",
+          "fileId": "1uMf2oCW-FdtFfaoLWLlCdx2DNd6GMSeH",
+          "relativePath": "المناهج-الدراسية",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 4,
+              "match": true,
+              "conflict": false
+            },
+            "subjectTerms": [],
+            "titleTerms": [],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade matches: الرابع; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "التربية الإسلامية الصف الثالث.pdf",
+          "fileId": "1up5BdVZ213B3LuluBGDKNvZEDmeKj7L9",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "titleTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه, اسلاميه; subject terms overlap: تربيه, اسلاميه; grade mismatch: catalog الرابع, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "التربية الإسلامية الصف الثاني.pdf",
+          "fileId": "1y93XKP9JKxyx7_bGLHnbDu0sn8valT6C",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "titleTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه, اسلاميه; subject terms overlap: تربيه, اسلاميه; grade mismatch: catalog الرابع, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "التربية الاسلامية للصف الثامن.pdf",
+          "fileId": "1bMfrOuBrYP1-3ObeK2BUSixWCNsbafZN",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "titleTerms": [
+              "تربيه",
+              "اسلاميه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه, اسلاميه; subject terms overlap: تربيه, اسلاميه; grade mismatch: catalog الرابع, Drive الثامن; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب التربية الفنية  الصف السادس.pdf",
+          "fileId": "1ndjFIqaYgZZcxBEQYhECIjLDLyGThZNW",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه"
+            ],
+            "titleTerms": [
+              "تربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه; subject terms overlap: تربيه; grade mismatch: catalog الرابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 6,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-fa153d047984",
+        "title": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الأول",
+        "filename": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الأول.pdf",
+        "grade": 4,
+        "subject": "الرياضيات",
+        "semester": "first",
+        "type": "student-book",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الأول.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثاني; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثاني; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف السادس.pdf",
+          "fileId": "1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive السادس; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-d11860d901b8",
+        "title": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الثاني",
+        "filename": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الثاني.pdf",
+        "grade": 4,
+        "subject": "الرياضيات",
+        "semester": "second",
+        "type": "student-book",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الثاني.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثاني; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثاني; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف السادس.pdf",
+          "fileId": "1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive السادس; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-daf4633a68b5",
+        "title": "الرياضيات كراسة التدريبات الجزء الأول - الصف الرابع",
+        "filename": "الرياضيات كراسة التدريبات الجزء الأول - الصف الرابع.pdf",
+        "grade": 4,
+        "subject": "الرياضيات",
+        "semester": "unknown",
+        "type": "workbook",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/الرياضيات كراسة التدريبات الجزء الأول - الصف الرابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الثالث.pdf",
+          "fileId": "1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات",
+              "تدريبات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات, تدريبات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثاني; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثاني; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-e141a3371d95",
+        "title": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الرابع",
+        "filename": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الرابع.pdf",
+        "grade": 4,
+        "subject": "الرياضيات",
+        "semester": "unknown",
+        "type": "workbook",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/الرياضيات كراسة التدريبات الجزء الثاني - الصف الرابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الثالث.pdf",
+          "fileId": "1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات",
+              "تدريبات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات, تدريبات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثالث; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثاني; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog الرابع, Drive الثاني; type mismatch: workbook vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-8156f1ac5cb3",
+        "title": "العلوم الفصل الدراسي الأول - الصف الرابع",
+        "filename": "العلوم الفصل الدراسي الأول - الصف الرابع.pdf",
+        "grade": 4,
+        "subject": "العلوم",
+        "semester": "first",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/العلوم الفصل الدراسي الأول - الصف الرابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول الصف الثالث.pdf",
+          "fileId": "1aqRFchgF07_2oA29oha9Hq589LkzFw7c",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثالث; term matches: first; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول الصف السادس.pdf",
+          "fileId": "1uVSgMUEIrtRCrW2MWU6gckUzOV1_zVrJ",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السادس; term matches: first; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول.pdf",
+          "fileId": "1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G",
+          "relativePath": "المناهج-الدراسية/الصف السابع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 7,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السابع; term matches: first; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "علوم كتاب التلميذ الفصل الأول الصف الثامن.pdf",
+          "fileId": "1q-uI_v7Dqt2nKxYanTDDilpF5SB7pgfI",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثامن; term matches: first; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "علوم كراسة النشاط الفصل الأول الصف الثامن.pdf",
+          "fileId": "1EIiPqMVIcbglW_RpqMy5721pWlHbVMN3",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثامن; term matches: first; type mismatch: unknown vs. workbook; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-2c4209e229e8",
+        "title": "العلوم كتاب التلميذ الفصل الثاني",
+        "filename": "العلوم كتاب التلميذ الفصل الثاني.pdf",
+        "grade": 4,
+        "subject": "العلوم",
+        "semester": "second",
+        "type": "student-book",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/العلوم كتاب التلميذ الفصل الثاني.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "علوم كتاب التلميذ الفصل الثاني الصف الثامن.pdf",
+          "fileId": "1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "second",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثامن; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس.pdf",
+          "fileId": "10r5c1zeNaKANh_Ihs17uMTOFFWx9Iyk1",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "second",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السادس; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الجزء الأول الصف التاسع.pdf",
+          "fileId": "1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0",
+          "relativePath": "المناهج-الدراسية/الصف التاسع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 9,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive التاسع; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الجزء الثاني.pdf",
+          "fileId": "18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثالث; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول الصف الثالث.pdf",
+          "fileId": "1aqRFchgF07_2oA29oha9Hq589LkzFw7c",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "first",
+              "match": false,
+              "conflict": true
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثالث; term mismatch: catalog second, Drive first; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-74dbd4e5dd84",
+        "title": "العلوم كراسة الأنشطة الفصل الأول - الصف الرابع",
+        "filename": "العلوم كراسة الأنشطة الفصل الأول - الصف الرابع.pdf",
+        "grade": 4,
+        "subject": "العلوم",
+        "semester": "first",
+        "type": "activity-book",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/العلوم كراسة الأنشطة الفصل الأول - الصف الرابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول الصف الثالث.pdf",
+          "fileId": "1aqRFchgF07_2oA29oha9Hq589LkzFw7c",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثالث; term matches: first; type mismatch: activity-book vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول الصف السادس.pdf",
+          "fileId": "1uVSgMUEIrtRCrW2MWU6gckUzOV1_zVrJ",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السادس; term matches: first; type mismatch: activity-book vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول.pdf",
+          "fileId": "1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G",
+          "relativePath": "المناهج-الدراسية/الصف السابع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 7,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السابع; term matches: first; type mismatch: activity-book vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "علوم كتاب التلميذ الفصل الأول الصف الثامن.pdf",
+          "fileId": "1q-uI_v7Dqt2nKxYanTDDilpF5SB7pgfI",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثامن; term matches: first; type mismatch: activity-book vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "علوم كراسة النشاط الفصل الأول الصف الثامن.pdf",
+          "fileId": "1EIiPqMVIcbglW_RpqMy5721pWlHbVMN3",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "first",
+              "drive": "first",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثامن; term matches: first; type mismatch: activity-book vs. workbook; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-6faca6590f6e",
+        "title": "العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع",
+        "filename": "العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع.pdf",
+        "grade": 4,
+        "subject": "العلوم",
+        "semester": "second",
+        "type": "activity-book",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس.pdf",
+          "fileId": "10r5c1zeNaKANh_Ihs17uMTOFFWx9Iyk1",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "second",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السادس; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "علوم كتاب التلميذ الفصل الثاني الصف الثامن.pdf",
+          "fileId": "1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "second",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثامن; term matches: second; type mismatch: activity-book vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الجزء الأول الصف التاسع.pdf",
+          "fileId": "1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0",
+          "relativePath": "المناهج-الدراسية/الصف التاسع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 9,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive التاسع; Drive filename does not establish the catalog term; type mismatch: activity-book vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الجزء الثاني.pdf",
+          "fileId": "18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثالث; Drive filename does not establish the catalog term; type mismatch: activity-book vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول الصف الثالث.pdf",
+          "fileId": "1aqRFchgF07_2oA29oha9Hq589LkzFw7c",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "first",
+              "match": false,
+              "conflict": true
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive الثالث; term mismatch: catalog second, Drive first; type mismatch: activity-book vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-40902ee8128a",
+        "title": "اللغة العربية الصف الرابع",
+        "filename": "اللغة العربية الصف الرابع.pdf",
+        "grade": 4,
+        "subject": "اللغة العربية",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/اللغة العربية الصف الرابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "اللغة الأمازيغية كراسة الخط - الصف الرابع - [libyabooks.com].pdf",
+          "fileId": "1K1zoacVbzEdkOLShQyY5SjSCQ4H-EC0M",
+          "relativePath": "المناهج-الدراسية",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 4,
+              "match": true,
+              "conflict": false
+            },
+            "subjectTerms": [
+              "لغه"
+            ],
+            "titleTerms": [
+              "لغه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه; subject terms overlap: لغه; grade matches: الرابع; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "اللغة الامازيغية كتاب التلميذ - الصف الرابع - [libyabooks.com].pdf",
+          "fileId": "1e4QUZLVuUt-un37gan8oJAZiZ8gi2Qdm",
+          "relativePath": "المناهج-الدراسية",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 4,
+              "match": true,
+              "conflict": false
+            },
+            "subjectTerms": [
+              "لغه"
+            ],
+            "titleTerms": [
+              "لغه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: لغه; subject terms overlap: لغه; grade matches: الرابع; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "اللغة العربية الصف الثاني.pdf",
+          "fileId": "1T33Idl8lwBFLSuoSCrCNdXLCaUCf2JII",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "titleTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog الرابع, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "اللغة العربية الصف السادس.pdf",
+          "fileId": "16xHfTjBLUF8jwzgwFOymxCvwSfqGCWAd",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "titleTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog الرابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب اللغة العربية الصف الثالث.pdf",
+          "fileId": "1pXRMWvRkmCxm-YQXohs4z5AYl-dEAUpW",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "titleTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog الرابع, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-526e6f672d64",
+        "title": "كتاب الحاسوب الصف الرابع",
+        "filename": "كتاب الحاسوب الصف الرابع.pdf",
+        "grade": 4,
+        "subject": "الحاسوب",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف الرابع/كتاب الحاسوب الصف الرابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "كتاب الحاسوب الصف التاسع.pdf",
+          "fileId": "1SgQrihScfdtRvPymvP8bjRF3QWTsDB1y",
+          "relativePath": "المناهج-الدراسية/الصف التاسع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 9,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الرابع, Drive التاسع; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف الثالث.pdf",
+          "fileId": "1Gj1F_3xaJjYAFymajHRQ1YOSbk6Qeqkl",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الرابع, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف الثامن.pdf",
+          "fileId": "1d4if-KFlun_EZTbLB-YKJqrVbBJIl-ZO",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الرابع, Drive الثامن; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف الثاني.pdf",
+          "fileId": "14bPwCeKdmqdJP1-X6YbIcF-cJvishyiu",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الرابع, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف السادس.pdf",
+          "fileId": "1VGJlnZce5BdYn7fbsN-jBbBce2LUv7x5",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 4,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog الرابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 0,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-2226f7fb024f",
+        "title": "العلوم كتاب التلميذ الفصل الثاني",
+        "filename": "العلوم كتاب التلميذ الفصل الثاني.pdf",
+        "grade": 7,
+        "subject": "العلوم",
+        "semester": "second",
+        "type": "student-book",
+        "relativePath": "المناهج-الدراسية/الصف السابع/العلوم كتاب التلميذ الفصل الثاني.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "العلوم كتاب التلميذ الفصل الأول.pdf",
+          "fileId": "1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G",
+          "relativePath": "المناهج-الدراسية/الصف السابع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 7,
+              "match": true,
+              "conflict": false
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "first",
+              "match": false,
+              "conflict": true
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade matches: السابع; term mismatch: catalog second, Drive first; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "علوم كتاب التلميذ الفصل الثاني الصف الثامن.pdf",
+          "fileId": "1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "second",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog السابع, Drive الثامن; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس.pdf",
+          "fileId": "10r5c1zeNaKANh_Ihs17uMTOFFWx9Iyk1",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": "second",
+              "match": true,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog السابع, Drive السادس; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الجزء الأول الصف التاسع.pdf",
+          "fileId": "1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0",
+          "relativePath": "المناهج-الدراسية/الصف التاسع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 9,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog السابع, Drive التاسع; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "العلوم كتاب التلميذ الجزء الثاني.pdf",
+          "fileId": "18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "علوم"
+            ],
+            "titleTerms": [
+              "علوم"
+            ],
+            "term": {
+              "catalog": "second",
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog السابع, Drive الثالث; Drive filename does not establish the catalog term; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-6170ef28ce87",
+        "title": "اللغة العربية الصف السابع",
+        "filename": "اللغة العربية الصف السابع.pdf",
+        "grade": 7,
+        "subject": "اللغة العربية",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف السابع/اللغة العربية الصف السابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "اللغة العربية الصف الثاني.pdf",
+          "fileId": "1T33Idl8lwBFLSuoSCrCNdXLCaUCf2JII",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "titleTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog السابع, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "اللغة العربية الصف السادس.pdf",
+          "fileId": "16xHfTjBLUF8jwzgwFOymxCvwSfqGCWAd",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "titleTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog السابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب اللغة العربية الصف الثالث.pdf",
+          "fileId": "1pXRMWvRkmCxm-YQXohs4z5AYl-dEAUpW",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "titleTerms": [
+              "لغه",
+              "عربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog السابع, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "اللغة الأمازيغية - الصف الأول - [libyabooks.com].pdf",
+          "fileId": "1h66TqbTbezw-Pcqmt5UuEdDejQ172Ndo",
+          "relativePath": "المناهج-الدراسية",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 1,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه"
+            ],
+            "titleTerms": [
+              "لغه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه; subject terms overlap: لغه; grade mismatch: catalog السابع, Drive الأول; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "اللغة الأمازيغية - الصف الثاني - [libyabooks.com].pdf",
+          "fileId": "1ZmWgPQB_f7_Wq_wmzMX_n93U5pt8mSEV",
+          "relativePath": "المناهج-الدراسية",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "لغه"
+            ],
+            "titleTerms": [
+              "لغه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: لغه; subject terms overlap: لغه; grade mismatch: catalog السابع, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 4,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-cadbdc9ac6ec",
+        "title": "كتاب التربية الوطنية الصف السابع",
+        "filename": "كتاب التربية الوطنية الصف السابع.pdf",
+        "grade": 7,
+        "subject": "التربية الوطنية",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف السابع/كتاب التربية الوطنية الصف السابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "التربية الإسلامية الصف الثالث.pdf",
+          "fileId": "1up5BdVZ213B3LuluBGDKNvZEDmeKj7L9",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه"
+            ],
+            "titleTerms": [
+              "تربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه; subject terms overlap: تربيه; grade mismatch: catalog السابع, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "التربية الإسلامية الصف الثاني.pdf",
+          "fileId": "1y93XKP9JKxyx7_bGLHnbDu0sn8valT6C",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه"
+            ],
+            "titleTerms": [
+              "تربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه; subject terms overlap: تربيه; grade mismatch: catalog السابع, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "التربية الاسلامية للصف الثامن.pdf",
+          "fileId": "1bMfrOuBrYP1-3ObeK2BUSixWCNsbafZN",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه"
+            ],
+            "titleTerms": [
+              "تربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه; subject terms overlap: تربيه; grade mismatch: catalog السابع, Drive الثامن; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب التربية الفنية  الصف السادس.pdf",
+          "fileId": "1ndjFIqaYgZZcxBEQYhECIjLDLyGThZNW",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه"
+            ],
+            "titleTerms": [
+              "تربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه; subject terms overlap: تربيه; grade mismatch: catalog السابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كراسة_التربية_الفنية_المصورة.pdf",
+          "fileId": "17r-U1q95z8y7N068BfAgjyA9r6gwhNTE",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "تربيه"
+            ],
+            "titleTerms": [
+              "تربيه"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: تربيه; subject terms overlap: تربيه; grade mismatch: catalog السابع, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-bda31061970a",
+        "title": "كتاب الحاسوب الصف السابع",
+        "filename": "كتاب الحاسوب الصف السابع.pdf",
+        "grade": 7,
+        "subject": "الحاسوب",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف السابع/كتاب الحاسوب الصف السابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "كتاب الحاسوب الصف التاسع.pdf",
+          "fileId": "1SgQrihScfdtRvPymvP8bjRF3QWTsDB1y",
+          "relativePath": "المناهج-الدراسية/الصف التاسع",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 9,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog السابع, Drive التاسع; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف الثالث.pdf",
+          "fileId": "1Gj1F_3xaJjYAFymajHRQ1YOSbk6Qeqkl",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog السابع, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف الثامن.pdf",
+          "fileId": "1d4if-KFlun_EZTbLB-YKJqrVbBJIl-ZO",
+          "relativePath": "المناهج-الدراسية/الصف الثامن",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 8,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog السابع, Drive الثامن; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف الثاني.pdf",
+          "fileId": "14bPwCeKdmqdJP1-X6YbIcF-cJvishyiu",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog السابع, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "كتاب الحاسوب الصف السادس.pdf",
+          "fileId": "1VGJlnZce5BdYn7fbsN-jBbBce2LUv7x5",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "حاسوب"
+            ],
+            "titleTerms": [
+              "حاسوب"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": false
+          },
+          "explanation": "informative title/filename terms overlap: حاسوب; subject terms overlap: حاسوب; grade mismatch: catalog السابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 0,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    },
+    {
+      "catalogBook": {
+        "catalogId": "book-cb7311c6b777",
+        "title": "كتاب الرياضيات الصف السابع",
+        "filename": "كتاب الرياضيات الصف السابع.pdf",
+        "grade": 7,
+        "subject": "الرياضيات",
+        "semester": "unknown",
+        "type": "unknown",
+        "relativePath": "المناهج-الدراسية/الصف السابع/كتاب الرياضيات الصف السابع.pdf"
+      },
+      "driveRecordsCompared": 49,
+      "suggestions": [
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+          "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog السابع, Drive الثالث; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+          "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+          "relativePath": "المناهج-الدراسية/الصف الثالث",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 3,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog السابع, Drive الثالث; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+          "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog السابع, Drive الثاني; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+          "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+          "relativePath": "المناهج-الدراسية/الصف الثاني",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 2,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog السابع, Drive الثاني; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "filename": "الرياضيات كتاب التلميذ الصف السادس.pdf",
+          "fileId": "1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK",
+          "relativePath": "المناهج-الدراسية/الصف السادس",
+          "confidence": "low",
+          "matchingSignals": {
+            "exactFilename": false,
+            "grade": {
+              "catalog": 7,
+              "drive": 6,
+              "match": false,
+              "conflict": true
+            },
+            "subjectTerms": [
+              "رياضيات"
+            ],
+            "titleTerms": [
+              "رياضيات"
+            ],
+            "term": {
+              "catalog": null,
+              "drive": null,
+              "match": false,
+              "conflict": false
+            },
+            "typeConflict": true
+          },
+          "explanation": "informative title/filename terms overlap: رياضيات; subject terms overlap: رياضيات; grade mismatch: catalog السابع, Drive السادس; type mismatch: unknown vs. student-book; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "additionalRelevantCandidatesNotShown": 1,
+      "conclusion": "Potential candidates are leads only; conflicts and missing evidence are documented per candidate."
+    }
+  ],
+  "extraDriveFileInvestigations": [
+    {
+      "filename": "كتاب-القران-الكريم-الصف-السادس.pdf",
+      "fileId": "1PUOaM4SKXwP3XeC_WgVbEl6mUN21gaQI",
+      "relativePath": "المناهج-الدراسية",
+      "grade": 6,
+      "term": null,
+      "relatedMissingBooks": [
+        {
+          "catalogId": "book-51e3dee0a146",
+          "title": "كتاب التربية الإسلامية الصف الأول",
+          "grade": 1,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade mismatch: catalog الأول, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-ff721385c878",
+          "title": "التربية الإسلامية الصف الرابع",
+          "grade": 4,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade mismatch: catalog الرابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "conclusion": "Potential relationship(s) listed, but no assignment is justified without resolving differences."
+    },
+    {
+      "filename": "كتاب-القران-الكريم-الصف-الخامس.pdf",
+      "fileId": "1_oJAi2DOUTd29LgFrutmjUapu3gSZB1q",
+      "relativePath": "المناهج-الدراسية",
+      "grade": 5,
+      "term": null,
+      "relatedMissingBooks": [
+        {
+          "catalogId": "book-51e3dee0a146",
+          "title": "كتاب التربية الإسلامية الصف الأول",
+          "grade": 1,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade mismatch: catalog الأول, Drive الخامس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-ff721385c878",
+          "title": "التربية الإسلامية الصف الرابع",
+          "grade": 4,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade mismatch: catalog الرابع, Drive الخامس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "conclusion": "Potential relationship(s) listed, but no assignment is justified without resolving differences."
+    },
+    {
+      "filename": "كتاب-القران-الكريم-الصف-الرابع.pdf",
+      "fileId": "1uMf2oCW-FdtFfaoLWLlCdx2DNd6GMSeH",
+      "relativePath": "المناهج-الدراسية",
+      "grade": 4,
+      "term": null,
+      "relatedMissingBooks": [
+        {
+          "catalogId": "book-ff721385c878",
+          "title": "التربية الإسلامية الصف الرابع",
+          "grade": 4,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": true,
+          "gradeConflict": false,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade matches: الرابع; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-51e3dee0a146",
+          "title": "كتاب التربية الإسلامية الصف الأول",
+          "grade": 1,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade mismatch: catalog الأول, Drive الرابع; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "conclusion": "Potential relationship(s) listed, but no assignment is justified without resolving differences."
+    },
+    {
+      "filename": "كتاب-القران-الكريم-الثالث-الابتدائي.pdf",
+      "fileId": "1VU_gz2JsgGvNsxYObzZnuxl3Vo3sR6r3",
+      "relativePath": "المناهج-الدراسية",
+      "grade": 3,
+      "term": null,
+      "relatedMissingBooks": [
+        {
+          "catalogId": "book-51e3dee0a146",
+          "title": "كتاب التربية الإسلامية الصف الأول",
+          "grade": 1,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade mismatch: catalog الأول, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-ff721385c878",
+          "title": "التربية الإسلامية الصف الرابع",
+          "grade": 4,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade mismatch: catalog الرابع, Drive الثالث; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "conclusion": "Potential relationship(s) listed, but no assignment is justified without resolving differences."
+    },
+    {
+      "filename": "كتاب-القران-الكريم-الثاني-الابتدائي.pdf",
+      "fileId": "1g9ylzDpstCa_s8MbY5PadDPTX4po9mOQ",
+      "relativePath": "المناهج-الدراسية",
+      "grade": 2,
+      "term": null,
+      "relatedMissingBooks": [
+        {
+          "catalogId": "book-51e3dee0a146",
+          "title": "كتاب التربية الإسلامية الصف الأول",
+          "grade": 1,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade mismatch: catalog الأول, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-ff721385c878",
+          "title": "التربية الإسلامية الصف الرابع",
+          "grade": 4,
+          "subject": "التربية الإسلامية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [],
+          "titleTerms": [],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "possible broad religious-subject relationship only; Qur?an is not a title-level match for Islamic Education; grade mismatch: catalog الرابع, Drive الثاني; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "conclusion": "Potential relationship(s) listed, but no assignment is justified without resolving differences."
+    },
+    {
+      "filename": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس.pdf",
+      "fileId": "10r5c1zeNaKANh_Ihs17uMTOFFWx9Iyk1",
+      "relativePath": "المناهج-الدراسية/الصف السادس",
+      "grade": 6,
+      "term": "second",
+      "relatedMissingBooks": [
+        {
+          "catalogId": "book-d4e763b2058f",
+          "title": "العلوم كتاب التلميذ الفصل الأول الصف الخامس",
+          "grade": 5,
+          "subject": "العلوم",
+          "semester": "first",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "علوم"
+          ],
+          "titleTerms": [
+            "علوم"
+          ],
+          "termMatch": false,
+          "termConflict": true,
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive السادس; term mismatch: catalog first, Drive second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-0100f3685fc3",
+          "title": "العلوم كتاب التلميذ الفصل الثاني الصف الخامس",
+          "grade": 5,
+          "subject": "العلوم",
+          "semester": "second",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "علوم"
+          ],
+          "titleTerms": [
+            "علوم"
+          ],
+          "termMatch": true,
+          "termConflict": false,
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الخامس, Drive السادس; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-8156f1ac5cb3",
+          "title": "العلوم الفصل الدراسي الأول - الصف الرابع",
+          "grade": 4,
+          "subject": "العلوم",
+          "semester": "first",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "علوم"
+          ],
+          "titleTerms": [
+            "علوم"
+          ],
+          "termMatch": false,
+          "termConflict": true,
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السادس; term mismatch: catalog first, Drive second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-2c4209e229e8",
+          "title": "العلوم كتاب التلميذ الفصل الثاني",
+          "grade": 4,
+          "subject": "العلوم",
+          "semester": "second",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "علوم"
+          ],
+          "titleTerms": [
+            "علوم"
+          ],
+          "termMatch": true,
+          "termConflict": false,
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السادس; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-74dbd4e5dd84",
+          "title": "العلوم كراسة الأنشطة الفصل الأول - الصف الرابع",
+          "grade": 4,
+          "subject": "العلوم",
+          "semester": "first",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "علوم"
+          ],
+          "titleTerms": [
+            "علوم"
+          ],
+          "termMatch": false,
+          "termConflict": true,
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السادس; term mismatch: catalog first, Drive second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-6faca6590f6e",
+          "title": "العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع",
+          "grade": 4,
+          "subject": "العلوم",
+          "semester": "second",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "علوم"
+          ],
+          "titleTerms": [
+            "علوم"
+          ],
+          "termMatch": true,
+          "termConflict": false,
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog الرابع, Drive السادس; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-2226f7fb024f",
+          "title": "العلوم كتاب التلميذ الفصل الثاني",
+          "grade": 7,
+          "subject": "العلوم",
+          "semester": "second",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "علوم"
+          ],
+          "titleTerms": [
+            "علوم"
+          ],
+          "termMatch": true,
+          "termConflict": false,
+          "explanation": "informative title/filename terms overlap: علوم; subject terms overlap: علوم; grade mismatch: catalog السابع, Drive السادس; term matches: second; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "conclusion": "Potential relationship(s) listed, but no assignment is justified without resolving differences."
+    },
+    {
+      "filename": "كتاب الاجتماعيات الصف السادس.pdf",
+      "fileId": "1LQbVYMuz-DQzKlpH9AJO9ibkrwthrlDX",
+      "relativePath": "المناهج-الدراسية/الصف السادس",
+      "grade": 6,
+      "term": null,
+      "relatedMissingBooks": [
+        {
+          "catalogId": "book-1bdd802391eb",
+          "title": "إجتماعيات الصف الرابع",
+          "grade": 4,
+          "subject": null,
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "اجتماعيات"
+          ],
+          "titleTerms": [
+            "اجتماعيات"
+          ],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "informative title/filename terms overlap: اجتماعيات; subject terms overlap: اجتماعيات; grade mismatch: catalog الرابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "conclusion": "Potential relationship(s) listed, but no assignment is justified without resolving differences."
+    },
+    {
+      "filename": "اللغة العربية الصف السادس.pdf",
+      "fileId": "16xHfTjBLUF8jwzgwFOymxCvwSfqGCWAd",
+      "relativePath": "المناهج-الدراسية/الصف السادس",
+      "grade": 6,
+      "term": null,
+      "relatedMissingBooks": [
+        {
+          "catalogId": "book-bd94666f590c",
+          "title": "كتاب اللغة العربية الصف الأول",
+          "grade": 1,
+          "subject": "اللغة العربية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "لغه",
+            "عربيه"
+          ],
+          "titleTerms": [
+            "لغه",
+            "عربيه"
+          ],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog الأول, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-40902ee8128a",
+          "title": "اللغة العربية الصف الرابع",
+          "grade": 4,
+          "subject": "اللغة العربية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "لغه",
+            "عربيه"
+          ],
+          "titleTerms": [
+            "لغه",
+            "عربيه"
+          ],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog الرابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        },
+        {
+          "catalogId": "book-6170ef28ce87",
+          "title": "اللغة العربية الصف السابع",
+          "grade": 7,
+          "subject": "اللغة العربية",
+          "semester": "unknown",
+          "confidence": "low",
+          "gradeMatch": false,
+          "gradeConflict": true,
+          "subjectTerms": [
+            "لغه",
+            "عربيه"
+          ],
+          "titleTerms": [
+            "لغه",
+            "عربيه"
+          ],
+          "termMatch": false,
+          "termConflict": false,
+          "explanation": "informative title/filename terms overlap: لغه, عربيه; subject terms overlap: لغه, عربيه; grade mismatch: catalog السابع, Drive السادس; low-confidence lead only; not sufficient to assign",
+          "suggestionOnly": true
+        }
+      ],
+      "conclusion": "Potential relationship(s) listed, but no assignment is justified without resolving differences."
+    },
+    {
+      "filename": "G2 Primary 2 PB.pdf",
+      "fileId": "1A9tR541YMO3c4ujnbqDmmqfgIdc6Ws3q",
+      "relativePath": "المناهج-الدراسية/الصف الثاني",
+      "grade": 2,
+      "term": null,
+      "relatedMissingBooks": [],
+      "conclusion": "No meaningful link to the missing books was identified from name, subject, grade, or term."
+    },
+    {
+      "filename": "G2 Primary 2 AB.pdf",
+      "fileId": "1DagQyK3WYsKQNGQ2OQPw_N7eqy2CjvsE",
+      "relativePath": "المناهج-الدراسية/الصف الثاني",
+      "grade": 2,
+      "term": null,
+      "relatedMissingBooks": [],
+      "conclusion": "No meaningful link to the missing books was identified from name, subject, grade, or term."
+    },
+    {
+      "filename": "G3 Primary 3 PB.pdf",
+      "fileId": "1dGl8-O3RJ4VRTCWAg7LkNinbctThQrOI",
+      "relativePath": "المناهج-الدراسية/الصف الثالث",
+      "grade": 3,
+      "term": null,
+      "relatedMissingBooks": [],
+      "conclusion": "No meaningful link to the missing books was identified from name, subject, grade, or term."
+    },
+    {
+      "filename": "G3 Primary 3 AB.pdf",
+      "fileId": "1YWl613Wc6mQksqWo-qiTZkhKtxVEpeEL",
+      "relativePath": "المناهج-الدراسية/الصف الثالث",
+      "grade": 3,
+      "term": null,
+      "relatedMissingBooks": [],
+      "conclusion": "No meaningful link to the missing books was identified from name, subject, grade, or term."
+    }
+  ],
+  "ambiguousGrade1ArtWorkbook": {
+    "catalogBook": {
+      "catalogId": "book-1f7716172e36",
+      "title": "كراسة_التربية_الفنية_المصورة",
+      "filename": "كراسة_التربية_الفنية_المصورة.pdf",
+      "grade": 1,
+      "relativePath": "المناهج-الدراسية/الصف الأول/كراسة_التربية_الفنية_المصورة.pdf"
+    },
+    "candidates": [
+      {
+        "filename": "كراسة_التربية_الفنية_المصورة.pdf",
+        "fileId": "17r-U1q95z8y7N068BfAgjyA9r6gwhNTE",
+        "relativePath": "المناهج-الدراسية/الصف الثاني",
+        "grade": 2,
+        "gradeMatchesCatalog": false,
+        "confidence": "low",
+        "explanation": "Exact filename, but folder/name indicate Grade 2; catalog is Grade 1. No assignment."
+      },
+      {
+        "filename": "كراسة_التربية_الفنية_المصورة.pdf",
+        "fileId": "1yyTTruJRFBvqpeplINpRDRJzrNxsPBe2",
+        "relativePath": "المناهج-الدراسية/الصف الثالث",
+        "grade": 3,
+        "gradeMatchesCatalog": false,
+        "confidence": "low",
+        "explanation": "Exact filename, but folder/name indicate Grade 3; catalog is Grade 1. No assignment."
+      }
+    ],
+    "conclusion": "Neither candidate is from the Grade 1 folder; both IDs remain unassigned. The repeated filename is present in Grade 2 and Grade 3 folders only."
+  },
+  "nestedFolderAssessment": {
+    "finding": "All relative_path values were considered, and filename grade/term clues were used when the CSV path was only the library root.",
+    "limitation": "The export lists 49 records, but this report cannot independently confirm whether Drive contains files omitted from the export."
+  },
+  "decision": {
+    "websiteModified": false,
+    "catalogModified": false,
+    "localPdfsModified": false,
+    "idsAssigned": false,
+    "approvalRequiredBeforeMigration": true
+  }
+}
