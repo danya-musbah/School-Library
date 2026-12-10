@@ -11,6 +11,12 @@
     <title>المكتبة الرقمية للمناهج الدراسية الليبية</title>
     <link rel="icon" href="./assets/favicon_io/favicon.ico" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Reem+Kufi:wght@500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./assets/css/main.css" />
     <script type="module" src="./assets/js/app.js"></script>
   </head>
@@ -40,15 +46,16 @@
         <a href="#home">الرئيسية</a><a href="#library">المكتبة</a
         ><a href="#about">عن المكتبة</a>
       </nav>
+      <a class="header-cta" href="#library">ابدأ القراءة</a>
     </header>
 
     <main id="main">
       <section id="home" class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">معرفة أقرب إليك</p>
+          <p class="eyebrow">مكتبة مدرسة رواد العلم</p>
           <h1>معرفتك تبدأ <em>من هنا</em></h1>
           <p class="hero-lede">
-            تصفّح الكتب حسب الصف والمادة والفصل، وتحقق من حالة الملف قبل فتحه أو تحميله.
+            تصفّح مناهج المدرسة حسب الصف والمادة والفصل، واقرأ الكتاب المتاح أو حمّله.
           </p>
           <form id="search-form" class="search-form" role="search">
             <label class="sr-only" for="search-input">ابحث في الكتب</label>
@@ -209,14 +216,14 @@
     </main>
 
     <footer class="site-footer">
+      <div class="footer-base" aria-hidden="true"></div>
+      <div class="footer-floor" aria-hidden="true"></div>
+      <div class="footer-plate">
       <div class="footer-grid">
         <section>
           <h2>مدرسة رواد العلم الأولى للتعليم الحديث</h2>
           <p lang="en" dir="ltr">Pioneers of Science School</p>
-          <p>مقدمة من مدرسة رواد العلم الأولى للتعليم الحديث لطلابها</p>
-          <small
-            >دولة ليبيا — وزارة التربية والتعليم — مراقبة تعليم تاجوراء</small
-          >
+          <p>مكتبة رقمية لخدمة طلاب المدرسة وأسرهم ومعلميهم.</p>
         </section>
         <section>
           <h2>المكتبة الرقمية</h2>
@@ -224,12 +231,11 @@
           <a href="#library">تصفّح الكتب</a>
         </section>
         <section class="developer">
-          <h2>التطوير والملكية</h2>
+          <h2>التطوير</h2>
           <p>
-            تطوير مستقل بواسطة <strong>Danya Mahmoud Saleh Musbah</strong
+            تطوير بواسطة <strong>Danya Musbah</strong
             ><br /><span>Software Engineering Graduate · Tripoli, Libya</span>
           </p>
-          <a href="mailto:danyamusbah8@gmail.com">danyamusbah8@gmail.com</a>
           <div class="social-links">
             <a
               href="https://github.com/danya-musbah"
@@ -247,7 +253,7 @@
               rel="noreferrer"
               >YouTube</a
             ><a
-              href="https://danya-musbah.github.io/portfolio/"
+              href="https://danya-musbah.github.io/portfolio"
               target="_blank"
               rel="noreferrer"
               >Portfolio</a
@@ -256,11 +262,40 @@
         </section>
       </div>
       <div class="copyright">
-        <span
-          >واجهة مستقلة مقدّمة لطلاب المدرسة وليست الموقع الرسمي للمدرسة.</span
+        <span>حقوق الكتب ومحتواها لأصحابها المعنيين.</span
         ><span>© <span id="year"></span> المكتبة الرقمية</span>
       </div>
+      </div>
     </footer>
+
+    <dialog
+      id="book-details-dialog"
+      class="book-details-dialog"
+      aria-labelledby="book-details-title"
+    >
+      <button
+        id="close-book-details"
+        class="details-close icon-button"
+        type="button"
+        aria-label="إغلاق تفاصيل الكتاب"
+      >
+        ×
+      </button>
+      <div class="details-layout">
+        <div id="details-cover" class="details-cover"></div>
+        <div class="details-copy">
+          <p class="eyebrow" id="details-type"></p>
+          <h2 id="book-details-title"></h2>
+          <dl id="details-meta" class="details-meta"></dl>
+          <p id="details-status" class="details-status"></p>
+          <div class="details-actions">
+            <button id="details-read" type="button">اقرأ الكتاب</button>
+            <a id="details-download" class="button-link" hidden>تحميل PDF</a>
+            <button id="details-share" type="button">مشاركة</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
 
     <dialog
       id="reader-dialog"

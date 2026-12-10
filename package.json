@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "node scripts/serve.mjs",
     "dev": "node scripts/serve.mjs",
     "scan": "node scripts/scan-books.mjs",
     "validate": "node scripts/validate-catalog.mjs",

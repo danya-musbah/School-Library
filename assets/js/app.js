@@ -6,6 +6,7 @@ const stageNames = { primary: "المرحلة الابتدائية", preparatory
 const semesterNames = { first: "الفصل الأول", second: "الفصل الثاني", both: "الفصلان", none: "غير محدد", unknown: "غير معروف" };
 const typeNames = { "student-book": "كتاب تلميذ", workbook: "كراسة تدريبات", "activity-book": "كراسة أنشطة", "teacher-guide": "دليل معلم", "handwriting-book": "كراسة خط", supplementary: "مادة مساندة", unknown: "النوع غير محدد" };
 const normalize = (value) => String(value ?? "").normalize("NFD").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/g, " ").toLocaleLowerCase("ar");
+const formatNumber = (value, options) => new Intl.NumberFormat("en-US", options).format(value);
 const baseURL = new URL("../../", import.meta.url);
 const assetURL = (path) => new URL(path.split("/").map(encodeURIComponent).join("/"), baseURL).href;
 const driveFileURL = (fileId, action) => {
@@ -63,7 +64,7 @@ function renderBooks() {
     button.setAttribute("aria-pressed", String(button.dataset.grade === selectedGrade));
   });
   const books = matchingBooks();
-  $("#result-count").textContent = `${books.length} من ${state.books.length} كتاب`;
+  $("#result-count").textContent = `${formatNumber(books.length)} من ${formatNumber(state.books.length)} كتاب`;
   const active = [];
   const data = new FormData(controls);
   if (state.query) active.push(`البحث: ${state.query}`);
@@ -85,13 +86,10 @@ function renderBooks() {
 }
 
 function bookCard(book) {
-  const size = book.size ? `${new Intl.NumberFormat("ar", { maximumFractionDigits: 1 }).format(book.size / (1024 * 1024))} ميجابايت` : "";
+  const size = book.size ? `${formatNumber(book.size / (1024 * 1024), { maximumFractionDigits: 1 })} ميجابايت` : "";
   const details = [book.grade ? `الصف ${gradeNames[book.grade - 1]}` : "صف غير محدد", book.subject || "مادة غير محددة", book.semester && book.semester !== "none" ? semesterNames[book.semester] : "", size].filter(Boolean);
-  const cover = book.cover ? `<img loading="lazy" decoding="async" src="${assetURL(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">` : "";
-  const coverContent = `${cover}<span class="cover-label"><small>${escapeHTML(book.subject || "من المناهج الدراسية")}</small><strong>${escapeHTML(book.title)}</strong><span>${book.grade ? `الصف ${gradeNames[book.grade - 1]}` : "صف غير محدد"}</span></span>`;
-  const coverControl = canOpenBook(book)
-    ? `<button class="book-cover" type="button" data-open="${escapeHTML(book.id)}" aria-label="اقرأ ${escapeHTML(book.title)}">${coverContent}</button>`
-    : `<div class="book-cover">${coverContent}</div>`;
+  const cover = book.cover ? `<img loading="lazy" decoding="async" src="${assetURL(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">` : `<span class="cover-fallback">${escapeHTML(book.subject || "كتاب مدرسي")}</span>`;
+  const coverControl = `<button class="book-cover" type="button" data-details="${escapeHTML(book.id)}" aria-label="عرض تفاصيل ${escapeHTML(book.title)}">${cover}</button>`;
   const fileAction = canOpenBook(book)
     ? book.fileSource === "drive"
       ? `<a href="${driveDownloadURL(book.driveFileId)}" target="_blank" rel="noopener noreferrer">تحميل PDF</a>`
@@ -103,14 +101,74 @@ function bookCard(book) {
 
 async function shareBook(book) {
   const url = new URL(`#/book/${encodeURIComponent(book.id)}`, location.href).href;
+  const copyFallback = async () => {
+    const text = `${book.title}\n${url}`;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.append(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+  };
   try {
     if (navigator.share) await navigator.share({ title: book.title, text: book.title, url });
-    else { await navigator.clipboard.writeText(`${book.title}\n${url}`); toast("تم نسخ عنوان الكتاب ورابطه."); }
+    else { await copyFallback(); toast("تم نسخ عنوان الكتاب ورابطه."); }
   } catch (error) {
     if (error?.name === "AbortError") return;
-    try { await navigator.clipboard.writeText(`${book.title}\n${url}`); toast("تم نسخ عنوان الكتاب ورابطه."); }
+    try { await copyFallback(); toast("تم نسخ عنوان الكتاب ورابطه."); }
     catch { toast("تعذّرت المشاركة أو النسخ في هذا المتصفح."); }
   }
+}
+
+function openDetails(book) {
+  const dialog = $("#book-details-dialog");
+  $("#book-details-title").textContent = book.title;
+  $("#details-type").textContent = book.type ? typeNames[book.type] || typeNames.unknown : "كتاب مدرسي";
+  $("#details-cover").innerHTML = book.cover
+    ? `<img src="${assetURL(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`
+    : `<span class="cover-fallback">${escapeHTML(book.subject || "كتاب مدرسي")}</span>`;
+  const meta = [
+    ["المرحلة", book.stage ? stageNames[book.stage] : "غير مصنّف"],
+    ["الصف", book.grade ? `الصف ${gradeNames[book.grade - 1]}` : "غير محدد"],
+    ["المادة", book.subject || "غير محددة"],
+    ["الفصل", book.semester && semesterNames[book.semester] ? semesterNames[book.semester] : "غير محدد"],
+    ["الجزء", book.part ? formatNumber(book.part) : "غير محدد"],
+    ["الحجم", book.size ? `${formatNumber(book.size / (1024 * 1024), { maximumFractionDigits: 1 })} ميجابايت` : "غير محدد"],
+  ];
+  $("#details-meta").innerHTML = meta.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("");
+  $("#details-status").textContent = canOpenBook(book) ? "الملف متاح للقراءة أو التنزيل." : fileStatusMessage(book);
+  const readButton = $("#details-read");
+  const download = $("#details-download");
+  readButton.hidden = !canOpenBook(book);
+  readButton.onclick = () => {
+    dialog.close();
+    openBook(book);
+  };
+  if (canOpenBook(book)) {
+    download.hidden = false;
+    if (book.fileSource === "drive") {
+      download.href = driveDownloadURL(book.driveFileId);
+      download.removeAttribute("download");
+      download.target = "_blank";
+      download.rel = "noopener noreferrer";
+    } else {
+      download.href = assetURL(book.pdf);
+      download.download = book.filename || `${book.title}.pdf`;
+      download.removeAttribute("target");
+      download.removeAttribute("rel");
+    }
+  } else {
+    download.hidden = true;
+  }
+  $("#details-share").onclick = () => shareBook(book);
+  if (!location.hash.endsWith("/details")) location.hash = `/book/${encodeURIComponent(book.id)}/details`;
+  if (!dialog.open) dialog.showModal();
 }
 
 function openBook(book, page = 1) {
@@ -237,11 +295,18 @@ async function runFullTextSearch(query) {
       const page = document?.pages.find((item) => item.page === record.page);
       return { book: state.books.find((candidate) => candidate.id === record.id), page: record.page, text: page?.text || "" };
     }).filter((hit) => hit.book && terms.every((term) => normalize(hit.text).includes(term)));
-    output.innerHTML = hits.length ? hits.slice(0, 30).map(({ book, page, text }) => `<article class="fulltext-result"><strong>${escapeHTML(book.title)} — صفحة ${page}</strong><p>${escapeHTML(text.slice(0, 260))}</p><button type="button" data-open-page="${book.id}" data-page="${page}">افتح عند هذه الصفحة</button></article>`).join("") : '<div class="empty-state">لا توجد نتائج في النص المفهرس. قد تكون بعض الكتب مصوّرة ولا تحتوي على نص قابل للاستخراج.</div>';
+    output.innerHTML = hits.length ? hits.slice(0, 30).map(({ book, page, text }) => `<article class="fulltext-result"><strong>${escapeHTML(book.title)} — صفحة ${formatNumber(page)}</strong><p>${escapeHTML(text.slice(0, 260))}</p><button type="button" data-open-page="${book.id}" data-page="${formatNumber(page)}">افتح عند هذه الصفحة</button></article>`).join("") : '<div class="empty-state">لا توجد نتائج في النص المفهرس. قد تكون بعض الكتب مصوّرة ولا تحتوي على نص قابل للاستخراج.</div>';
   } catch (error) { output.innerHTML = `<div class="empty-state">${escapeHTML(error.message)}</div>`; }
 }
 
 function routeFromHash() {
+  const detailsMatch = location.hash.match(/^#\/book\/([^/]+)\/details$/);
+  if (detailsMatch) {
+    const id = decodeURIComponent(detailsMatch[1]);
+    const book = state.books.find((item) => item.id === id);
+    if (book) openDetails(book);
+    return;
+  }
   const match = location.hash.match(/^#\/book\/([^?]+)(?:\?page=(\d+))?$/);
   if (!match) { if (readerDialog.open) readerDialog.close(); return; }
   const id = decodeURIComponent(match[1]);
@@ -285,6 +350,8 @@ async function init() {
   $("#book-shelves").addEventListener("click", (event) => {
     const open = event.target.closest("[data-open]");
     const share = event.target.closest("[data-share]");
+    const details = event.target.closest("[data-details]");
+    if (details) { const book = state.books.find((item) => item.id === details.dataset.details); if (book) openDetails(book); }
     if (open) { const book = state.books.find((item) => item.id === open.dataset.open); if (book) openBook(book); }
     if (share) { const book = state.books.find((item) => item.id === share.dataset.share); if (book) shareBook(book); }
   });
@@ -295,6 +362,10 @@ async function init() {
       if (canOpenBook(book)) openBook(book, Number(button.dataset.page) || 1);
       else toast(fileStatusMessage(book));
     }
+  });
+  $("#close-book-details").addEventListener("click", () => $("#book-details-dialog").close());
+  $("#book-details-dialog").addEventListener("close", () => {
+    if (location.hash.endsWith("/details")) history.replaceState(null, "", `${location.pathname}${location.search}#library`);
   });
   $("#close-reader").addEventListener("click", () => readerDialog.close());
   readerDialog.addEventListener("close", () => { state.reader?.destroy(); state.reader = null; if (location.hash.startsWith("#/book/")) history.replaceState(null, "", `${location.pathname}${location.search}#library`); });
