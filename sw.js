@@ -10,6 +10,20 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(caches.open("school-library-books-v1").then((cache) => cache.match(request).then((cached) => cached || fetch(request))));
     return;
   }
+  if (url.pathname.endsWith("/data/library.json")) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await (await caches.open(CACHE)).put(request, response.clone());
+        return response;
+      } catch (error) {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        throw error;
+      }
+    })());
+    return;
+  }
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).catch(() => caches.match(request).then((cached) => cached || caches.match("./offline.html"))));
     return;

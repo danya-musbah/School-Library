@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T09:51:13.926Z",
+  "generatedAt": "2026-12-10T09:56:09.706Z",
   "books": [
     {
       "id": "book-4e357c12260f",
@@ -237,7 +237,11 @@
       "description": "",
       "driveFileId": "1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-cdb0491ed00e",
@@ -260,7 +264,11 @@
       "description": "",
       "driveFileId": "1SgQrihScfdtRvPymvP8bjRF3QWTsDB1y",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-1b53a8c6b098",
@@ -283,7 +291,11 @@
       "description": "",
       "driveFileId": "1up5BdVZ213B3LuluBGDKNvZEDmeKj7L9",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-a4cae56b8101",
@@ -306,7 +318,11 @@
       "description": "",
       "driveFileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-e96b6096e981",
@@ -329,7 +345,11 @@
       "description": "",
       "driveFileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-f60eb74911b2",
@@ -352,7 +372,11 @@
       "description": "",
       "driveFileId": "1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-1385a029c7cd",
@@ -375,7 +399,11 @@
       "description": "",
       "driveFileId": "18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-6bf636f5a449",
@@ -398,7 +426,11 @@
       "description": "",
       "driveFileId": "1aqRFchgF07_2oA29oha9Hq589LkzFw7c",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-a10e189a0721",
@@ -419,7 +451,11 @@
       "description": "",
       "driveFileId": "1kh204NVnDiNeUSgbbqEVyBjQDgUpI4eS",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-b6991e980983",
@@ -440,7 +476,11 @@
       "description": "",
       "driveFileId": "1FplpKNvE2c7k222Rm1h17mhrg0IED2Ur",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-1b8ff1a8772d",
@@ -463,7 +503,11 @@
       "description": "",
       "driveFileId": "1Gj1F_3xaJjYAFymajHRQ1YOSbk6Qeqkl",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-1114826e9026",
@@ -486,7 +530,11 @@
       "description": "",
       "driveFileId": "1pXRMWvRkmCxm-YQXohs4z5AYl-dEAUpW",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-9506ba638d87",
@@ -507,7 +555,11 @@
       "description": "",
       "driveFileId": "1yyTTruJRFBvqpeplINpRDRJzrNxsPBe2",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-0afdb4e37a09",
@@ -530,7 +582,11 @@
       "description": "",
       "driveFileId": "1bMfrOuBrYP1-3ObeK2BUSixWCNsbafZN",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-c656ab37d672",
@@ -553,7 +609,11 @@
       "description": "",
       "driveFileId": "1q-uI_v7Dqt2nKxYanTDDilpF5SB7pgfI",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-24f059801ba0",
@@ -576,7 +636,11 @@
       "description": "",
       "driveFileId": "1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-dc4c809a607f",
@@ -599,7 +663,11 @@
       "description": "",
       "driveFileId": "1EIiPqMVIcbglW_RpqMy5721pWlHbVMN3",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-bc297e3eca5d",
@@ -622,7 +690,11 @@
       "description": "",
       "driveFileId": "1d4if-KFlun_EZTbLB-YKJqrVbBJIl-ZO",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-1a76195ed2ff",
@@ -645,7 +717,11 @@
       "description": "",
       "driveFileId": "1y93XKP9JKxyx7_bGLHnbDu0sn8valT6C",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-84ee52219dc4",
@@ -668,7 +744,11 @@
       "description": "",
       "driveFileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-882889273977",
@@ -691,7 +771,11 @@
       "description": "",
       "driveFileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-74ff513bff10",
@@ -714,7 +798,11 @@
       "description": "",
       "driveFileId": "1T33Idl8lwBFLSuoSCrCNdXLCaUCf2JII",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-f5b83bc03fcc",
@@ -735,7 +823,11 @@
       "description": "",
       "driveFileId": "1FybreiJHP9KD2-tkX6aqgfAJaMGU8M5r",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-dd8ef0d4b74e",
@@ -758,7 +850,11 @@
       "description": "",
       "driveFileId": "14bPwCeKdmqdJP1-X6YbIcF-cJvishyiu",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-b639df3fe33d",
@@ -779,7 +875,11 @@
       "description": "",
       "driveFileId": "17r-U1q95z8y7N068BfAgjyA9r6gwhNTE",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-3981f75796de",
@@ -1130,7 +1230,11 @@
       "description": "",
       "driveFileId": "1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-2226f7fb024f",
@@ -1263,7 +1367,11 @@
       "description": "",
       "driveFileId": "1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-712346cff495",
@@ -1286,7 +1394,11 @@
       "description": "",
       "driveFileId": "1uVSgMUEIrtRCrW2MWU6gckUzOV1_zVrJ",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-724b2b5160e6",
@@ -1309,7 +1421,11 @@
       "description": "",
       "driveFileId": "1ndjFIqaYgZZcxBEQYhECIjLDLyGThZNW",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-1bf98a4ebae3",
@@ -1332,7 +1448,11 @@
       "description": "",
       "driveFileId": "1VGJlnZce5BdYn7fbsN-jBbBce2LUv7x5",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-4b8c78ea4358",
@@ -1355,7 +1475,11 @@
       "description": "",
       "driveFileId": "1h66TqbTbezw-Pcqmt5UuEdDejQ172Ndo",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-5613dc294e3a",
@@ -1378,7 +1502,11 @@
       "description": "",
       "driveFileId": "1ZmWgPQB_f7_Wq_wmzMX_n93U5pt8mSEV",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-3c3dd4b56422",
@@ -1401,7 +1529,11 @@
       "description": "",
       "driveFileId": "15CdD2vvTGsy1oY_92HrgbnYEM4DT5wXt",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-81912b98dec4",
@@ -1424,7 +1556,11 @@
       "description": "",
       "driveFileId": "1e4QUZLVuUt-un37gan8oJAZiZ8gi2Qdm",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-b863ec02d6a1",
@@ -1447,7 +1583,11 @@
       "description": "",
       "driveFileId": "1H0n71nFMZXpaJ1exFT24cAlmp-84yNSB",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-982a35577e96",
@@ -1470,7 +1610,11 @@
       "description": "",
       "driveFileId": "1K1zoacVbzEdkOLShQyY5SjSCQ4H-EC0M",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     },
     {
       "id": "book-bd58524025f2",
@@ -1493,7 +1637,11 @@
       "description": "",
       "driveFileId": "1YYBM_yZ2bbNrsjJAi2BhxZjrsaFt8MCP",
       "fileSource": "drive",
-      "fileStatus": "requires-login"
+      "fileStatus": "requires-login",
+      "fileVerification": {
+        "download": "requires-login",
+        "preview": "requires-login"
+      }
     }
   ]
 }
