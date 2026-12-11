@@ -95,10 +95,10 @@
         </section>
 
         <section class="stats" id="stats" aria-label="إحصاءات المكتبة">
-          <div><b data-n="67">0</b><span>كتاباً في الفهرس</span></div>
-          <div><b data-n="9">0</b><span>صفوف دراسية</span></div>
-          <div><b data-n="37">0</b><span>ملفاً مرتبطاً بـDrive</span></div>
-          <div><b data-n="30">0</b><span>ملفاً ينتظر التوفير</span></div>
+          <div><b data-n="0">0</b><span>كتاباً في الفهرس</span></div>
+          <div><b data-n="0">0</b><span>صفوف دراسية</span></div>
+          <div><b data-n="0">0</b><span>مواد دراسية</span></div>
+          <div><b data-n="0">0</b><span>ملفات متاحة للقراءة</span></div>
         </section>
 
         <section class="sec rv">
@@ -160,6 +160,17 @@
       <section id="v-shelves" class="lib" hidden>
         <h2>رفوف المكتبة</h2>
         <p>اختر غلافاً من الرفوف، وافتح تفاصيل الكتاب للقراءة أو التنزيل.</p>
+        <div class="library-tools" aria-label="أدوات عرض المكتبة">
+          <div class="library-tabs" role="tablist" aria-label="قوائم المكتبة">
+            <button type="button" class="on" data-library-tab="all">كل الكتب</button>
+            <button type="button" data-library-tab="favorites">المفضلة</button>
+            <button type="button" data-library-tab="recent">مؤخراً</button>
+          </div>
+          <div class="view-switch" aria-label="طريقة العرض">
+            <button type="button" class="on" data-view-mode="grid" aria-label="عرض شبكي">▦</button>
+            <button type="button" data-view-mode="list" aria-label="عرض قائمة">☰</button>
+          </div>
+        </div>
         <form id="filters" class="library-filters" aria-label="تصفية الكتب">
           <label
             >المرحلة
@@ -216,6 +227,7 @@
         <p id="active-filters" class="active-filters" aria-live="polite"></p>
         <div id="result-count" class="result-count" aria-live="polite"></div>
         <div class="case" id="case"></div>
+        <button id="load-more" class="load-more" type="button" hidden>عرض المزيد</button>
 
         <div class="text-search">
           <div>
@@ -317,7 +329,11 @@
             <button id="details-read" type="button">اقرأ الكتاب</button>
             <a id="details-download" class="btn" hidden>تحميل PDF</a>
             <button id="details-share" type="button">مشاركة</button>
+            <button id="details-favorite" type="button">إضافة للمفضلة</button>
+            <button id="details-copy-link" type="button">نسخ رابط الكتاب</button>
           </div>
+          <p id="details-progress" class="details-progress"></p>
+          <div id="related-books" class="related-books"></div>
         </div>
       </div>
     </dialog>
@@ -357,6 +373,8 @@
         <button id="reader-zoom-out" type="button" aria-label="تصغير">−</button>
         <button id="reader-zoom-in" type="button" aria-label="تكبير">+</button>
         <button id="reader-fullscreen" type="button">ملء الشاشة</button>
+        <button id="reader-fit" type="button">ملائمة الصفحة</button>
+        <button id="reader-open" type="button">فتح في نافذة مستقلة</button>
       </div>
       <p id="reader-status" class="reader-status" role="status"></p>
       <div id="reader-stage" class="reader-stage">
@@ -375,5 +393,6 @@
       </div>
     </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="العودة إلى أعلى الصفحة">↑</button>
   </body>
 </html>

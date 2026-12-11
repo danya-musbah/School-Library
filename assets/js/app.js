@@ -13,13 +13,47 @@ const formatNumber = (value, options) => {
   return new Intl.NumberFormat("en-US", { useGrouping: false }).format(value);
 };
 const normalize = (value) => String(value ?? "").normalize("NFD").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/g, " ").toLocaleLowerCase("ar");
-const state = { books: [], query: "", reader: null, toastTimer: 0 };
+const state = {
+  books: [],
+  query: "",
+  reader: null,
+  toastTimer: 0,
+  libraryTab: "all",
+  viewMode: "grid",
+  visibleCount: 24,
+};
 const controls = $("#filters");
 const readerDialog = $("#reader-dialog");
 const detailsDialog = $("#book-details-dialog");
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+}
+
+function readLocalList(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalList(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+
+function favoriteIds() { return readLocalList("lib-favorites"); }
+
+function recentBooks() {
+  return readLocalList("lib-recent")
+    .map((id) => state.books.find((book) => book.id === id))
+    .filter(Boolean);
+}
+
+function trackRecent(book) {
+  const recent = [book.id, ...readLocalList("lib-recent").filter((id) => id !== book.id)].slice(0, 12);
+  writeLocalList("lib-recent", recent);
 }
 
 function toast(message) {
@@ -31,7 +65,9 @@ function toast(message) {
 }
 
 function canOpenBook(book) {
-  if (book.fileSource === "drive") return Boolean(driveFileURLCandidate(book.driveFileId));
+  if (book.fileSource === "drive") {
+    return book.fileStatus === "available" && Boolean(driveFileURLCandidate(book.driveFileId));
+  }
   return book.fileStatus === "available" && book.fileSource === "local" && Boolean(book.pdf);
 }
 
@@ -70,13 +106,19 @@ function renderFilterOptions() {
 function matchingBooks() {
   const data = new FormData(controls);
   const query = normalize(state.query);
-  return state.books.filter((book) => {
+  let books = state.books.filter((book) => {
     for (const key of ["stage", "grade", "subject", "semester", "type"]) {
       const value = data.get(key);
       if (value && String(book[key] ?? "") !== value) return false;
     }
     return !query || normalize(availableText(book)).includes(query);
-  }).sort((a, b) => {
+  });
+  if (state.libraryTab === "favorites") {
+    const favorites = new Set(favoriteIds());
+    books = books.filter((book) => favorites.has(book.id));
+  }
+  if (state.libraryTab === "recent") books = recentBooks().filter((book) => books.includes(book));
+  return books.sort((a, b) => {
     const sort = data.get("sort");
     if (sort === "title") return a.title.localeCompare(b.title, "ar");
     if (sort === "subject") return (a.subject || "ي").localeCompare(b.subject || "ي", "ar") || a.title.localeCompare(b.title, "ar");
@@ -106,6 +148,7 @@ function renderShelf(container, title, books) {
       ? `<span class="cv"><img loading="lazy" decoding="async" src="${assetURL(book.cover)}" alt="غلاف ${escapeHTML(book.title)}"></span>`
       : `<span class="cv"><span class="cv-fallback">${escapeHTML(book.subject || "كتاب مدرسي")}</span></span>`;
     card.innerHTML = cover;
+    card.insertAdjacentHTML("beforeend", `<span class="list-title">${escapeHTML(book.title)}</span>`);
     row.append(card);
   });
   const buttons = shelf.querySelectorAll(".nav button");
@@ -116,8 +159,11 @@ function renderShelf(container, title, books) {
 }
 
 function renderShelves() {
-  const books = matchingBooks();
-  $("#result-count").textContent = `${formatNumber(books.length)} من ${formatNumber(state.books.length)} كتاب`;
+  const matched = matchingBooks();
+  const books = matched.slice(0, state.visibleCount);
+  $("#result-count").textContent = `${formatNumber(matched.length)} من ${formatNumber(state.books.length)} كتاب`;
+  $("#load-more").hidden = books.length >= matched.length;
+  $("#load-more").textContent = `عرض المزيد (${formatNumber(matched.length - books.length)})`;
   const active = [];
   const data = new FormData(controls);
   if (state.query) active.push(`البحث: ${state.query}`);
@@ -146,7 +192,7 @@ function renderShelves() {
 }
 
 async function shareBook(book) {
-  const url = new URL(`#/book/${encodeURIComponent(book.id)}`, location.href).href;
+  const url = new URL(`#/book/${encodeURIComponent(book.id)}/details`, location.href).href;
   const copyFallback = async () => {
     const text = `${book.title}\n${url}`;
     try { await navigator.clipboard.writeText(text); }
@@ -172,6 +218,7 @@ async function shareBook(book) {
 }
 
 function openDetails(book) {
+  trackRecent(book);
   $("#book-details-title").textContent = book.title;
   $("#details-type").textContent = book.type ? typeNames[book.type] || typeNames.unknown : "كتاب مدرسي";
   $("#details-cover").innerHTML = book.cover
@@ -186,6 +233,16 @@ function openDetails(book) {
     ["الحجم", book.size ? `${formatNumber(book.size / (1024 * 1024), { maximumFractionDigits: 1 })} ميجابايت` : "غير محدد"],
   ];
   $("#details-meta").innerHTML = meta.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("");
+  fetch(new URL(`data/extracted/${encodeURIComponent(book.id)}.json`, baseURL))
+    .then((response) => response.ok ? response.json() : null)
+    .then((extracted) => {
+      const count = Number(extracted?.pageCount);
+      if (!count) return;
+      const row = document.createElement("div");
+      row.innerHTML = `<dt>عدد الصفحات</dt><dd>${formatNumber(count)} صفحة</dd>`;
+      $("#details-meta").append(row);
+    })
+    .catch(() => {});
   $("#details-status").textContent = canOpenBook(book)
     ? (book.fileStatus === "requires-login"
       ? "الملف متاح عبر Google Drive وقد يتطلب تسجيل الدخول إذا لم تكن المشاركة عامة."
@@ -213,11 +270,61 @@ function openDetails(book) {
     }
   } else download.hidden = true;
   $("#details-share").onclick = () => shareBook(book);
+  const favoriteButton = $("#details-favorite");
+  const isFavorite = favoriteIds().includes(book.id);
+  favoriteButton.textContent = isFavorite ? "إزالة من المفضلة" : "إضافة للمفضلة";
+  favoriteButton.onclick = () => {
+    const favorites = favoriteIds();
+    const next = favorites.includes(book.id)
+      ? favorites.filter((id) => id !== book.id)
+      : [book.id, ...favorites];
+    writeLocalList("lib-favorites", next);
+    favoriteButton.textContent = next.includes(book.id) ? "إزالة من المفضلة" : "إضافة للمفضلة";
+    toast(next.includes(book.id) ? "أُضيف الكتاب إلى المفضلة." : "أُزيل الكتاب من المفضلة.");
+    renderShelves();
+  };
+  $("#details-copy-link").onclick = async () => {
+    const url = new URL(`#/book/${encodeURIComponent(book.id)}/details`, location.href).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("تم نسخ رابط الكتاب.");
+    } catch {
+      toast("تعذّر نسخ الرابط في هذا المتصفح.");
+    }
+  };
+  let progress = 0;
+  try {
+    const saved = JSON.parse(localStorage.getItem(`lib-progress-${book.id}`) || "{}");
+    progress = Number(saved.percent) || 0;
+  } catch {}
+  $("#details-progress").textContent = progress > 0 ? `تقدّمك في القراءة: ${formatNumber(progress)}%` : "";
+  const related = state.books
+    .filter((item) => item.id !== book.id && (item.grade === book.grade || item.subject === book.subject))
+    .sort((a, b) => Number(b.grade === book.grade) - Number(a.grade === book.grade) || Number(b.subject === book.subject) - Number(a.subject === book.subject))
+    .slice(0, 6);
+  $("#related-books").innerHTML = related.length
+    ? `<strong>كتب ذات صلة</strong>` + related.map((item) =>
+      `<button type="button" data-related="${escapeHTML(item.id)}">${escapeHTML(item.title)}</button>`
+    ).join("")
+    : "";
+  $("#related-books").onclick = (event) => {
+    const button = event.target.closest("[data-related]");
+    if (!button) return;
+    const item = state.books.find((candidate) => candidate.id === button.dataset.related);
+    if (item) openDetails(item);
+  };
   if (!detailsDialog.open) detailsDialog.showModal();
 }
 
 function openBook(book, page = 1) {
   if (!canOpenBook(book)) { toast(fileStatusMessage(book)); return; }
+  trackRecent(book);
+  if (!page || page < 1) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(`lib-progress-${book.id}`) || "{}");
+      page = Number(saved.page) || 1;
+    } catch { page = 1; }
+  }
   state.reader?.destroy();
   $("#reader-title").textContent = book.title;
   const driveBacked = book.fileSource === "drive";
@@ -243,6 +350,16 @@ function openBook(book, page = 1) {
     onPage: (value, total) => {
       $("#reader-page").value = String(value);
       $("#reader-total").textContent = total ? `/ ${formatNumber(total)}` : "";
+      if (total) {
+        try {
+          localStorage.setItem(`lib-progress-${book.id}`, JSON.stringify({
+            page: value,
+            percent: Math.min(100, Math.round((value / total) * 100)),
+          }));
+        } catch {}
+      } else {
+        try { localStorage.setItem(`lib-progress-${book.id}`, JSON.stringify({ page: value, percent: 0 })); } catch {}
+      }
     },
   });
   state.reader.mount();
@@ -255,6 +372,20 @@ function openBook(book, page = 1) {
   $("#reader-zoom-in").onclick = () => state.reader.zoomBy(0.15);
   $("#reader-fullscreen").onclick = async () => {
     try { await $("#reader-stage").requestFullscreen(); } catch { toast("ملء الشاشة غير متاح."); }
+  };
+  $("#reader-fit").onclick = () => {
+    if (state.reader) state.reader.zoomBy(1 - state.reader.zoom);
+  };
+  $("#reader-open").onclick = () => {
+    const externalUrl = driveBacked ? driveFileURL(book.driveFileId, "preview") : pdfUrl;
+    const opened = window.open(externalUrl, "_blank", "noopener,noreferrer");
+    if (!opened) toast("يرجى السماح بالنوافذ المنبثقة لفتح الملف.");
+  };
+  $("#reader-dialog").onkeydown = (event) => {
+    if (event.key === "ArrowLeft") state.reader.turn(1);
+    if (event.key === "ArrowRight") state.reader.turn(-1);
+    if (event.key === "+" || event.key === "=") state.reader.zoomBy(0.15);
+    if (event.key === "-") state.reader.zoomBy(-0.15);
   };
   $("#share-book").onclick = () => shareBook(book);
   $("#offline-book").onclick = () => toggleOffline(book);
@@ -441,9 +572,8 @@ function buildReferenceSections() {
 
   const available = state.books.filter((book) => canOpenBook(book)).length;
   const grades = new Set(state.books.map((book) => book.grade).filter(Boolean)).size;
-  const drive = state.books.filter((book) => book.fileSource === "drive").length;
-  const missing = state.books.filter((book) => book.fileStatus === "missing").length;
-  const values = [state.books.length, grades, drive, missing];
+  const subjects = new Set(state.books.map((book) => book.subject).filter(Boolean)).size;
+  const values = [state.books.length, grades, subjects, available];
   const statElements = [...document.querySelectorAll("#stats b")];
   statElements.forEach((element, index) => element.dataset.n = String(values[index]));
   const statsObserver = new IntersectionObserver((entries) => {
@@ -530,13 +660,39 @@ async function init() {
   const featured = state.books.filter((book) => book.cover).slice(0, 10);
   if (featured.length) renderShelf(hcase, "اختيارات من رفوف المكتبة", featured);
 
-  controls.addEventListener("change", renderShelves);
-  controls.addEventListener("reset", () => setTimeout(() => { state.query = ""; $("#search-input").value = ""; renderShelves(); }, 0));
+  controls.addEventListener("change", () => { state.visibleCount = 24; renderShelves(); });
+  controls.addEventListener("reset", () => setTimeout(() => { state.query = ""; state.visibleCount = 24; $("#search-input").value = ""; renderShelves(); }, 0));
+  $("#load-more").addEventListener("click", () => {
+    state.visibleCount += 24;
+    renderShelves();
+  });
+  document.querySelectorAll("[data-library-tab]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.libraryTab = button.dataset.libraryTab;
+      state.visibleCount = 24;
+      document.querySelectorAll("[data-library-tab]").forEach((item) => item.classList.toggle("on", item === button));
+      renderShelves();
+    });
+  });
+  document.querySelectorAll("[data-view-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.viewMode = button.dataset.viewMode;
+      document.querySelectorAll("[data-view-mode]").forEach((item) => item.classList.toggle("on", item === button));
+      $("#case").classList.toggle("list-view", state.viewMode === "list");
+    });
+  });
   $("#search-form").addEventListener("submit", (event) => {
     event.preventDefault();
     state.query = $("#search-input").value.trim();
+    state.visibleCount = 24;
     location.hash = "shelves";
     setTimeout(() => { renderShelves(); $("#v-shelves").scrollIntoView({ behavior: "smooth" }); }, 0);
+  });
+  $("#search-input").addEventListener("input", () => {
+    if (location.hash !== "#shelves") return;
+    state.query = $("#search-input").value.trim();
+    state.visibleCount = 24;
+    renderShelves();
   });
   $("#fulltext-form").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -587,6 +743,9 @@ async function init() {
     state.reader = null;
     if (location.hash.startsWith("#/book/")) history.replaceState(null, "", `${location.pathname}${location.search}#shelves`);
   });
+  const backToTop = $("#back-to-top");
+  window.addEventListener("scroll", () => backToTop.classList.toggle("show", scrollY > 700), { passive: true });
+  backToTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
   window.addEventListener("hashchange", routeFromHash);
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     navigator.serviceWorker.register(new URL("sw.js", baseURL)).catch((error) => console.warn("Service worker registration failed:", error));
