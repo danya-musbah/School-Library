@@ -12,6 +12,24 @@
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b2123;
+    --teal:#6fc3cb;
+    --text:#dcdcd2;
+    --wall:#2b2626;
+    --dot:#1b2123;
+    --line:rgba(111,195,203,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b2123;
+  --teal:#6fc3cb;
+  --text:#dcdcd2;
+  --wall:#2b2626;
+  --dot:#1b2123;
+  --line:rgba(111,195,203,.3);
+}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:90px;scroll-behavior:smooth}
@@ -507,7 +525,7 @@ footer.in .plate{opacity:1;transform:none}
 .stats b{display:block;font:500 clamp(32px,4.4vw,52px) "Reem Kufi",sans-serif;line-height:1.2}
 .stats span{opacity:.85;font-size:14px}
 .spot,.goal{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,70px);align-items:center}
-.spc{width:min(250px,56vw);aspect-ratio:2/3;position:relative;display:block;margin-inline:auto;animation:swing 7s ease-in-out infinite}
+.spc{width:min(250px,56vw);aspect-ratio:2/3;position:relative;display:block;margin-inline:auto;padding:0;border:0;background:transparent;color:inherit;animation:swing 7s ease-in-out infinite}
 @keyframes swing{
   0%,100%{transform:perspective(900px) rotateY(-16deg)}
   50%{transform:perspective(900px) rotateY(16deg) translateY(-10px)}
@@ -585,7 +603,7 @@ footer.in .plate{opacity:1;transform:none}
 }
 .cta h2{color:#fdfcec;margin:0 0 10px;font:500 clamp(28px,4vw,46px) "Reem Kufi",sans-serif}
 .cta p{max-width:420px;margin:0 0 22px}
-.fc{position:absolute;width:104px;aspect-ratio:2/3;animation:fl 6s ease-in-out infinite}
+.fc{position:absolute;width:104px;aspect-ratio:2/3;padding:0;border:0;background:transparent;animation:fl 6s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-14px) rotate(3deg)}}
 .about-library{grid-template-columns:auto 1fr;align-items:center}
 .about-mark{display:grid;place-items:center;width:160px;height:160px;border-radius:50%;background:var(--teal);color:#fff;font-size:80px}

@@ -31,8 +31,12 @@ function toast(message) {
 }
 
 function canOpenBook(book) {
-  return book.fileStatus === "available" && ["drive", "local"].includes(book.fileSource) &&
-    (book.fileSource !== "drive" || Boolean(book.driveFileId));
+  if (book.fileSource === "drive") return Boolean(driveFileURLCandidate(book.driveFileId));
+  return book.fileStatus === "available" && book.fileSource === "local" && Boolean(book.pdf);
+}
+
+function driveFileURLCandidate(fileId) {
+  return typeof fileId === "string" && /^[A-Za-z0-9_-]+$/.test(fileId) ? fileId : "";
 }
 
 function fileStatusMessage(book) {
@@ -182,7 +186,11 @@ function openDetails(book) {
     ["الحجم", book.size ? `${formatNumber(book.size / (1024 * 1024), { maximumFractionDigits: 1 })} ميجابايت` : "غير محدد"],
   ];
   $("#details-meta").innerHTML = meta.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("");
-  $("#details-status").textContent = canOpenBook(book) ? "الملف متاح للقراءة أو التنزيل." : fileStatusMessage(book);
+  $("#details-status").textContent = canOpenBook(book)
+    ? (book.fileStatus === "requires-login"
+      ? "الملف متاح عبر Google Drive وقد يتطلب تسجيل الدخول إذا لم تكن المشاركة عامة."
+      : "الملف متاح للقراءة أو التنزيل.")
+    : fileStatusMessage(book);
   const readButton = $("#details-read");
   const download = $("#details-download");
   readButton.hidden = !canOpenBook(book);
@@ -418,6 +426,19 @@ function buildReferenceSections() {
   $("#mq").innerHTML = marquee(["القراءة سفرٌ بلا حقائب","كتابٌ واحد قد يغيّر مساءً كاملاً","في كل رفٍّ حكاية تنتظرك","الصفحة التالية دائماً أجمل"]) +
     marquee(["اقرأ لتسمع صوتاً غير صوتك","المكتبة بيتٌ بنوافذ كثيرة","خذ نفَساً، وافتح كتاباً","لا شيء يشبه رائحة الورق"], true);
 
+  const cta = $("#cta");
+  const ctaBooks = state.books.filter((book) => book.cover).slice(0, 3);
+  ctaBooks.forEach((book, index) => {
+    const cover = document.createElement("button");
+    cover.type = "button";
+    cover.className = "fc";
+    cover.dataset.details = book.id;
+    cover.style.cssText = `left:${[5,19,33][index]}%;top:${[12,46,10][index]}%;animation-delay:${-index * 2}s`;
+    cover.setAttribute("aria-label", book.title);
+    cover.innerHTML = `<span class="cv"><img src="${assetURL(book.cover)}" alt="غلاف ${escapeHTML(book.title)}"></span>`;
+    cta.append(cover);
+  });
+
   const available = state.books.filter((book) => canOpenBook(book)).length;
   const grades = new Set(state.books.map((book) => book.grade).filter(Boolean)).size;
   const drive = state.books.filter((book) => book.fileSource === "drive").length;
@@ -536,6 +557,13 @@ async function init() {
     }
   });
   $("#spot").addEventListener("click", (event) => {
+    const card = event.target.closest("[data-details]");
+    if (card) {
+      const book = state.books.find((item) => item.id === card.dataset.details);
+      if (book) openDetails(book);
+    }
+  });
+  $("#cta").addEventListener("click", (event) => {
     const card = event.target.closest("[data-details]");
     if (card) {
       const book = state.books.find((item) => item.id === card.dataset.details);
