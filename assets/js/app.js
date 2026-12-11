@@ -262,39 +262,59 @@ function openDetails(book, navigate = true) {
   $("#details-status-page").textContent = $("#details-status").textContent;
   const readButton = $("#details-read");
   const download = $("#details-download");
+  const pageReadButton = $("#details-read-page");
+  const pageDownload = $("#details-download-page");
   readButton.hidden = !canOpenBook(book);
+  pageReadButton.hidden = !canOpenBook(book);
   readButton.onclick = () => {
-    detailsDialog.close();
-    openBook(book);
+    openBook(book, 1);
   };
+  pageReadButton.onclick = () => openBook(book, 1);
   if (canOpenBook(book)) {
     download.hidden = false;
+    pageDownload.hidden = false;
     if (book.fileSource === "drive") {
       download.href = driveDownloadURL(book.driveFileId);
       download.removeAttribute("download");
       download.target = "_blank";
       download.rel = "noopener noreferrer";
+      pageDownload.href = download.href;
+      pageDownload.target = "_blank";
+      pageDownload.rel = "noopener noreferrer";
     } else {
       download.href = assetURL(book.pdf);
       download.download = book.filename || `${book.title}.pdf`;
       download.removeAttribute("target");
       download.removeAttribute("rel");
+      pageDownload.href = download.href;
+      pageDownload.download = download.download;
+      pageDownload.removeAttribute("target");
+      pageDownload.removeAttribute("rel");
     }
-  } else download.hidden = true;
+  } else {
+    download.hidden = true;
+    pageDownload.hidden = true;
+  }
   $("#details-share").onclick = () => shareBook(book);
+  $("#details-share-page").onclick = () => shareBook(book);
   const favoriteButton = $("#details-favorite");
   const isFavorite = favoriteIds().includes(book.id);
   favoriteButton.textContent = isFavorite ? "إزالة من المفضلة" : "إضافة للمفضلة";
-  favoriteButton.onclick = () => {
+  const pageFavoriteButton = $("#details-favorite-page");
+  pageFavoriteButton.textContent = favoriteButton.textContent;
+  const toggleFavorite = () => {
     const favorites = favoriteIds();
     const next = favorites.includes(book.id)
       ? favorites.filter((id) => id !== book.id)
       : [book.id, ...favorites];
     writeLocalList("lib-favorites", next);
     favoriteButton.textContent = next.includes(book.id) ? "إزالة من المفضلة" : "إضافة للمفضلة";
+    pageFavoriteButton.textContent = favoriteButton.textContent;
     toast(next.includes(book.id) ? "أُضيف الكتاب إلى المفضلة." : "أُزيل الكتاب من المفضلة.");
     renderShelves();
   };
+  favoriteButton.onclick = toggleFavorite;
+  pageFavoriteButton.onclick = toggleFavorite;
   $("#details-copy-link").onclick = async () => {
     const url = new URL(`#/book/${encodeURIComponent(book.id)}/details`, location.href).href;
     try {
@@ -304,12 +324,18 @@ function openDetails(book, navigate = true) {
       toast("تعذّر نسخ الرابط في هذا المتصفح.");
     }
   };
+  $("#details-copy-link-page").onclick = async () => {
+    const url = new URL(`#/book/${encodeURIComponent(book.id)}/details`, location.href).href;
+    try { await navigator.clipboard.writeText(url); toast("تم نسخ رابط الكتاب."); }
+    catch { toast("تعذّر نسخ الرابط في هذا المتصفح."); }
+  };
   let progress = 0;
   try {
     const saved = JSON.parse(localStorage.getItem(`lib-progress-${book.id}`) || "{}");
     progress = Number(saved.percent) || 0;
   } catch {}
   $("#details-progress").textContent = progress > 0 ? `تقدّمك في القراءة: ${formatNumber(progress)}%` : "";
+  $("#details-progress-page").textContent = $("#details-progress").textContent;
   const related = state.books
     .filter((item) => item.id !== book.id && (item.grade === book.grade || item.subject === book.subject))
     .sort((a, b) => Number(b.subject === book.subject) - Number(a.subject === book.subject) || Number(b.grade === book.grade) - Number(a.grade === book.grade))
@@ -319,17 +345,29 @@ function openDetails(book, navigate = true) {
       `<button type="button" data-related="${escapeHTML(item.id)}">${escapeHTML(item.title)}</button>`
     ).join("")
     : "";
+  $("#related-books-page").innerHTML = related.length
+    ? related.map((item) => `<button type="button" data-related="${escapeHTML(item.id)}">${escapeHTML(item.title)}</button>`).join("")
+    : '<p class="details-status">لا توجد كتب ذات صلة متاحة في الفهرس.</p>';
   $("#related-books").onclick = (event) => {
     const button = event.target.closest("[data-related]");
     if (!button) return;
     const item = state.books.find((candidate) => candidate.id === button.dataset.related);
     if (item) openDetails(item);
   };
-  if (!detailsDialog.open) detailsDialog.showModal();
+  $("#related-books-page").onclick = (event) => {
+    const button = event.target.closest("[data-related]");
+    if (!button) return;
+    const item = state.books.find((candidate) => candidate.id === button.dataset.related);
+    if (item) openDetails(item);
+  };
 }
 
-function openBook(book, page = 1) {
+function openBook(book, page = 1, navigate = true) {
   if (!canOpenBook(book)) { toast(fileStatusMessage(book)); return; }
+  if (navigate) {
+    location.hash = `/book/${encodeURIComponent(book.id)}/read${page > 1 ? `?page=${page}` : ""}`;
+    return;
+  }
   trackRecent(book);
   if (!page || page < 1) {
     try {
@@ -339,29 +377,44 @@ function openBook(book, page = 1) {
   }
   state.reader?.destroy();
   $("#reader-title").textContent = book.title;
+  $("#reader-title-page").textContent = book.title;
+  $("#reader-back-details").href = `#/book/${encodeURIComponent(book.id)}/details`;
   const driveBacked = book.fileSource === "drive";
   const pdfUrl = driveBacked ? driveFileURL(book.driveFileId, "preview") : assetURL(book.pdf);
   const download = $("#download-book");
+  const pageDownload = $("#download-book-page");
   download.href = driveBacked ? driveDownloadURL(book.driveFileId) : pdfUrl;
+  pageDownload.href = download.href;
   download.textContent = "تحميل PDF";
   if (driveBacked) {
     download.removeAttribute("download");
     download.target = "_blank";
     download.rel = "noopener noreferrer";
+    pageDownload.removeAttribute("download");
+    pageDownload.target = "_blank";
+    pageDownload.rel = "noopener noreferrer";
   } else {
     download.download = book.filename || `${book.title}.pdf`;
     download.removeAttribute("target");
     download.removeAttribute("rel");
+    pageDownload.download = download.download;
+    pageDownload.removeAttribute("target");
+    pageDownload.removeAttribute("rel");
   }
   $("#reader-toolbar").hidden = driveBacked;
   state.reader = new Reader({
     pdfUrl,
     page,
     externalPreview: driveBacked,
-    onStatus: (message) => { $("#reader-status").textContent = message; },
+    onStatus: (message) => {
+      $("#reader-status").textContent = message;
+      $("#reader-status-page").textContent = message;
+    },
     onPage: (value, total) => {
       $("#reader-page").value = String(value);
       $("#reader-total").textContent = total ? `/ ${formatNumber(total)}` : "";
+      $("#reader-page-input").value = String(value);
+      $("#reader-total-page").textContent = total ? `/ ${formatNumber(total)}` : "";
       if (total) {
         try {
           localStorage.setItem(`lib-progress-${book.id}`, JSON.stringify({
@@ -373,8 +426,34 @@ function openBook(book, page = 1) {
         try { localStorage.setItem(`lib-progress-${book.id}`, JSON.stringify({ page: value, percent: 0 })); } catch {}
       }
     },
+    stage: $("#reader-stage-page"),
+    frame: $("#pdf-frame-page"),
+    flip: $("#flip-view-page"),
+    canvas: $("#flip-canvas-page"),
+    nextCanvas: $("#flip-canvas-next-page"),
   });
   state.reader.mount();
+  $("#reader-page-input").onchange = () => state.reader.goTo(Number($("#reader-page-input").value));
+  $("#reader-prev-page").onclick = () => state.reader.turn(-1);
+  $("#reader-next-page").onclick = () => state.reader.turn(1);
+  $("#reader-zoom-out-page").onclick = () => state.reader.zoomBy(-0.15);
+  $("#reader-zoom-in-page").onclick = () => state.reader.zoomBy(0.15);
+  $("#reader-fit-page").onclick = () => state.reader.zoomBy(1 - state.reader.zoom);
+  $("#reader-fullscreen-page").onclick = async () => {
+    try { await $("#reader-stage-page").requestFullscreen(); } catch { toast("ملء الشاشة غير متاح."); }
+  };
+  $("#reader-open-page").onclick = () => {
+    const opened = window.open(driveBacked ? driveFileURL(book.driveFileId, "preview") : pdfUrl, "_blank", "noopener,noreferrer");
+    if (!opened) toast("يرجى السماح بالنوافذ المنبثقة لفتح الملف.");
+  };
+  $("#share-book-page").onclick = () => shareBook(book);
+  $("#offline-book-page").onclick = () => toggleOffline(book);
+  $("#reader-stage-page").onkeydown = (event) => {
+    if (event.key === "ArrowLeft") state.reader.turn(1);
+    if (event.key === "ArrowRight") state.reader.turn(-1);
+    if (event.key === "+" || event.key === "=") state.reader.zoomBy(0.15);
+    if (event.key === "-") state.reader.zoomBy(-0.15);
+  };
   updateOfflineButton(book);
   $("#reader-page").onchange = () => state.reader.goTo(Number($("#reader-page").value));
   $("#reader-prev").onclick = () => state.reader.turn(-1);
@@ -401,8 +480,6 @@ function openBook(book, page = 1) {
   };
   $("#share-book").onclick = () => shareBook(book);
   $("#offline-book").onclick = () => toggleOffline(book);
-  location.hash = `/book/${encodeURIComponent(book.id)}${!driveBacked && page > 1 ? `?page=${page}` : ""}`;
-  if (!readerDialog.open) readerDialog.showModal();
 }
 
 async function updateOfflineButton(book) {
@@ -633,13 +710,29 @@ function routeFromHash() {
   const detailsMatch = hash.match(/^\/book\/([^/]+)\/details$/);
   if (detailsMatch) {
     const book = state.books.find((item) => item.id === decodeURIComponent(detailsMatch[1]));
-    if (book) openDetails(book);
+    if (book) {
+      $("#v-home").hidden = true;
+      $("#v-shelves").hidden = true;
+      $("#about").hidden = true;
+      $("#v-book-details").hidden = false;
+      $("#v-reader").hidden = true;
+      openDetails(book, false);
+      document.title = `${book.title} — تفاصيل الكتاب`;
+    } else showMissingBook();
     return;
   }
-  const bookMatch = hash.match(/^\/book\/([^?]+)(?:\?page=(\d+))?$/);
-  if (bookMatch) {
-    const book = state.books.find((item) => item.id === decodeURIComponent(bookMatch[1]));
-    if (book && canOpenBook(book) && !readerDialog.open) openBook(book, Number(bookMatch[2]) || 1);
+  const readerMatch = hash.match(/^\/book\/([^/]+)\/read(?:\?page=(\d+))?$/);
+  if (readerMatch) {
+    const book = state.books.find((item) => item.id === decodeURIComponent(readerMatch[1]));
+    if (book && canOpenBook(book)) {
+      $("#v-home").hidden = true;
+      $("#v-shelves").hidden = true;
+      $("#about").hidden = true;
+      $("#v-book-details").hidden = true;
+      $("#v-reader").hidden = false;
+      openBook(book, Number(readerMatch[2]) || 1, false);
+      document.title = `${book.title} — قارئ PDF`;
+    } else showMissingBook();
     return;
   }
 
