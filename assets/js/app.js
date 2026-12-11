@@ -300,7 +300,7 @@ function openDetails(book) {
   $("#details-progress").textContent = progress > 0 ? `تقدّمك في القراءة: ${formatNumber(progress)}%` : "";
   const related = state.books
     .filter((item) => item.id !== book.id && (item.grade === book.grade || item.subject === book.subject))
-    .sort((a, b) => Number(b.grade === book.grade) - Number(a.grade === book.grade) || Number(b.subject === book.subject) - Number(a.subject === book.subject))
+    .sort((a, b) => Number(b.subject === book.subject) - Number(a.subject === book.subject) || Number(b.grade === book.grade) - Number(a.grade === book.grade))
     .slice(0, 6);
   $("#related-books").innerHTML = related.length
     ? `<strong>كتب ذات صلة</strong>` + related.map((item) =>
