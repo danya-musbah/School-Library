@@ -707,6 +707,34 @@ footer.in .plate{opacity:1;transform:none}
 .back-to-top{position:fixed;z-index:35;right:16px;bottom:16px;width:46px;height:46px;border:0;border-radius:50%;background:var(--btn);color:#fff;font-size:22px;box-shadow:0 10px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
 .back-to-top.show{opacity:1;pointer-events:auto;transform:none}
 
+.book-page,.reader-page{min-height:100vh;padding:110px 5% 70px}
+.book-page .details-layout{max-width:1100px;margin:0 auto;align-items:start}
+.book-page .details-cover{width:min(340px,100%);justify-self:center}
+.book-page h1{margin:.2rem 0 1rem;font:500 clamp(32px,5vw,54px)/1.25 "Reem Kufi",sans-serif;color:var(--teal)}
+.page-nav{max-width:1100px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.page-nav a,.reader-back-actions a{color:var(--teal);font-weight:600;text-decoration:none}
+.page-nav button{border:1px solid var(--line);border-radius:30px;background:var(--bg);color:var(--text);padding:8px 16px}
+.related-section{max-width:1100px;margin:36px auto 0}
+.related-section h2{font:500 30px "Reem Kufi",sans-serif;color:var(--teal)}
+.related-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.related-books button{min-height:74px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--teal) 6%,var(--bg));color:var(--text);padding:12px;text-align:right;font-weight:600}
+.reader-page{padding:100px 2.5% 40px;background:color-mix(in srgb,var(--teal) 5%,var(--bg))}
+.reader-page-header{max-width:1400px;margin:0 auto 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.reader-page-header h1{grid-column:2;margin:0;text-align:center;font:500 clamp(20px,3vw,32px) "Reem Kufi",sans-serif;color:var(--teal)}
+.reader-back-actions{grid-column:1;display:flex;gap:14px}
+.reader-page-toolbar{max-width:1400px;margin:0 auto 10px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.reader-nav-controls,.reader-view-controls,.reader-share-controls{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.reader-page-toolbar button,.reader-action{min-height:42px;border:0;border-radius:12px;background:var(--teal);color:#fff;padding:8px 12px;text-decoration:none;font-weight:600}
+.reader-view-controls button{background:color-mix(in srgb,var(--teal) 12%,var(--bg));color:var(--teal)}
+.reader-share-controls .reader-action{background:var(--btn)}
+.reader-share-controls button{background:var(--btn)}
+.reader-page-toolbar label{display:flex;align-items:center;gap:6px;color:var(--teal);font-weight:600}
+.reader-page-toolbar input{width:72px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center}
+.reader-status{max-width:1400px;margin:6px auto;text-align:center;min-height:22px}
+.reader-stage-page{width:min(1400px,100%);height:calc(100vh - 230px);min-height:520px;margin:0 auto;display:grid;place-items:center;border:1px solid var(--line);border-radius:18px;background:#cfc9bb;overflow:auto;box-shadow:inset 0 0 30px rgba(0,0,0,.12)}
+.reader-stage-page iframe{width:100%;height:100%;border:0;background:#fff}
+.reader-stage-page:fullscreen{width:100vw;height:100vh;border-radius:0}
+
 @media(max-width:860px){
   .hero{grid-template-columns:1fr;min-height:auto}
   .copy{padding:110px 24px 30px;max-width:none}
@@ -726,6 +754,17 @@ footer.in .plate{opacity:1;transform:none}
   .details-meta{grid-template-columns:1fr 1fr}
   .reader-dialog{width:100vw;max-width:none;height:100dvh;max-height:100dvh;border-radius:0}
   .reader-stage{height:58vh;min-height:260px}
+  .book-page,.reader-page{padding:95px 16px 30px}
+  .page-nav{align-items:flex-start}
+  .related-books{grid-template-columns:1fr}
+  .reader-page-header{grid-template-columns:1fr}
+  .reader-back-actions{grid-column:1}
+  .reader-page-header h1{grid-column:1;text-align:right;margin-top:8px}
+  .reader-page-toolbar{justify-content:stretch;gap:8px;border-radius:14px}
+  .reader-nav-controls,.reader-view-controls,.reader-share-controls{width:100%;justify-content:space-between}
+  .reader-page-toolbar button,.reader-action{min-height:44px;padding-inline:8px;font-size:13px}
+  .reader-page-toolbar label{font-size:13px}
+  .reader-stage-page{height:calc(100dvh - 285px);min-height:420px;border-radius:12px}
 }
 @media(max-width:420px){
   .logo span{display:none}

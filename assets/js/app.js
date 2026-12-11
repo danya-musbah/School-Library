@@ -160,7 +160,7 @@ function renderShelf(container, title, books) {
 
 function renderShelves() {
   const matched = matchingBooks();
-  const books = matched.slice(0, state.visibleCount);
+  const books = matched;
   $("#result-count").textContent = `${formatNumber(matched.length)} من ${formatNumber(state.books.length)} كتاب`;
   $("#load-more").hidden = books.length >= matched.length;
   $("#load-more").textContent = `عرض المزيد (${formatNumber(matched.length - books.length)})`;
@@ -181,12 +181,16 @@ function renderShelves() {
     caseEl.innerHTML = `<div class="empty-state"><strong>لم نعثر على كتب مطابقة.</strong><br>جرّب تغيير كلمات البحث أو مسح التصفية.</div>`;
   } else {
     const groups = new Map();
-    books.forEach((book) => {
-      const subject = book.subject || "مواد غير مصنّفة";
-      if (!groups.has(subject)) groups.set(subject, []);
-      groups.get(subject).push(book);
+    for (let grade = 1; grade <= 9; grade++) {
+      groups.set(grade, books.filter((book) => book.grade === grade));
+    }
+    groups.set("unclassified", books.filter((book) => !book.grade));
+    [...groups.entries()].forEach(([grade, items]) => {
+      if (grade !== "unclassified" || items.length) {
+        const title = grade === "unclassified" ? "الصف غير مصنف" : `الصف ${gradeNames[Number(grade) - 1]}`;
+        renderShelf(caseEl, title, items);
+      }
     });
-    [...groups.entries()].sort(([a], [b]) => a.localeCompare(b, "ar")).forEach(([title, items]) => renderShelf(caseEl, title, items));
   }
   once(".shelf", "in", .25);
 }
@@ -484,14 +488,19 @@ function openBook(book, page = 1, navigate = true) {
 
 async function updateOfflineButton(book) {
   const button = $("#offline-book");
+  const pageButton = $("#offline-book-page");
   if (book.fileSource === "drive") {
     button.textContent = "غير متاح دون اتصال لملفات Drive";
     button.disabled = true;
+    pageButton.textContent = "غير متاح دون اتصال";
+    pageButton.disabled = true;
     return;
   }
   if (!("caches" in window)) {
     button.textContent = "التخزين دون اتصال غير مدعوم";
     button.disabled = true;
+    pageButton.textContent = "التخزين دون اتصال غير مدعوم";
+    pageButton.disabled = true;
     return;
   }
   button.disabled = true;
@@ -499,7 +508,8 @@ async function updateOfflineButton(book) {
     const cache = await caches.open("school-library-books-v1");
     const saved = await cache.match(assetURL(book.pdf));
     button.textContent = saved ? "إزالة من التخزين دون اتصال" : "إتاحة للقراءة دون إنترنت";
-  } finally { button.disabled = false; }
+    pageButton.textContent = saved ? "إزالة من التخزين دون اتصال" : "إتاحة دون اتصال";
+  } finally { button.disabled = false; pageButton.disabled = false; }
 }
 
 async function toggleOffline(book) {
@@ -705,6 +715,21 @@ function buildReferenceSections() {
   renderGoal();
 }
 
+function showMissingBook(book = null) {
+  $("#v-home").hidden = true;
+  $("#v-shelves").hidden = true;
+  $("#v-book-details").hidden = false;
+  $("#v-reader").hidden = true;
+  $("#book-details-title-page").textContent = book?.title || "الكتاب غير موجود";
+  $("#details-status-page").textContent = book
+    ? fileStatusMessage(book)
+    : "تعذر العثور على هذا الكتاب في فهرس المكتبة. عُد إلى رفوف المكتبة واختر كتابًا متاحًا.";
+  $("#details-meta-page").innerHTML = "";
+  $("#details-cover-page").innerHTML = "";
+  $("#related-books-page").innerHTML = "";
+  document.title = "الكتاب غير موجود";
+}
+
 function routeFromHash() {
   const hash = location.hash.slice(1);
   const detailsMatch = hash.match(/^\/book\/([^/]+)\/details$/);
@@ -718,7 +743,7 @@ function routeFromHash() {
       $("#v-reader").hidden = true;
       openDetails(book, false);
       document.title = `${book.title} — تفاصيل الكتاب`;
-    } else showMissingBook();
+    } else showMissingBook(book);
     return;
   }
   const readerMatch = hash.match(/^\/book\/([^/]+)\/read(?:\?page=(\d+))?$/);
@@ -732,7 +757,7 @@ function routeFromHash() {
       $("#v-reader").hidden = false;
       openBook(book, Number(readerMatch[2]) || 1, false);
       document.title = `${book.title} — قارئ PDF`;
-    } else showMissingBook();
+    } else showMissingBook(book);
     return;
   }
 
@@ -740,6 +765,8 @@ function routeFromHash() {
   $("#v-home").hidden = view !== "home";
   $("#v-shelves").hidden = view !== "shelves";
   $("#about").hidden = view !== "about";
+  $("#v-book-details").hidden = true;
+  $("#v-reader").hidden = true;
   document.querySelectorAll("header nav a").forEach((link) => link.classList.toggle("on", link.getAttribute("href") === `#${view}`));
   if (view === "home") document.title = "المكتبة الرقمية لمناهج مدرسة رواد العلم";
   else if (view === "shelves") document.title = "رفوف المكتبة";
