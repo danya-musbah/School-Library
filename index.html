@@ -253,6 +253,73 @@
         ></div>
       </section>
 
+      <section id="v-book-details" class="book-page" hidden>
+        <nav class="page-nav" aria-label="التنقل في صفحة الكتاب">
+          <a href="#shelves">← العودة إلى رفوف المكتبة</a>
+          <button id="details-copy-link-page" type="button">نسخ رابط الكتاب</button>
+        </nav>
+        <div class="details-layout">
+          <div id="details-cover-page" class="details-cover"></div>
+          <div class="details-copy">
+            <p class="eyebrow" id="details-type-page"></p>
+            <h1 id="book-details-title-page"></h1>
+            <dl id="details-meta-page" class="details-meta"></dl>
+            <p id="details-status-page" class="details-status"></p>
+            <p id="details-progress-page" class="details-progress"></p>
+            <div class="details-actions">
+              <button id="details-read-page" type="button">اقرأ الكتاب</button>
+              <a id="details-download-page" class="btn" hidden>تحميل PDF</a>
+              <button id="details-share-page" type="button">مشاركة</button>
+              <button id="details-favorite-page" type="button">إضافة للمفضلة</button>
+            </div>
+          </div>
+        </div>
+        <section class="related-section">
+          <h2>كتب ذات صلة</h2>
+          <div id="related-books-page" class="related-books"></div>
+        </section>
+      </section>
+
+      <section id="v-reader" class="reader-page" hidden>
+        <header class="reader-page-header">
+          <div class="reader-back-actions">
+            <a id="reader-back-details" href="#shelves">← تفاصيل الكتاب</a>
+            <a href="#shelves">الرفوف</a>
+          </div>
+          <h1 id="reader-title-page"></h1>
+        </header>
+        <div id="reader-page-toolbar" class="reader-page-toolbar" aria-label="أدوات القراءة">
+          <div class="reader-nav-controls">
+            <button id="reader-prev-page" type="button" aria-label="الصفحة السابقة">السابق</button>
+            <label>الصفحة
+              <input id="reader-page-input" type="number" min="1" value="1" inputmode="numeric" />
+              <span id="reader-total-page"></span>
+            </label>
+            <button id="reader-next-page" type="button" aria-label="الصفحة التالية">التالي</button>
+          </div>
+          <div class="reader-view-controls">
+            <button id="reader-zoom-out-page" type="button" aria-label="تصغير">−</button>
+            <button id="reader-fit-page" type="button">ملائمة الصفحة</button>
+            <button id="reader-zoom-in-page" type="button" aria-label="تكبير">+</button>
+            <button id="reader-fullscreen-page" type="button">ملء الشاشة</button>
+          </div>
+          <div class="reader-share-controls">
+            <a id="download-book-page" class="reader-action">تحميل PDF</a>
+            <button id="share-book-page" type="button">مشاركة</button>
+            <button id="offline-book-page" type="button">إتاحة دون اتصال</button>
+            <button id="reader-open-page" type="button">فتح مستقل</button>
+          </div>
+        </div>
+        <p id="reader-status-page" class="reader-status" role="status"></p>
+        <div id="reader-stage-page" class="reader-stage-page" tabindex="0">
+          <iframe id="pdf-frame-page" title="عارض ملف الكتاب" loading="lazy"></iframe>
+          <div id="flip-view-page" class="flip-view single-page" hidden>
+            <canvas id="flip-canvas-page"></canvas>
+            <canvas id="flip-canvas-next-page" hidden></canvas>
+          </div>
+        </div>
+      </section>
+
       <section id="about" class="sec spot rv about-library">
         <div class="about-mark" aria-hidden="true">❧</div>
         <div>

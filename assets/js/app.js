@@ -217,11 +217,20 @@ async function shareBook(book) {
   }
 }
 
-function openDetails(book) {
+function openDetails(book, navigate = true) {
+  if (navigate) {
+    location.hash = `/book/${encodeURIComponent(book.id)}/details`;
+    return;
+  }
   trackRecent(book);
   $("#book-details-title").textContent = book.title;
+  $("#book-details-title-page").textContent = book.title;
   $("#details-type").textContent = book.type ? typeNames[book.type] || typeNames.unknown : "كتاب مدرسي";
+  $("#details-type-page").textContent = book.type ? typeNames[book.type] || typeNames.unknown : "كتاب مدرسي";
   $("#details-cover").innerHTML = book.cover
+    ? `<img src="${assetURL(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`
+    : `<span class="cv-fallback">${escapeHTML(book.subject || "كتاب مدرسي")}</span>`;
+  $("#details-cover-page").innerHTML = book.cover
     ? `<img src="${assetURL(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`
     : `<span class="cv-fallback">${escapeHTML(book.subject || "كتاب مدرسي")}</span>`;
   const meta = [
@@ -233,6 +242,7 @@ function openDetails(book) {
     ["الحجم", book.size ? `${formatNumber(book.size / (1024 * 1024), { maximumFractionDigits: 1 })} ميجابايت` : "غير محدد"],
   ];
   $("#details-meta").innerHTML = meta.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("");
+  $("#details-meta-page").innerHTML = meta.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("");
   fetch(new URL(`data/extracted/${encodeURIComponent(book.id)}.json`, baseURL))
     .then((response) => response.ok ? response.json() : null)
     .then((extracted) => {
@@ -241,6 +251,7 @@ function openDetails(book) {
       const row = document.createElement("div");
       row.innerHTML = `<dt>عدد الصفحات</dt><dd>${formatNumber(count)} صفحة</dd>`;
       $("#details-meta").append(row);
+      $("#details-meta-page").append(row.cloneNode(true));
     })
     .catch(() => {});
   $("#details-status").textContent = canOpenBook(book)
@@ -248,6 +259,7 @@ function openDetails(book) {
       ? "الملف متاح عبر Google Drive وقد يتطلب تسجيل الدخول إذا لم تكن المشاركة عامة."
       : "الملف متاح للقراءة أو التنزيل.")
     : fileStatusMessage(book);
+  $("#details-status-page").textContent = $("#details-status").textContent;
   const readButton = $("#details-read");
   const download = $("#details-download");
   readButton.hidden = !canOpenBook(book);

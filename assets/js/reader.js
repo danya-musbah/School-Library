@@ -2,7 +2,8 @@ const PDFJS_MODULE = new URL("../vendor/pdfjs/pdf.min.mjs", import.meta.url).hre
 const PDFJS_WORKER = new URL("../vendor/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
 
 export class Reader {
-  constructor({ pdfUrl, page = 1, externalPreview = false, onStatus = () => {}, onPage = () => {} }) {
+  constructor({ pdfUrl, page = 1, externalPreview = false, onStatus = () => {}, onPage = () => {},
+    stage = null, frame = null, flip = null, canvas = null, nextCanvas = null, modeButton = null } = {}) {
     this.pdfUrl = pdfUrl;
     this.externalPreview = externalPreview;
     this.page = Math.max(1, Number(page) || 1);
@@ -17,11 +18,12 @@ export class Reader {
     this.renderPromise = null;
     this.renderTasks = [];
     this.pointerStart = null;
-    this.stage = document.querySelector("#reader-stage");
-    this.frame = document.querySelector("#pdf-frame");
-    this.flip = document.querySelector("#flip-view");
-    this.canvas = document.querySelector("#flip-canvas");
-    this.nextCanvas = document.querySelector("#flip-canvas-next");
+    this.stage = stage || document.querySelector("#reader-stage");
+    this.frame = frame || document.querySelector("#pdf-frame");
+    this.flip = flip || document.querySelector("#flip-view");
+    this.canvas = canvas || document.querySelector("#flip-canvas");
+    this.nextCanvas = nextCanvas || document.querySelector("#flip-canvas-next");
+    this.modeButton = modeButton;
   }
 
   mount() {
@@ -70,7 +72,7 @@ export class Reader {
       this.mode = "standard";
       this.flip.hidden = true;
       this.frame.hidden = false;
-      document.querySelector("#reader-mode").textContent = "وضع الكتاب";
+      if (this.modeButton) this.modeButton.textContent = "وضع الكتاب";
       this.frame.src = `${this.pdfUrl}#page=${this.page}&toolbar=1&navpanes=0`;
       this.onStatus("يعرض الملف باستخدام قارئ PDF في المتصفح.");
       return;
@@ -80,7 +82,7 @@ export class Reader {
       this.mode = "flip";
       this.frame.hidden = true;
       this.flip.hidden = false;
-      document.querySelector("#reader-mode").textContent = "قارئ PDF";
+      if (this.modeButton) this.modeButton.textContent = "قارئ PDF";
       this.stage.onpointerdown = (event) => { this.pointerStart = event.clientX; };
       this.stage.onpointerup = (event) => {
         if (this.pointerStart === null) return;
@@ -101,7 +103,7 @@ export class Reader {
     this.frame.hidden = false;
     this.stage.onpointerdown = null;
     this.stage.onpointerup = null;
-    document.querySelector("#reader-mode").textContent = "وضع الكتاب";
+    if (this.modeButton) this.modeButton.textContent = "وضع الكتاب";
     this.frame.src = `${this.pdfUrl}#page=${this.page}&toolbar=1&navpanes=0`;
     this.onStatus(message);
   }
