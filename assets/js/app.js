@@ -732,7 +732,6 @@ async function init() {
     const book = state.books.find((item) => item.id === button.dataset.openPage);
     if (book) canOpenBook(book) ? openBook(book, Number(button.dataset.page) || 1) : toast(fileStatusMessage(book));
   });
-  $("#close-details", detailsDialog)?.addEventListener?.("click", () => detailsDialog.close());
   $("#close-book-details").addEventListener("click", () => detailsDialog.close());
   detailsDialog.addEventListener("close", () => {
     if (location.hash.startsWith("#/book/")) history.replaceState(null, "", `${location.pathname}${location.search}#shelves`);
