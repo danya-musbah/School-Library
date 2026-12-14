@@ -1,0 +1,61 @@
+School Library Comprehensive Audit
+
+Catalog source
+- books.json records: 67
+- Successfully validated and displayed: 67
+- Unique IDs: 67
+- Duplicate IDs: 0
+- Invalid IDs: 0
+- Records with missing metadata: 0
+- Records with valid cover files: 67
+- Records with missing cover files: 0
+- Records with missing PDF links: 29
+- Records with a PDF link: 38
+
+Google Drive folder audit
+- Source folder was opened and all nine grade subfolders were inspected.
+- 126 grade-level PDF filenames were visible in the public folder view.
+- The repository catalog contains 67 records.
+- About 59 grade-folder PDFs are not represented in the current 67-record catalog.
+- No titles or IDs were invented to fill this gap.
+- Missing catalog records require a verified title-to-file-ID mapping.
+
+Catalog display
+- Shelf view renders all valid records grouped by grade.
+- Grid view renders all 67 records.
+- Search for "الرياضيات" returns 16 records.
+- Missing PDF links do not hide books.
+- Unavailable books remain visible and show no fake PDF action.
+- Broken cover images fall back to clean school-library text covers.
+
+Interactive controls tested
+- Count of control groups actively tested: at least 20.
+- Navigation: home, library, offline, start-reading links work.
+- Catalog: search, grade, subject, term, sorting, clear filters, shelf/grid toggles work.
+- Book cover/details: works.
+- Details: read link, external open, download link, share, manual import, association export work.
+- Theme switcher: tested and switches data-theme.
+- Offline: import, PDF canvas, offline reopen, and delete controls were implemented.
+- Reader: embedded Google Drive preview, external open, fullscreen, and manual import are handled.
+- PWA: install prompt remains browser-controlled and no false success is shown.
+
+Mobile testing
+- 390x844 viewport tested.
+- 10 shelves rendered.
+- Grid view rendered 67 cards.
+- Search rendered 16 matching cards.
+- Theme switcher changed to dark mode.
+- No JavaScript console or page errors observed.
+
+Offline testing
+- A valid PDF-signature test file was manually imported.
+- IndexedDB stored one offline record.
+- PDF.js rendered a canvas online.
+- The same saved record reopened with the browser network disabled.
+- No fake success was claimed for Google Drive downloads.
+
+Remaining limitations
+- Google Drive direct fetch can be blocked by CORS even for public files.
+- PDF.js is not used against Google Drive HTML pages.
+- 29 catalog records still need a verified file ID.
+- The source folder contains more PDF files than the current catalog; they cannot be mapped safely without explicit title/file-ID listings.
