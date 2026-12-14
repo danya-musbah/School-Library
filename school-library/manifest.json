@@ -1,0 +1,16 @@
+{
+  "name": "مكتبة رواد العلم الرقمية",
+  "short_name": "مكتبة رواد العلم",
+  "description": "المكتبة الرقمية لمدرسة رواد العلم الأولى للتعليم الحديث",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dff3fb",
+  "theme_color": "#055ba6",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
