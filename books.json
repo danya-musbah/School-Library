@@ -7,13 +7,13 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": null,
+    "fileId": "1xy1QLD95wiZ7HQQPQqWNpPBH_AavxJi_",
     "format": "pdf",
     "cover": "assets/covers/book-4e357c12260f.webp",
     "addedAt": null,
     "size": 51300233,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "public",
+    "fileSource": "drive"
   },
   {
     "id": "book-af98b0bc5a3e",
@@ -167,12 +167,12 @@
     "subject": "العلوم",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": "1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0",
+    "fileId": "1D6Xo1E1AQIInjIvtfE9ok7rq_8yu824A",
     "format": "pdf",
     "cover": "assets/covers/book-41ec865c0071.webp",
     "addedAt": null,
     "size": 75688339,
-    "fileStatus": "requires-login",
+    "fileStatus": "public",
     "fileSource": "drive"
   },
   {
@@ -215,12 +215,12 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+    "fileId": "1cPFFwvTUTmyoBbcYSI4ZpB76N7zmplUN",
     "format": "pdf",
     "cover": "assets/covers/book-a4cae56b8101.webp",
     "addedAt": null,
     "size": 23240077,
-    "fileStatus": "requires-login",
+    "fileStatus": "public",
     "fileSource": "drive"
   },
   {

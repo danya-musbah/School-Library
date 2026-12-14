@@ -63,7 +63,9 @@ export async function downloadOfflineBook(book, onProgress = () => {}) {
   if (!book.fileId) throw new Error("لا يوجد معرّف Google Drive متاح لهذا الكتاب.");
   const urls = [
     `https://drive.google.com/uc?export=download&id=${encodeURIComponent(book.fileId)}`,
-    `https://drive.google.com/uc?id=${encodeURIComponent(book.fileId)}&export=download`
+    `https://drive.google.com/uc?export=download&confirm=t&id=${encodeURIComponent(book.fileId)}`,
+    `https://drive.google.com/uc?id=${encodeURIComponent(book.fileId)}&export=download`,
+    `https://drive.usercontent.google.com/download?id=${encodeURIComponent(book.fileId)}&export=download&confirm=t`
   ];
   let lastError;
   for (const url of urls) {

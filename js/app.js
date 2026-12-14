@@ -454,22 +454,9 @@ async function renderReader(id) {
 
   if (url && offline?.blob) await initPDFJS(url,stage,book);
   else if (url) {
-    try {
-      const response=await fetch(downloadURL(book.fileId),{mode:"cors",credentials:"omit"});
-      if(!response.ok) throw new Error(`HTTP ${response.status}`);
-      const blob=await response.blob();
-      const prefix=new Uint8Array(await blob.slice(0,5).arrayBuffer());
-      if(String.fromCharCode(...prefix)==="%PDF-"){
-        const localURL=URL.createObjectURL(new Blob([blob],{type:"application/pdf"}));
-        await initPDFJS(localURL,stage,book);
-      }else{
-        throw new Error("استجابة Google Drive ليست ملف PDF.");
-      }
-    } catch(error) {
-      stage.innerHTML=`<iframe src="${escapeHTML(url)}" title="${escapeHTML(book.title)}" allowfullscreen></iframe>`;
-      document.querySelector("#reader-status").innerHTML=`المعاينة المباشرة غير متاحة عبر المتصفح (${escapeHTML(error.message)}). قد تعمل المعاينة أو تتطلب تسجيل الدخول. <button type="button" id="reader-import">استيراد PDF يدويًا</button>`;
-      document.querySelector("#reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});
-    }
+    stage.innerHTML=`<iframe src="${escapeHTML(url)}" title="${escapeHTML(book.title)}" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    document.querySelector("#reader-status").innerHTML=`معاينة Google Drive. استخدم أدوات المعاينة للتنقل والتكبير. <a href="${openURL(book.fileId)}" target="_blank" rel="noopener">فتح خارج الموقع</a> · <button type="button" id="reader-import">استيراد PDF يدويًا</button>`;
+    document.querySelector("#reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});
   } else {
     stage.innerHTML=`<div class="error-state"><strong>لا يوجد ملف مرتبط بهذا الكتاب</strong><p>لا يمكن عرض الكتاب حتى يتم توفير معرّف ملف صالح.</p><button class="button" id="manual-reader-import" type="button">استيراد PDF يدويًا</button></div>`;
     document.querySelector("#manual-reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});

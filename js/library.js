@@ -12,8 +12,25 @@ export function previewURL(fileId) {
   return /^[A-Za-z0-9_-]+$/.test(fileId || "") ? `https://drive.google.com/file/d/${fileId}/preview` : "";
 }
 
+export function canonicalDriveFileId(book) {
+  const candidates=[book.fileId,book.driveFileId,book.file_id,book.googleDriveFileId,book.google_drive_file_id];
+  for(const candidate of candidates){
+    if(typeof candidate==="string"){
+      const text=candidate.trim();
+      if(/^[A-Za-z0-9_-]+$/.test(text)) return text;
+      const parsed=parseGoogleDriveFileId(text);
+      if(parsed) return parsed;
+    }
+  }
+  return "";
+}
+
 export function downloadURL(fileId) {
   return /^[A-Za-z0-9_-]+$/.test(fileId || "") ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}` : "";
+}
+
+export function downloadConfirmationURL(fileId) {
+  return /^[A-Za-z0-9_-]+$/.test(fileId || "") ? `https://drive.google.com/uc?export=download&confirm=t&id=${encodeURIComponent(fileId)}` : "";
 }
 
 export function openURL(fileId) {
@@ -38,7 +55,11 @@ export function parseGoogleDriveFileId(value) {
 export function validateBooks(value) {
   if (!Array.isArray(value)) throw new Error("يجب أن يكون محتوى books.json مصفوفة كتب.");
   const seen = new Set();
-  return value.filter((book) => {
+  return value.map((book)=>{
+    if(!book || typeof book !== "object") return null;
+    const fileId=canonicalDriveFileId(book);
+    return {...book,fileId:fileId||null,fileSource:fileId?"drive":null,fileStatus:fileId?(book.fileStatus==="public"?"public":"requires-login"):"unavailable"};
+  }).filter((book) => {
     if (!book || typeof book !== "object") return false;
     if (!["id","title","grade","subject","term","type","format"].every((key) => typeof book[key] === "string" && book[key].trim())) return false;
     if (!/^[a-zA-Z0-9_-]+$/.test(book.id) || seen.has(book.id)) return false;
