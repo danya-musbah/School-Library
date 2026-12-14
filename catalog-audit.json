@@ -1,0 +1,157 @@
+{
+  "totalRecords": 67,
+  "successfullyDisplayed": 67,
+  "missingMetadata": [],
+  "missingPdfLinks": [
+    {
+      "id": "book-af98b0bc5a3e",
+      "title": "الرياضيات كتاب التلميذ الصف الأول الجزء الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-a9a013dfd605",
+      "title": "الرياضيات كراسة التدريبات الصف الأول الجزء الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-b44e2215a185",
+      "title": "دليل المعلم للتربية البدنية - الصف الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-e55051947ae4",
+      "title": "دليل المعلم للتربية الموسيقية - الصف الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-a95035685ad8",
+      "title": "رياضيات كراسة التدريبات الصف الأول الجزء الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-51e3dee0a146",
+      "title": "كتاب التربية الإسلامية الصف الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-befc26b6e561",
+      "title": "كتاب الحاسوب الصف الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-bd94666f590c",
+      "title": "كتاب اللغة العربية الصف الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-1f7716172e36",
+      "title": "كراسة_التربية_الفنية_المصورة",
+      "fileId": null
+    },
+    {
+      "id": "book-3981f75796de",
+      "title": "الرياضيات كتاب التلميذ الصف الخامس",
+      "fileId": null
+    },
+    {
+      "id": "book-d4e763b2058f",
+      "title": "العلوم كتاب التلميذ الفصل الأول الصف الخامس",
+      "fileId": null
+    },
+    {
+      "id": "book-0100f3685fc3",
+      "title": "العلوم كتاب التلميذ الفصل الثاني الصف الخامس",
+      "fileId": null
+    },
+    {
+      "id": "book-1bdd802391eb",
+      "title": "إجتماعيات الصف الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-ff721385c878",
+      "title": "التربية الإسلامية الصف الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-fa153d047984",
+      "title": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-d11860d901b8",
+      "title": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-daf4633a68b5",
+      "title": "الرياضيات كراسة التدريبات الجزء الأول - الصف الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-e141a3371d95",
+      "title": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-8156f1ac5cb3",
+      "title": "العلوم الفصل الدراسي الأول - الصف الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-2c4209e229e8",
+      "title": "العلوم كتاب التلميذ الفصل الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-74dbd4e5dd84",
+      "title": "العلوم كراسة الأنشطة الفصل الأول - الصف الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-6faca6590f6e",
+      "title": "العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-40902ee8128a",
+      "title": "اللغة العربية الصف الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-526e6f672d64",
+      "title": "كتاب الحاسوب الصف الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-2226f7fb024f",
+      "title": "العلوم كتاب التلميذ الفصل الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-6170ef28ce87",
+      "title": "اللغة العربية الصف السابع",
+      "fileId": null
+    },
+    {
+      "id": "book-cadbdc9ac6ec",
+      "title": "كتاب التربية الوطنية الصف السابع",
+      "fileId": null
+    },
+    {
+      "id": "book-bda31061970a",
+      "title": "كتاب الحاسوب الصف السابع",
+      "fileId": null
+    },
+    {
+      "id": "book-cb7311c6b777",
+      "title": "كتاب الرياضيات الصف السابع",
+      "fileId": null
+    }
+  ],
+  "duplicateIds": [],
+  "invalidIds": [],
+  "missingCoverFiles": [],
+  "linkedPdfRecords": 38,
+  "validCoverRecords": 67
+}

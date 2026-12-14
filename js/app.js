@@ -2,7 +2,7 @@ import { validateBooks, escapeHTML, normalize, gradeNames, previewURL, downloadU
 import { getOfflineBooks, getOfflineBook, downloadOfflineBook, deleteOfflineBook, importOfflineFile, storageUsage } from "./offline.js";
 
 const main = document.querySelector("#main");
-const state = { books:[], offline:[], pendingImport:null };
+const state = { books:[], offline:[], pendingImport:null, catalogView:"shelves" };
 const ASSOCIATIONS_KEY="pioneers-library-associations";
 
 function readAssociations() {
@@ -108,8 +108,19 @@ function buildShelf(container,title,books,shelfIndex=0) {
     link.href=`#/book/${encodeURIComponent(book.id)}`;
     link.title=book.title;
     link.setAttribute("aria-label",`${book.title}، عرض تفاصيل الكتاب`);
-    link.innerHTML=`<span class="cv p${(index+shelfIndex*2)%6}" style="--c1:${colors[(index+shelfIndex*3)%colors.length]}">${book.cover?`<img loading="lazy" src="${escapeHTML(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`:`<span class="ci"><i class="em">${["✦","❖","☾","✺","❋","◈"][(index+shelfIndex)%6]}</i><b class="tt">${escapeHTML(book.title)}</b><span class="au">${escapeHTML(book.subject)}</span></span>`}</span>`;
+    link.innerHTML=`<span class="cv p${(index+shelfIndex*2)%6}" style="--c1:${colors[(index+shelfIndex*3)%colors.length]}">${book.cover?`<img loading="lazy" src="${escapeHTML(book.cover)}" alt="غلاف ${escapeHTML(book.title)}" onerror="this.hidden=true;this.parentElement.classList.add('cover-error')">`:`<span class="ci"><i class="em">${["✦","❖","☾","✺","❋","◈"][(index+shelfIndex)%6]}</i><b class="tt">${escapeHTML(book.title)}</b><span class="au">${escapeHTML(book.subject)}</span></span>`}</span>`;
     row.append(link);
+    const coverImage=link.querySelector("img");
+    if(coverImage){
+      coverImage.addEventListener("error",()=>{
+        const ci=document.createElement("span");
+        ci.className="ci";
+        const em=document.createElement("i");em.className="em";em.textContent=["✦","❖","☾","✺","❋","◈"][(index+shelfIndex)%6];
+        const title=document.createElement("b");title.className="tt";title.textContent=book.title;
+        const subject=document.createElement("span");subject.className="au";subject.textContent=`${book.grade} · ${book.subject}`;
+        ci.append(em,title,subject);coverImage.replaceWith(ci);
+      });
+    }
   });
   shelf.querySelector(".prev").onclick=()=>row.scrollBy({left:row.clientWidth*.7,behavior:"smooth"});
   shelf.querySelector(".next").onclick=()=>row.scrollBy({left:-row.clientWidth*.7,behavior:"smooth"});
@@ -253,7 +264,10 @@ function renderCatalog() {
         <div class="field"><label for="term-filter">الفصل</label><select id="term-filter"><option value="">كل الفصول</option><option>الفصل الأول</option><option>الفصل الثاني</option><option>الفصلان</option><option>غير محدد</option></select></div>
         <div class="field"><label for="sort-filter">ترتيب</label><select id="sort-filter"><option value="title">حسب العنوان</option><option value="grade">حسب الصف</option></select></div>
         <button class="button secondary" id="clear-filters" type="button">مسح</button>
+        <button class="button secondary view-toggle" id="shelves-view" type="button" aria-pressed="true">رفوف</button>
+        <button class="button secondary view-toggle" id="grid-view" type="button" aria-pressed="false">شبكة</button>
       </div>
+      <p class="catalog-count" id="catalog-count" role="status"></p>
       <div class="case" id="catalog-case"></div>
     </section>`;
   const controls = main.querySelectorAll("input,select");
@@ -262,6 +276,15 @@ function renderCatalog() {
     controls.forEach((control) => control.value = "");
     applyCatalogFilters();
   });
+  main.querySelector("#shelves-view").addEventListener("click",()=>setCatalogView("shelves"));
+  main.querySelector("#grid-view").addEventListener("click",()=>setCatalogView("grid"));
+  applyCatalogFilters();
+}
+
+function setCatalogView(view) {
+  state.catalogView=view;
+  document.querySelector("#shelves-view")?.setAttribute("aria-pressed",String(view==="shelves"));
+  document.querySelector("#grid-view")?.setAttribute("aria-pressed",String(view==="grid"));
   applyCatalogFilters();
 }
 
@@ -285,11 +308,33 @@ function applyCatalogFilters() {
     : (a,b) => a.title.localeCompare(b.title,"ar"));
   const caseEl=document.querySelector("#catalog-case");
   if(!caseEl) return;
+  document.querySelector("#catalog-count").textContent=`يتم عرض ${results.length} من أصل ${state.books.length} كتاب`;
   caseEl.innerHTML="";
   if(!results.length){
     caseEl.innerHTML=`<div class="empty-state"><strong>لا توجد كتب مطابقة</strong><p>جرّب تغيير كلمات البحث أو مسح التصفية.</p></div>`;
     return;
   }
+  if(state.catalogView==="grid"){
+    caseEl.className="catalog-grid";
+    caseEl.innerHTML=results.map((book,index)=>{
+      return `<article class="catalog-grid-card">
+        <a class="catalog-grid-cover" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
+          ${book.cover?`<img loading="lazy" src="${escapeHTML(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`:`<span class="cover-fallback">${escapeHTML(book.title)}</span>`}
+        </a>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(book.grade)} · ${escapeHTML(book.subject)}</p><span class="availability ${book.fileId?"available":"unavailable"}">${book.fileId?"معاينة PDF متاحة":"لا يوجد ملف مرتبطة حاليًا"}</span><div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
+      </article>`;
+    }).join("");
+    caseEl.querySelectorAll("img").forEach((image)=>{
+      image.addEventListener("error",()=>{
+        const fallback=document.createElement("span");
+        fallback.className="cover-fallback";
+        fallback.textContent=image.alt.replace("غلاف ","");
+        image.replaceWith(fallback);
+      });
+    });
+    return;
+  }
+  caseEl.className="case";
   const groups=new Map();
   results.forEach((book)=>{
     const key=book.grade || "غير مصنف";
@@ -306,6 +351,11 @@ async function shareBook(book) {
   const url = new URL(`#/book/${encodeURIComponent(book.id)}`, location.href).href;
   if (navigator.share) {
     try { await navigator.share({ title:book.title, text:book.title, url }); return; } catch (error) { if (error?.name==="AbortError") return; }
+  }
+
+  try { await navigator.clipboard.writeText(url); toast("تم نسخ رابط الكتاب."); }
+  catch {
+    const area = document.createElement("textarea"); area.value=url; document.body.append(area); area.select(); document.execCommand("copy"); area.remove(); toast("تم نسخ رابط الكتاب.");
   }
 
   function exportCatalog() {
@@ -329,10 +379,6 @@ async function shareBook(book) {
     link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
     toast("تم تنزيل نسخة books.json. استبدل بها الملف في المستودع بعد التحقق.");
-  }
-  try { await navigator.clipboard.writeText(url); toast("تم نسخ رابط الكتاب."); }
-  catch {
-    const area = document.createElement("textarea"); area.value=url; document.body.append(area); area.select(); document.execCommand("copy"); area.remove(); toast("تم نسخ رابط الكتاب.");
   }
 }
 
@@ -380,7 +426,7 @@ async function renderDetails(id) {
           <div class="info-item"><span>الحالة</span><strong>${downloaded?"محفوظ دون اتصال":(book.fileStatus==="public"?"متاح كمعاينة Google Drive":(book.fileStatus==="requires-login"?"مشاركته لم تُثبت كعامّة بعد":(book.fileId?"ملف مرتبط بGoogle Drive":"ملف غير مرتبط")))}</strong></div>
         </div>
         <div class="detail-actions">
-          <a class="button" href="#/read/${encodeURIComponent(book.id)}">قراءة داخل المكتبة</a>
+          ${book.fileId||downloaded?`<a class="button" href="#/read/${encodeURIComponent(book.id)}">${downloaded?"قراءة النسخة دون اتصال":"قراءة داخل المكتبة"}</a>`:`<button class="button" id="detail-manual-import" type="button">استيراد PDF يدويًا</button>`}
           ${book.fileId?`<a class="button secondary" href="${openURL(book.fileId)}" target="_blank" rel="noopener">فتح في علامة تبويب جديدة</a><a class="button orange" href="${downloadURL(book.fileId)}" target="_blank" rel="noopener">تنزيل الأصل</a>`:""}
           <button class="button secondary" id="detail-offline" type="button">${downloaded?"متاح دون اتصال":"تنزيل للقراءة دون اتصال"}</button>
           <button class="button secondary" id="detail-share" type="button">مشاركة</button>
@@ -399,6 +445,10 @@ async function renderDetails(id) {
     </div>`;
   main.querySelector("#detail-share").addEventListener("click",()=>shareBook(book));
   main.querySelector("#detail-offline").addEventListener("click",(event)=>startOfflineDownload(book,event.currentTarget));
+  main.querySelector("#detail-manual-import")?.addEventListener("click",()=>{
+    state.pendingImport=book;
+    document.querySelector("#manual-import-input").click();
+  });
   main.querySelector("#save-association").addEventListener("click",()=>{
     const input=main.querySelector("#drive-association");
     const fileId=parseGoogleDriveFileId(input.value);
@@ -574,6 +624,26 @@ async function init() {
 
   const savedTheme=localStorage.getItem("theme");
   if(savedTheme==="dark") document.documentElement.dataset.theme="dark";
+  document.querySelector("#theme-toggle")?.addEventListener("click",()=>{
+    const dark=document.documentElement.dataset.theme==="dark";
+    if(dark) delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme="dark";
+    localStorage.setItem("theme",dark?"light":"dark");
+  });
+
+  let installPrompt=null;
+  window.addEventListener("beforeinstallprompt",(event)=>{
+    event.preventDefault();
+    installPrompt=event;
+    const install=document.querySelector("#install-button");
+    if(install) install.hidden=false;
+  });
+  document.querySelector("#install-button")?.addEventListener("click",async()=>{
+    if(!installPrompt){toast("التثبيت غير متاح حاليًا في هذا المتصفح.", "error");return;}
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt=null;
+  });
 
   document.querySelector("#manual-import-input").addEventListener("change",async(event)=>{
     const file=event.target.files?.[0]; if(!file) return;

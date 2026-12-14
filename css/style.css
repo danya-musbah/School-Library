@@ -171,6 +171,25 @@ footer{position:relative;background:#2a1a0d;overflow:hidden}
 @media (max-width:420px){.logo span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.book,.fr,.plate{opacity:1!important;transform:none!important}.book{transform:none!important}}
 
+.header-actions{display:flex;gap:8px;margin-inline-start:auto}
+.icon-button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--teal)}
+header .header-actions + .hcta{margin-inline-start:0}
+.catalog-count{margin:-8px 0 16px;color:var(--teal);font-weight:600}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;background:transparent;border-radius:0;padding:0}
+.catalog-grid-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.catalog-grid-cover{display:grid;place-items:center;aspect-ratio:2/3;background:var(--wall);overflow:hidden;text-decoration:none}
+.catalog-grid-cover img{width:100%;height:100%;object-fit:cover}
+.cover-fallback{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:14px;color:#fff;background:linear-gradient(160deg,var(--teal),#0f3f45);font:500 18px "Reem Kufi",sans-serif}
+.catalog-grid-info{padding:14px}
+.catalog-grid-info h3{margin:0 0 6px;font-size:16px;line-height:1.5}.catalog-grid-info h3 a{color:var(--text);text-decoration:none}
+.catalog-grid-info p{margin:0 0 8px;color:var(--teal);font-size:13px}
+.availability{display:inline-block;font-size:12px;border-radius:20px;padding:3px 9px;background:rgba(29,107,115,.1)}
+.availability.unavailable{background:rgba(201,122,18,.12);color:#8a5d34}
+.catalog-grid .card-actions{display:flex;margin-top:10px}
+.view-toggle[aria-pressed="true"]{background:var(--teal)}
+@media(max-width:860px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions{margin-inline-start:0}}
+@media(max-width:620px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.header-actions .hcta{display:none}.header-actions{margin-inline-start:auto}.catalog-grid-info{padding:9px}.catalog-grid-info h3{font-size:13px}.catalog-grid-info p{font-size:11px}}
+
 /* Catalog, details, reader and offline views extend the reference identity. */
 .hero{direction:ltr}.hero .copy{direction:rtl}
 .skip-link{position:absolute;top:-60px;right:1rem;z-index:30;background:var(--teal);color:#fff;padding:.6rem 1rem;border-radius:8px}
