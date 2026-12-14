@@ -1,28 +1,27 @@
 School Library Comprehensive Audit
 
 Catalog source
-- books.json records: 67
-- Successfully validated and displayed: 67
-- Unique IDs: 67
+- books.json records: 136
+- Successfully validated and displayed: 136
+- Unique IDs: 136
 - Duplicate IDs: 0
 - Invalid IDs: 0
 - Records with missing metadata: 0
 - Records with valid cover files: 67
 - Records with missing cover files: 0
-- Records with missing PDF links: 29
+- Records with missing PDF links: 98
 - Records with a PDF link: 38
 
 Google Drive folder audit
 - Source folder was opened and all nine grade subfolders were inspected.
 - 126 grade-level PDF filenames were visible in the public folder view.
-- The repository catalog contains 67 records.
-- About 59 grade-folder PDFs are not represented in the current 67-record catalog.
-- No titles or IDs were invented to fill this gap.
-- Missing catalog records require a verified title-to-file-ID mapping.
+- The repository catalog now contains 136 records after adding 69 real filenames visible in the folder.
+- 69 new records use real folder filenames and derived catalog IDs, but do not include invented PDF file IDs.
+- Missing PDF IDs still require a verified title-to-file-ID mapping.
 
 Catalog display
 - Shelf view renders all valid records grouped by grade.
-- Grid view renders all 67 records.
+- Grid view renders all 136 records.
 - Search for "الرياضيات" returns 16 records.
 - Missing PDF links do not hide books.
 - Unavailable books remain visible and show no fake PDF action.
