@@ -377,7 +377,7 @@ async function renderDetails(id) {
           <div class="info-item"><span>الصف</span><strong>${escapeHTML(book.grade)}</strong></div>
           <div class="info-item"><span>الفصل</span><strong>${escapeHTML(book.term)}</strong></div>
           <div class="info-item"><span>النوع</span><strong>${escapeHTML(book.type)}</strong></div>
-          <div class="info-item"><span>الحالة</span><strong>${downloaded?"محفوظ دون اتصال":(book.fileStatus==="requires-login"?"مشاركته لم تُثبت كعامّة بعد":(book.fileId?"ملف مرتبط بGoogle Drive":"ملف غير مرتبط"))}</strong></div>
+          <div class="info-item"><span>الحالة</span><strong>${downloaded?"محفوظ دون اتصال":(book.fileStatus==="public"?"متاح كمعاينة Google Drive":(book.fileStatus==="requires-login"?"مشاركته لم تُثبت كعامّة بعد":(book.fileId?"ملف مرتبط بGoogle Drive":"ملف غير مرتبط")))}</strong></div>
         </div>
         <div class="detail-actions">
           <a class="button" href="#/read/${encodeURIComponent(book.id)}">قراءة داخل المكتبة</a>
@@ -457,6 +457,10 @@ async function renderReader(id) {
     stage.innerHTML=`<iframe src="${escapeHTML(url)}" title="${escapeHTML(book.title)}" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     document.querySelector("#reader-status").innerHTML=`معاينة Google Drive. استخدم أدوات المعاينة للتنقل والتكبير. <a href="${openURL(book.fileId)}" target="_blank" rel="noopener">فتح خارج الموقع</a> · <button type="button" id="reader-import">استيراد PDF يدويًا</button>`;
     document.querySelector("#reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});
+    ["zoom-out","zoom-in","prev-page","page-number","page-total","next-page"].forEach((controlId)=>{
+      const control=document.querySelector(controlId==="page-total"?`#${controlId}`:`#${controlId}`);
+      if(control) control.hidden=true;
+    });
   } else {
     stage.innerHTML=`<div class="error-state"><strong>لا يوجد ملف مرتبط بهذا الكتاب</strong><p>لا يمكن عرض الكتاب حتى يتم توفير معرّف ملف صالح.</p><button class="button" id="manual-reader-import" type="button">استيراد PDF يدويًا</button></div>`;
     document.querySelector("#manual-reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});

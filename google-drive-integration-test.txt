@@ -1,0 +1,30 @@
+Google Drive Integration Test
+
+Verified public source folder:
+https://drive.google.com/drive/folders/1vpZ1wQEceH2KpFtD4de6Nmchvh_Sz3sV
+
+Three real public files were identified through the Google Drive folder and viewer:
+
+- Grade 1: الرياضيات كتاب التلميذ الصف الأول الجزء الأول
+  Catalog ID: book-4e357c12260f
+  Drive ID: 1xy1QLD95wiZ7HQQPQqWNpPBH_AavxJi_
+
+- Grade 3: الرياضيات كتاب التلميذ الصف الثالث الجزء الأول
+  Catalog ID: book-a4cae56b8101
+  Drive ID: 1cPFFwvTUTmyoBbcYSI4ZpB76N7zmplUN
+
+- Grade 9: العلوم الصف التاسع كتاب التلميذ الجزء الأول
+  Catalog ID: book-41ec865c0071
+  Drive ID: 1D6Xo1E1AQIInjIvtfE9ok7rq_8yu824A
+
+Verified behavior:
+- The public folder opens and lists its grade subfolders.
+- The three files open in the Google Drive viewer.
+- The Grade 9 /preview URL loaded directly in the browser.
+- The catalog records now use the exact public file IDs observed in Drive.
+
+Known limitation:
+- Direct JavaScript fetch of uc/download URLs may be blocked by CORS even for public files.
+- PDF.js is now used only for locally stored PDF blobs.
+- Google Drive preview is the primary online viewer.
+- Offline download still depends on a direct fetch or manual PDF import.
