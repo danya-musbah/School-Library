@@ -21,6 +21,9 @@ Verified behavior:
 - The public folder opens and lists its grade subfolders.
 - The three files open in the Google Drive viewer.
 - The Grade 9 /preview URL loaded directly in the browser.
+- All three deployed GitHub Pages reader routes opened with iframe preview and external fallback.
+- Grade 1 details page classified the file as "متاح كمعاينة Google Drive".
+- External Drive, original download, share fallback, and manual import controls were present and accessible.
 - The catalog records now use the exact public file IDs observed in Drive.
 
 Known limitation:
