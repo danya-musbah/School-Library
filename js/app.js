@@ -62,24 +62,34 @@ function subjects() {
 function buildHeroScene() {
   const scene=document.querySelector("#scene");
   if(!scene) return;
-  const pal=["#e9a23b","#3d9a96","#d9769a","#c8452f","#7c2c52","#2f7f88","#d4771f","#5b7fc7"];
+  const NS="http://www.w3.org/2000/svg";
+  const pal=["#e9a23b","#3d9a96","#d9769a","#c8452f","#7c2c52","#2f7f88","#d4771f","#5b7fc7","#6a2e4a","#5bb3a8","#8a6bbf","#a8842f"];
   let seed=7;
   const random=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  let seedIndex=0;
   [100,195,295,400].forEach((y)=>{
     for(let x=185;x<760;){
       const w=10+random()*14,h=45+random()*40,c=pal[Math.floor(random()*pal.length)];
-      const NS="http://www.w3.org/2000/svg";
       const rect=document.createElementNS(NS,"rect");
       rect.setAttribute("x",x);rect.setAttribute("y",y-h);rect.setAttribute("width",w);rect.setAttribute("height",h);rect.setAttribute("rx","1.5");rect.setAttribute("fill",c);
+      seedIndex++;
+      if(seedIndex%9===0){rect.setAttribute("class","pop");rect.style.animationDelay=(seedIndex%7)+"s";}
       scene.append(rect);
-      const board=document.createElementNS(NS,"rect");
-      board.setAttribute("x","150");board.setAttribute("y",y);board.setAttribute("width","700");board.setAttribute("height","11");board.setAttribute("fill","var(--wood)");
-      scene.append(board);
+      const line1=document.createElementNS(NS,"rect");line1.setAttribute("x",x);line1.setAttribute("y",y-h+8);line1.setAttribute("width",w);line1.setAttribute("height","3");line1.setAttribute("fill","rgba(255,255,255,.35)");
+      const line2=document.createElementNS(NS,"rect");line2.setAttribute("x",x);line2.setAttribute("y",y-14);line2.setAttribute("width",w);line2.setAttribute("height","3");line2.setAttribute("fill","rgba(255,255,255,.35)");
+      scene.append(line1,line2);
       x+=w+1+(random()>.9?6:0);
     }
+    const board=document.createElementNS(NS,"rect");board.setAttribute("x","150");board.setAttribute("y",y);board.setAttribute("width","700");board.setAttribute("height","11");board.setAttribute("fill","var(--wood)");
+    const board2=document.createElementNS(NS,"rect");board2.setAttribute("x","150");board2.setAttribute("y",y+11);board2.setAttribute("width","700");board2.setAttribute("height","5");board2.setAttribute("fill","var(--wood2)");
+    scene.append(board,board2);
+  });
+  [["#d9769a",283],["#e8a23a",270],["#e8a9a0",257]].forEach(([fill,y])=>{
+    const NS="http://www.w3.org/2000/svg";const rect=document.createElementNS(NS,"rect");
+    rect.setAttribute("x","640");rect.setAttribute("y",y);rect.setAttribute("width","84");rect.setAttribute("height","12");rect.setAttribute("rx","1.5");rect.setAttribute("fill",fill);scene.append(rect);
   });
   const dust=document.querySelector("#dust");
-  if(dust){for(let i=0;i<14;i++){const mote=document.createElement("i");mote.className="mote";mote.style.cssText=`position:absolute;left:${Math.random()*100}%;bottom:-10px;width:4px;height:4px;border-radius:50%;background:rgba(240,192,90,.7)`;dust.append(mote)}}
+  if(dust){for(let i=0;i<14;i++){const mote=document.createElement("i");mote.className="mote";mote.style.cssText=`--x:${Math.random()*100}%;--dx:${Math.random()*120-60}px;--d:${9+Math.random()*10}s;animation-delay:-${Math.random()*14}s`;dust.append(mote)}}
   const hsv=document.querySelector("#hsv");
   document.querySelector(".hero")?.addEventListener("pointermove",(event)=>hsv?.style.setProperty("--px",((event.clientX/innerWidth)-.5).toFixed(2)));
 }
@@ -94,15 +104,91 @@ function buildShelf(container,title,books,shelfIndex=0) {
   books.forEach((book,index)=>{
     const link=document.createElement("a");
     link.className="book";
+    link.style.setProperty("--i",index);
     link.href=`#/book/${encodeURIComponent(book.id)}`;
     link.title=book.title;
     link.setAttribute("aria-label",`${book.title}، عرض تفاصيل الكتاب`);
-    link.innerHTML=`<span class="cv" style="--c1:${colors[(index+shelfIndex*3)%colors.length]}">${book.cover?`<img loading="lazy" src="${escapeHTML(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`:`<span class="ci"><i class="em">❖</i><b class="tt">${escapeHTML(book.title)}</b><span class="au">${escapeHTML(book.subject)}</span></span>`}</span><span class="book-status">${book.fileId?"ملف مرتبط":"استيراد PDF"}</span>`;
+    link.innerHTML=`<span class="cv p${(index+shelfIndex*2)%6}" style="--c1:${colors[(index+shelfIndex*3)%colors.length]}">${book.cover?`<img loading="lazy" src="${escapeHTML(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`:`<span class="ci"><i class="em">${["✦","❖","☾","✺","❋","◈"][(index+shelfIndex)%6]}</i><b class="tt">${escapeHTML(book.title)}</b><span class="au">${escapeHTML(book.subject)}</span></span>`}</span>`;
     row.append(link);
   });
   shelf.querySelector(".prev").onclick=()=>row.scrollBy({left:row.clientWidth*.7,behavior:"smooth"});
   shelf.querySelector(".next").onclick=()=>row.scrollBy({left:-row.clientWidth*.7,behavior:"smooth"});
   container.append(shelf);
+  onceShelfVisible(shelf);
+}
+
+function onceShelfVisible(shelf) {
+  if(!("IntersectionObserver" in window)){shelf.classList.add("in");return;}
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+      if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target);}
+    });
+  },{threshold:.25});
+  observer.observe(shelf);
+}
+
+function buildHomeExtras(books) {
+  const nf=(n)=>n.toLocaleString("ar-EG");
+  const observe=(element,callback)=>{
+    if(!element) return;
+    if(!("IntersectionObserver" in window)){callback();return;}
+    const observer=new IntersectionObserver((entries)=>{
+      if(entries[0].isIntersecting){observer.disconnect();callback();}
+    },{threshold:.15});
+    observer.observe(element);
+  };
+  document.querySelectorAll(".rv").forEach((element)=>observe(element,()=>element.classList.add("on")));
+  const spot=document.querySelector("#spot");
+  const featured=books.find((book)=>book.fileId) || books[0];
+  if(featured && spot){
+    spot.innerHTML=`<a class="spc" href="#/book/${encodeURIComponent(featured.id)}" aria-label="${escapeHTML(featured.title)}"><span class="cv" style="--c1:#d9769a">${featured.cover?`<img src="${escapeHTML(featured.cover)}" alt="${escapeHTML(featured.title)}">`:`<span class="ci"><i class="em">❖</i><b class="tt">${escapeHTML(featured.title)}</b><span class="au">${escapeHTML(featured.subject)}</span></span>`}</span></a><div><small>كتاب اليوم</small><h2>${escapeHTML(featured.title)}</h2><p>${escapeHTML(featured.grade)} · ${escapeHTML(featured.subject)} — ${escapeHTML(featured.type)} مرتب في مكتبة المدرسة الرقمية.</p><a class="btn" href="#/book/${encodeURIComponent(featured.id)}">اقرأ التفاصيل</a></div>`;
+  }
+  const marquee=document.querySelector("#mq");
+  if(marquee){
+    const build=(items,reverse="")=>{
+      const html=items.map((text)=>`<span>${text}</span>`).join("");
+      return `<div class="mqi ${reverse}">${html+html+html+html}</div>`;
+    };
+    marquee.innerHTML=build(["القراءة سفرٌ بلا حقائب","كتابٌ واحد قد يغيّر مساءً كاملاً","في كل رفٍّ حكاية تنتظرك","الصفحة التالية دائماً أجمل"])+build(["اقرأ لتسمع صوتاً غير صوتك","المكتبة بيتٌ بنوافذ كثيرة","خذ نفَساً، وافتح كتاباً","لا شيء يشبه رائحة الورق"],"rev");
+  }
+  observe(document.querySelector("#stats"),()=>{
+    document.querySelectorAll("#stats b[data-n]").forEach((element)=>{
+      const target=Number(element.dataset.n)||0;
+      const start=performance.now();
+      const animate=(time)=>{
+        const progress=Math.min(1,(time-start)/1600);
+        element.textContent=nf(Math.round(target*(1-Math.pow(1-progress,3))));
+        if(progress<1) requestAnimationFrame(animate);
+      };
+      requestAnimationFrame(animate);
+    });
+  });
+  let goalCount=0;
+  try{goalCount=Number(localStorage.getItem("lib-goal"))||0}catch{}
+  const renderGoal=()=>{
+    document.querySelector(".ring .pr").style.strokeDashoffset=327*(1-Math.min(goalCount,12)/12);
+    document.querySelector("#gn").textContent=nf(goalCount)+"/"+nf(12);
+    document.querySelector("#gm").textContent=goalCount===0?"هدفك ١٢ كتاباً هذا العام، ابدأ بأول كتاب اليوم":goalCount<6?"بداية رائعة، واصل!":goalCount<12?"تجاوزت المنتصف، اقتربت من هدفك":"أنجزت هدفك السنوي";
+  };
+  document.querySelector("#gadd").onclick=()=>{if(goalCount<12){goalCount++;localStorage.setItem("lib-goal",goalCount);renderGoal();}};
+  document.querySelector("#gres").onclick=()=>{goalCount=0;localStorage.setItem("lib-goal","0");renderGoal();};
+  observe(document.querySelector("#goal"),renderGoal);
+  const cta=document.querySelector("#cta");
+  if(cta){
+    const floating=[
+      {left:"5%",top:"12%",delay:"0s",book:books[4],shelfIndex:0,index:4},
+      {left:"19%",top:"46%",delay:"-2s",book:books[2],shelfIndex:1,index:2},
+      {left:"33%",top:"10%",delay:"-4s",book:books[3],shelfIndex:2,index:3}
+    ];
+    floating.forEach((item)=>{
+      if(!item.book) return;
+      const span=document.createElement("span");
+      span.className="fc";
+      span.style.cssText=`left:${item.left};top:${item.top};animation-delay:${item.delay}`;
+      span.innerHTML=`<span class="cv p${item.index%6}" style="--c1:#d9769a">${item.book.cover?`<img src="${escapeHTML(item.book.cover)}" alt="">`:""}</span>`;
+      cta.append(span);
+    });
+  }
 }
 
 function renderHome() {
@@ -111,12 +197,9 @@ function renderHome() {
     <section class="hero">
       <div class="dust" id="dust"></div>
       <div class="copy">
-        <h1><span>المكتبة</span> <span>المدرسية الرقمية</span></h1>
-        <p>مناهج الصفوف الأول إلى التاسع في مكان واحد. تصفّح كتب المدرسة وابحث واقرأ واستخدمها دون اتصال عند توفر ملفاتها.</p>
-        <form class="search-box" id="home-search">
-          <input name="query" type="search" placeholder="ابحث باسم الكتاب أو المادة" aria-label="البحث في المكتبة">
-          <button class="button" type="submit">بحث</button>
-        </form>
+        <h1><span>المكتبة</span> <span>الإلكترونية</span></h1>
+        <p>اقرأ في أي وقت ومن أي مكان. مناهج الصفوف الأول إلى التاسع مرتبة على رفوف رقمية، تتصفحها بسهولة وتبدأ القراءة بنقرة واحدة.</p>
+        <a class="btn" href="#/catalog">تصفّح الرفوف</a>
       </div>
       <div class="art">
         <svg id="hsv" viewBox="190 0 560 414" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="رفوف كتب ملونة">
@@ -127,20 +210,27 @@ function renderHome() {
       </div>
     </section>
     <section class="stats" id="stats">
-      <div><b>${state.books.length}</b><span>كتاباً في الفهرس</span></div>
-      <div><b>9</b><span>صفوف دراسية</span></div>
-      <div><b>${subjects().length}</b><span>مواد دراسية</span></div>
-      <div><b>${state.offline.length}</b><span>كتاب محفوظ دون اتصال</span></div>
+      <div><b data-n="${state.books.length}">٠</b><span>كتاب</span></div>
+      <div><b data-n="9">٠</b><span>صفوف دراسية</span></div>
+      <div><b data-n="${subjects().length}">٠</b><span>مادة دراسية</span></div>
+      <div><b data-n="24">٠</b><span>ساعة متاحة يومياً</span></div>
     </section>
     <section class="sec rv"><div class="sh"><h2>من رفوفنا</h2><a href="#/catalog">عرض كل الرفوف ←</a></div><div class="case" id="hcase"></div></section>
-    <section class="sec cta rv"><h2>رفّك الأول ينتظرك</h2><p>تصفّح المناهج وابدأ القراءة من داخل المكتبة أو عبر Google Drive عند توفره.</p><a class="btn" href="#/catalog">تصفّح الرفوف</a></section>`;
+    <section class="sec spot rv" id="spot"></section>
+    <section class="sec"><h2 class="rv">كيف تعمل المكتبة؟</h2><div class="steps">
+      <div class="step rv"><em>١</em><i>📚</i><h3>تصفّح الرفوف</h3><p>اختر غلافاً يشدّك من رفوف مرتبة بالصف والمادة.</p></div>
+      <div class="step rv" style="transition-delay:.15s"><em>٢</em><i>↗</i><h3>افتح تفاصيل الكتاب</h3><p>لكل كتاب صفحته الخاصة بالمعلومات وأزرار القراءة والتنزيل.</p></div>
+      <div class="step rv" style="transition-delay:.3s"><em>٣</em><i>♥</i><h3>اقرأ وشارك واحفظ</h3><p>اقرأ PDF، وشاركه، واحفظه للقراءة دون اتصال عند توفره.</p></div>
+    </div></section>
+    <section class="mq" id="mq" aria-hidden="true"></section>
+    <section class="sec goal rv" id="goal">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b id="gn">٠/١٢</b></div>
+      <div><h2>تحدّي القراءة السنوي</h2><p id="gm"></p><button class="btn" id="gadd">+ أنهيت كتاباً</button><button class="gres" id="gres">إعادة</button></div>
+    </section>
+    <section class="cta rv" id="cta"><h2>رفّك الأول ينتظرك</h2><p>ابدأ كتابك التالي الآن، واترك الباقي للصفحات.</p><a class="btn" href="#/catalog">ابدأ القراءة</a></section>`;
   buildHeroScene();
   buildShelf(document.querySelector("#hcase"), "كتب مختارة", recent.slice(0,10), 0);
-  document.querySelector("#home-search").addEventListener("submit",(event) => {
-    event.preventDefault();
-    const query = new FormData(event.currentTarget).get("query");
-    location.hash = `/catalog?q=${encodeURIComponent(query || "")}`;
-  });
+  buildHomeExtras(recent);
   bindCardActions(main);
 }
 
@@ -453,17 +543,23 @@ function buildFooterFloor() {
   [40,46,54,64,76].forEach((height,ri)=>{
     const row=document.createElement("div");
     row.className="fr";
-    row.style.cssText=`flex:${height} 1 0`;
+    row.style.cssText=`flex:${height} 1 0;--ri:${ri};--d:${ri%2?"70px":"-70px"};margin-inline-start:${-Math.random()*220|0}px`;
     for(let x=0;x<2600;){
-      const width=200+Math.random()*240*(1+ri*.1);
+      const width=(200+Math.random()*240)*(1+ri*.1);
       const plank=document.createElement("i");
       plank.className="pk";
-      plank.style.cssText=`--w:${width}px;--g:${4+Math.random()*5}px`;
+      plank.style.cssText=`--w:${width}px;--h:${22+Math.random()*10|0};--l:${24+Math.random()*13|0}%;--g:${4+Math.random()*5|0}px;--kx:${Math.random()>.7?(15+Math.random()*70|0)+"%":"-99%"}`;
       row.append(plank);
       x+=width;
     }
     floor.append(row);
   });
+  const footer=document.querySelector("footer");
+  if(!("IntersectionObserver" in window)){footer?.classList.add("in");return;}
+  const observer=new IntersectionObserver((entries)=>{
+    if(entries[0].isIntersecting){footer.classList.add("in");observer.disconnect();}
+  },{threshold:.2});
+  if(footer) observer.observe(footer);
 }
 
 async function route() {
@@ -485,11 +581,6 @@ async function init() {
   try { state.books=await loadBooks(); await refreshOffline(); await route(); }
   catch(error) { main.innerHTML=`<div class="container" style="padding:3rem 0"><div class="error-state"><strong>تعذر تحميل المكتبة</strong><p>${escapeHTML(error.message)}</p></div></div>`; }
 
-  document.querySelector("#theme-toggle").addEventListener("click",()=>{
-    const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
-    document.documentElement.dataset.theme=next==="dark"?"dark":"";
-    localStorage.setItem("theme",next);
-  });
   const savedTheme=localStorage.getItem("theme");
   if(savedTheme==="dark") document.documentElement.dataset.theme="dark";
 
@@ -502,9 +593,6 @@ async function init() {
   });
 
   if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});
-  let deferredPrompt;
-  window.addEventListener("beforeinstallprompt",(event)=>{event.preventDefault();deferredPrompt=event;document.querySelector("#install-button").hidden=false;});
-  document.querySelector("#install-button").addEventListener("click",async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.querySelector("#install-button").hidden=true;}});
 }
 
 window.addEventListener("hashchange",route);
