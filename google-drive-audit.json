@@ -1,0 +1,487 @@
+{
+  "total": 67,
+  "linked": 37,
+  "unlinked": 30,
+  "duplicateBookIds": [],
+  "malformedIds": [],
+  "unlinkedBooks": [
+    {
+      "id": "book-4e357c12260f",
+      "title": "الرياضيات كتاب التلميذ الصف الأول الجزء الأول",
+      "grade": "الصف الأول",
+      "subject": "الرياضيات"
+    },
+    {
+      "id": "book-af98b0bc5a3e",
+      "title": "الرياضيات كتاب التلميذ الصف الأول الجزء الثاني",
+      "grade": "الصف الأول",
+      "subject": "الرياضيات"
+    },
+    {
+      "id": "book-a9a013dfd605",
+      "title": "الرياضيات كراسة التدريبات الصف الأول الجزء الثاني",
+      "grade": "الصف الأول",
+      "subject": "الرياضيات"
+    },
+    {
+      "id": "book-b44e2215a185",
+      "title": "دليل المعلم للتربية البدنية - الصف الأول",
+      "grade": "الصف الأول",
+      "subject": "غير مصنف"
+    },
+    {
+      "id": "book-e55051947ae4",
+      "title": "دليل المعلم للتربية الموسيقية - الصف الأول",
+      "grade": "الصف الأول",
+      "subject": "غير مصنف"
+    },
+    {
+      "id": "book-a95035685ad8",
+      "title": "رياضيات كراسة التدريبات الصف الأول الجزء الأول",
+      "grade": "الصف الأول",
+      "subject": "الرياضيات"
+    },
+    {
+      "id": "book-51e3dee0a146",
+      "title": "كتاب التربية الإسلامية الصف الأول",
+      "grade": "الصف الأول",
+      "subject": "التربية الإسلامية"
+    },
+    {
+      "id": "book-befc26b6e561",
+      "title": "كتاب الحاسوب الصف الأول",
+      "grade": "الصف الأول",
+      "subject": "الحاسوب"
+    },
+    {
+      "id": "book-bd94666f590c",
+      "title": "كتاب اللغة العربية الصف الأول",
+      "grade": "الصف الأول",
+      "subject": "اللغة العربية"
+    },
+    {
+      "id": "book-1f7716172e36",
+      "title": "كراسة_التربية_الفنية_المصورة",
+      "grade": "الصف الأول",
+      "subject": "غير مصنف"
+    },
+    {
+      "id": "book-3981f75796de",
+      "title": "الرياضيات كتاب التلميذ الصف الخامس",
+      "grade": "الصف الخامس",
+      "subject": "الرياضيات"
+    },
+    {
+      "id": "book-d4e763b2058f",
+      "title": "العلوم كتاب التلميذ الفصل الأول الصف الخامس",
+      "grade": "الصف الخامس",
+      "subject": "العلوم"
+    },
+    {
+      "id": "book-0100f3685fc3",
+      "title": "العلوم كتاب التلميذ الفصل الثاني الصف الخامس",
+      "grade": "الصف الخامس",
+      "subject": "العلوم"
+    },
+    {
+      "id": "book-1bdd802391eb",
+      "title": "إجتماعيات الصف الرابع",
+      "grade": "الصف الرابع",
+      "subject": "غير مصنف"
+    },
+    {
+      "id": "book-ff721385c878",
+      "title": "التربية الإسلامية الصف الرابع",
+      "grade": "الصف الرابع",
+      "subject": "التربية الإسلامية"
+    },
+    {
+      "id": "book-fa153d047984",
+      "title": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الأول",
+      "grade": "الصف الرابع",
+      "subject": "الرياضيات"
+    },
+    {
+      "id": "book-d11860d901b8",
+      "title": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الثاني",
+      "grade": "الصف الرابع",
+      "subject": "الرياضيات"
+    },
+    {
+      "id": "book-daf4633a68b5",
+      "title": "الرياضيات كراسة التدريبات الجزء الأول - الصف الرابع",
+      "grade": "الصف الرابع",
+      "subject": "الرياضيات"
+    },
+    {
+      "id": "book-e141a3371d95",
+      "title": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الرابع",
+      "grade": "الصف الرابع",
+      "subject": "الرياضيات"
+    },
+    {
+      "id": "book-8156f1ac5cb3",
+      "title": "العلوم الفصل الدراسي الأول - الصف الرابع",
+      "grade": "الصف الرابع",
+      "subject": "العلوم"
+    },
+    {
+      "id": "book-2c4209e229e8",
+      "title": "العلوم كتاب التلميذ الفصل الثاني",
+      "grade": "الصف الرابع",
+      "subject": "العلوم"
+    },
+    {
+      "id": "book-74dbd4e5dd84",
+      "title": "العلوم كراسة الأنشطة الفصل الأول - الصف الرابع",
+      "grade": "الصف الرابع",
+      "subject": "العلوم"
+    },
+    {
+      "id": "book-6faca6590f6e",
+      "title": "العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع",
+      "grade": "الصف الرابع",
+      "subject": "العلوم"
+    },
+    {
+      "id": "book-40902ee8128a",
+      "title": "اللغة العربية الصف الرابع",
+      "grade": "الصف الرابع",
+      "subject": "اللغة العربية"
+    },
+    {
+      "id": "book-526e6f672d64",
+      "title": "كتاب الحاسوب الصف الرابع",
+      "grade": "الصف الرابع",
+      "subject": "الحاسوب"
+    },
+    {
+      "id": "book-2226f7fb024f",
+      "title": "العلوم كتاب التلميذ الفصل الثاني",
+      "grade": "الصف السابع",
+      "subject": "العلوم"
+    },
+    {
+      "id": "book-6170ef28ce87",
+      "title": "اللغة العربية الصف السابع",
+      "grade": "الصف السابع",
+      "subject": "اللغة العربية"
+    },
+    {
+      "id": "book-cadbdc9ac6ec",
+      "title": "كتاب التربية الوطنية الصف السابع",
+      "grade": "الصف السابع",
+      "subject": "التربية الوطنية"
+    },
+    {
+      "id": "book-bda31061970a",
+      "title": "كتاب الحاسوب الصف السابع",
+      "grade": "الصف السابع",
+      "subject": "الحاسوب"
+    },
+    {
+      "id": "book-cb7311c6b777",
+      "title": "كتاب الرياضيات الصف السابع",
+      "grade": "الصف السابع",
+      "subject": "الرياضيات"
+    }
+  ],
+  "existingIdStatus": [
+    {
+      "id": "book-41ec865c0071",
+      "title": "العلوم كتاب التلميذ الجزء الأول الصف التاسع",
+      "fileId": "1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0"
+    },
+    {
+      "id": "book-cdb0491ed00e",
+      "title": "كتاب الحاسوب الصف التاسع",
+      "fileId": "1SgQrihScfdtRvPymvP8bjRF3QWTsDB1y",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1SgQrihScfdtRvPymvP8bjRF3QWTsDB1y/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1SgQrihScfdtRvPymvP8bjRF3QWTsDB1y"
+    },
+    {
+      "id": "book-1b53a8c6b098",
+      "title": "التربية الإسلامية الصف الثالث",
+      "fileId": "1up5BdVZ213B3LuluBGDKNvZEDmeKj7L9",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1up5BdVZ213B3LuluBGDKNvZEDmeKj7L9/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1up5BdVZ213B3LuluBGDKNvZEDmeKj7L9"
+    },
+    {
+      "id": "book-a4cae56b8101",
+      "title": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول",
+      "fileId": "1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g"
+    },
+    {
+      "id": "book-e96b6096e981",
+      "title": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني",
+      "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8"
+    },
+    {
+      "id": "book-f60eb74911b2",
+      "title": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الثالث",
+      "fileId": "1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn"
+    },
+    {
+      "id": "book-1385a029c7cd",
+      "title": "العلوم كتاب التلميذ الجزء الثاني",
+      "fileId": "18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy"
+    },
+    {
+      "id": "book-6bf636f5a449",
+      "title": "العلوم كتاب التلميذ الفصل الأول الصف الثالث",
+      "fileId": "1aqRFchgF07_2oA29oha9Hq589LkzFw7c",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1aqRFchgF07_2oA29oha9Hq589LkzFw7c/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1aqRFchgF07_2oA29oha9Hq589LkzFw7c"
+    },
+    {
+      "id": "book-a10e189a0721",
+      "title": "دليل المعلم للتربية البدنية - الصف الثالث",
+      "fileId": "1kh204NVnDiNeUSgbbqEVyBjQDgUpI4eS",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1kh204NVnDiNeUSgbbqEVyBjQDgUpI4eS/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1kh204NVnDiNeUSgbbqEVyBjQDgUpI4eS"
+    },
+    {
+      "id": "book-b6991e980983",
+      "title": "دليل المعلم للتربية الفنية الصف الثالث",
+      "fileId": "1FplpKNvE2c7k222Rm1h17mhrg0IED2Ur",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1FplpKNvE2c7k222Rm1h17mhrg0IED2Ur/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1FplpKNvE2c7k222Rm1h17mhrg0IED2Ur"
+    },
+    {
+      "id": "book-1b8ff1a8772d",
+      "title": "كتاب الحاسوب الصف الثالث",
+      "fileId": "1Gj1F_3xaJjYAFymajHRQ1YOSbk6Qeqkl",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1Gj1F_3xaJjYAFymajHRQ1YOSbk6Qeqkl/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1Gj1F_3xaJjYAFymajHRQ1YOSbk6Qeqkl"
+    },
+    {
+      "id": "book-1114826e9026",
+      "title": "كتاب اللغة العربية الصف الثالث",
+      "fileId": "1pXRMWvRkmCxm-YQXohs4z5AYl-dEAUpW",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1pXRMWvRkmCxm-YQXohs4z5AYl-dEAUpW/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1pXRMWvRkmCxm-YQXohs4z5AYl-dEAUpW"
+    },
+    {
+      "id": "book-9506ba638d87",
+      "title": "كراسة_التربية_الفنية_المصورة",
+      "fileId": "1yyTTruJRFBvqpeplINpRDRJzrNxsPBe2",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1yyTTruJRFBvqpeplINpRDRJzrNxsPBe2/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1yyTTruJRFBvqpeplINpRDRJzrNxsPBe2"
+    },
+    {
+      "id": "book-0afdb4e37a09",
+      "title": "التربية الاسلامية للصف الثامن",
+      "fileId": "1bMfrOuBrYP1-3ObeK2BUSixWCNsbafZN",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1bMfrOuBrYP1-3ObeK2BUSixWCNsbafZN/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1bMfrOuBrYP1-3ObeK2BUSixWCNsbafZN"
+    },
+    {
+      "id": "book-c656ab37d672",
+      "title": "علوم كتاب التلميذ الفصل الأول الصف الثامن",
+      "fileId": "1q-uI_v7Dqt2nKxYanTDDilpF5SB7pgfI",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1q-uI_v7Dqt2nKxYanTDDilpF5SB7pgfI/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1q-uI_v7Dqt2nKxYanTDDilpF5SB7pgfI"
+    },
+    {
+      "id": "book-24f059801ba0",
+      "title": "علوم كتاب التلميذ الفصل الثاني الصف الثامن",
+      "fileId": "1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k"
+    },
+    {
+      "id": "book-dc4c809a607f",
+      "title": "علوم كراسة النشاط الفصل الأول الصف الثامن",
+      "fileId": "1EIiPqMVIcbglW_RpqMy5721pWlHbVMN3",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1EIiPqMVIcbglW_RpqMy5721pWlHbVMN3/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1EIiPqMVIcbglW_RpqMy5721pWlHbVMN3"
+    },
+    {
+      "id": "book-bc297e3eca5d",
+      "title": "كتاب الحاسوب الصف الثامن",
+      "fileId": "1d4if-KFlun_EZTbLB-YKJqrVbBJIl-ZO",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1d4if-KFlun_EZTbLB-YKJqrVbBJIl-ZO/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1d4if-KFlun_EZTbLB-YKJqrVbBJIl-ZO"
+    },
+    {
+      "id": "book-1a76195ed2ff",
+      "title": "التربية الإسلامية الصف الثاني",
+      "fileId": "1y93XKP9JKxyx7_bGLHnbDu0sn8valT6C",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1y93XKP9JKxyx7_bGLHnbDu0sn8valT6C/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1y93XKP9JKxyx7_bGLHnbDu0sn8valT6C"
+    },
+    {
+      "id": "book-84ee52219dc4",
+      "title": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026",
+      "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1l8aYumir--7BvpCNzhXKv3dIna09CGxK/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1l8aYumir--7BvpCNzhXKv3dIna09CGxK"
+    },
+    {
+      "id": "book-882889273977",
+      "title": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني",
+      "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E"
+    },
+    {
+      "id": "book-74ff513bff10",
+      "title": "اللغة العربية الصف الثاني",
+      "fileId": "1T33Idl8lwBFLSuoSCrCNdXLCaUCf2JII",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1T33Idl8lwBFLSuoSCrCNdXLCaUCf2JII/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1T33Idl8lwBFLSuoSCrCNdXLCaUCf2JII"
+    },
+    {
+      "id": "book-f5b83bc03fcc",
+      "title": "دليل المعلم للتربية الفنية - الصف الثاني",
+      "fileId": "1FybreiJHP9KD2-tkX6aqgfAJaMGU8M5r",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1FybreiJHP9KD2-tkX6aqgfAJaMGU8M5r/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1FybreiJHP9KD2-tkX6aqgfAJaMGU8M5r"
+    },
+    {
+      "id": "book-dd8ef0d4b74e",
+      "title": "كتاب الحاسوب الصف الثاني",
+      "fileId": "14bPwCeKdmqdJP1-X6YbIcF-cJvishyiu",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/14bPwCeKdmqdJP1-X6YbIcF-cJvishyiu/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=14bPwCeKdmqdJP1-X6YbIcF-cJvishyiu"
+    },
+    {
+      "id": "book-b639df3fe33d",
+      "title": "كراسة_التربية_الفنية_المصورة",
+      "fileId": "17r-U1q95z8y7N068BfAgjyA9r6gwhNTE",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/17r-U1q95z8y7N068BfAgjyA9r6gwhNTE/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=17r-U1q95z8y7N068BfAgjyA9r6gwhNTE"
+    },
+    {
+      "id": "book-cee0ac43fdab",
+      "title": "العلوم كتاب التلميذ الفصل الأول",
+      "fileId": "1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G"
+    },
+    {
+      "id": "book-7883466234ff",
+      "title": "الرياضيات كتاب التلميذ الصف السادس",
+      "fileId": "1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK"
+    },
+    {
+      "id": "book-712346cff495",
+      "title": "العلوم كتاب التلميذ الفصل الأول الصف السادس",
+      "fileId": "1uVSgMUEIrtRCrW2MWU6gckUzOV1_zVrJ",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1uVSgMUEIrtRCrW2MWU6gckUzOV1_zVrJ/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1uVSgMUEIrtRCrW2MWU6gckUzOV1_zVrJ"
+    },
+    {
+      "id": "book-724b2b5160e6",
+      "title": "كتاب التربية الفنية  الصف السادس",
+      "fileId": "1ndjFIqaYgZZcxBEQYhECIjLDLyGThZNW",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1ndjFIqaYgZZcxBEQYhECIjLDLyGThZNW/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1ndjFIqaYgZZcxBEQYhECIjLDLyGThZNW"
+    },
+    {
+      "id": "book-1bf98a4ebae3",
+      "title": "كتاب الحاسوب الصف السادس",
+      "fileId": "1VGJlnZce5BdYn7fbsN-jBbBce2LUv7x5",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1VGJlnZce5BdYn7fbsN-jBbBce2LUv7x5/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1VGJlnZce5BdYn7fbsN-jBbBce2LUv7x5"
+    },
+    {
+      "id": "book-4b8c78ea4358",
+      "title": "اللغة الأمازيغية - الصف الأول - [libyabooks.com]",
+      "fileId": "1h66TqbTbezw-Pcqmt5UuEdDejQ172Ndo",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1h66TqbTbezw-Pcqmt5UuEdDejQ172Ndo/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1h66TqbTbezw-Pcqmt5UuEdDejQ172Ndo"
+    },
+    {
+      "id": "book-5613dc294e3a",
+      "title": "اللغة الأمازيغية - الصف الثاني - [libyabooks.com]",
+      "fileId": "1ZmWgPQB_f7_Wq_wmzMX_n93U5pt8mSEV",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1ZmWgPQB_f7_Wq_wmzMX_n93U5pt8mSEV/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZmWgPQB_f7_Wq_wmzMX_n93U5pt8mSEV"
+    },
+    {
+      "id": "book-3c3dd4b56422",
+      "title": "اللغة الامازيغية كتاب التلميذ - الصف الخامس - [libyabooks.com]",
+      "fileId": "15CdD2vvTGsy1oY_92HrgbnYEM4DT5wXt",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/15CdD2vvTGsy1oY_92HrgbnYEM4DT5wXt/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=15CdD2vvTGsy1oY_92HrgbnYEM4DT5wXt"
+    },
+    {
+      "id": "book-81912b98dec4",
+      "title": "اللغة الامازيغية كتاب التلميذ - الصف الرابع - [libyabooks.com]",
+      "fileId": "1e4QUZLVuUt-un37gan8oJAZiZ8gi2Qdm",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1e4QUZLVuUt-un37gan8oJAZiZ8gi2Qdm/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1e4QUZLVuUt-un37gan8oJAZiZ8gi2Qdm"
+    },
+    {
+      "id": "book-b863ec02d6a1",
+      "title": "اللغة الامازيغية كتاب التلميذ - الصف السادس - [libyabooks.com]",
+      "fileId": "1H0n71nFMZXpaJ1exFT24cAlmp-84yNSB",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1H0n71nFMZXpaJ1exFT24cAlmp-84yNSB/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1H0n71nFMZXpaJ1exFT24cAlmp-84yNSB"
+    },
+    {
+      "id": "book-982a35577e96",
+      "title": "اللغة الأمازيغية كراسة الخط - الصف الرابع - [libyabooks.com]",
+      "fileId": "1K1zoacVbzEdkOLShQyY5SjSCQ4H-EC0M",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1K1zoacVbzEdkOLShQyY5SjSCQ4H-EC0M/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1K1zoacVbzEdkOLShQyY5SjSCQ4H-EC0M"
+    },
+    {
+      "id": "book-bd58524025f2",
+      "title": "كراسة الخط العربي",
+      "fileId": "1YYBM_yZ2bbNrsjJAi2BhxZjrsaFt8MCP",
+      "fileStatus": "requires-login",
+      "viewerUrl": "https://drive.google.com/file/d/1YYBM_yZ2bbNrsjJAi2BhxZjrsaFt8MCP/preview",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1YYBM_yZ2bbNrsjJAi2BhxZjrsaFt8MCP"
+    }
+  ]
+}

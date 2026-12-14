@@ -20,6 +20,21 @@ export function openURL(fileId) {
   return /^[A-Za-z0-9_-]+$/.test(fileId || "") ? `https://drive.google.com/file/d/${fileId}/view?usp=sharing` : "";
 }
 
+export function parseGoogleDriveFileId(value) {
+  const text=String(value || "").trim();
+  if (/^[A-Za-z0-9_-]{20,}$/.test(text)) return text;
+  const patterns=[
+    /\/file\/d\/([A-Za-z0-9_-]+)/,
+    /[?&]id=([A-Za-z0-9_-]+)/,
+    /\/d\/([A-Za-z0-9_-]+)/
+  ];
+  for(const pattern of patterns){
+    const match=text.match(pattern);
+    if(match) return match[1];
+  }
+  return "";
+}
+
 export function validateBooks(value) {
   if (!Array.isArray(value)) throw new Error("يجب أن يكون محتوى books.json مصفوفة كتب.");
   const seen = new Set();

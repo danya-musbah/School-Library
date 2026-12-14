@@ -1,0 +1,78 @@
+Google Drive Audit
+
+Total books: 67
+Linked: 37
+Unlinked: 30
+Duplicate IDs: 0
+Malformed IDs: 0
+
+Unlinked books:
+- book-4e357c12260f | الرياضيات كتاب التلميذ الصف الأول الجزء الأول | الصف الأول | الرياضيات
+- book-af98b0bc5a3e | الرياضيات كتاب التلميذ الصف الأول الجزء الثاني | الصف الأول | الرياضيات
+- book-a9a013dfd605 | الرياضيات كراسة التدريبات الصف الأول الجزء الثاني | الصف الأول | الرياضيات
+- book-b44e2215a185 | دليل المعلم للتربية البدنية - الصف الأول | الصف الأول | غير مصنف
+- book-e55051947ae4 | دليل المعلم للتربية الموسيقية - الصف الأول | الصف الأول | غير مصنف
+- book-a95035685ad8 | رياضيات كراسة التدريبات الصف الأول الجزء الأول | الصف الأول | الرياضيات
+- book-51e3dee0a146 | كتاب التربية الإسلامية الصف الأول | الصف الأول | التربية الإسلامية
+- book-befc26b6e561 | كتاب الحاسوب الصف الأول | الصف الأول | الحاسوب
+- book-bd94666f590c | كتاب اللغة العربية الصف الأول | الصف الأول | اللغة العربية
+- book-1f7716172e36 | كراسة_التربية_الفنية_المصورة | الصف الأول | غير مصنف
+- book-3981f75796de | الرياضيات كتاب التلميذ الصف الخامس | الصف الخامس | الرياضيات
+- book-d4e763b2058f | العلوم كتاب التلميذ الفصل الأول الصف الخامس | الصف الخامس | العلوم
+- book-0100f3685fc3 | العلوم كتاب التلميذ الفصل الثاني الصف الخامس | الصف الخامس | العلوم
+- book-1bdd802391eb | إجتماعيات الصف الرابع | الصف الرابع | غير مصنف
+- book-ff721385c878 | التربية الإسلامية الصف الرابع | الصف الرابع | التربية الإسلامية
+- book-fa153d047984 | الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الأول | الصف الرابع | الرياضيات
+- book-d11860d901b8 | الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الثاني | الصف الرابع | الرياضيات
+- book-daf4633a68b5 | الرياضيات كراسة التدريبات الجزء الأول - الصف الرابع | الصف الرابع | الرياضيات
+- book-e141a3371d95 | الرياضيات كراسة التدريبات الجزء الثاني - الصف الرابع | الصف الرابع | الرياضيات
+- book-8156f1ac5cb3 | العلوم الفصل الدراسي الأول - الصف الرابع | الصف الرابع | العلوم
+- book-2c4209e229e8 | العلوم كتاب التلميذ الفصل الثاني | الصف الرابع | العلوم
+- book-74dbd4e5dd84 | العلوم كراسة الأنشطة الفصل الأول - الصف الرابع | الصف الرابع | العلوم
+- book-6faca6590f6e | العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع | الصف الرابع | العلوم
+- book-40902ee8128a | اللغة العربية الصف الرابع | الصف الرابع | اللغة العربية
+- book-526e6f672d64 | كتاب الحاسوب الصف الرابع | الصف الرابع | الحاسوب
+- book-2226f7fb024f | العلوم كتاب التلميذ الفصل الثاني | الصف السابع | العلوم
+- book-6170ef28ce87 | اللغة العربية الصف السابع | الصف السابع | اللغة العربية
+- book-cadbdc9ac6ec | كتاب التربية الوطنية الصف السابع | الصف السابع | التربية الوطنية
+- book-bda31061970a | كتاب الحاسوب الصف السابع | الصف السابع | الحاسوب
+- book-cb7311c6b777 | كتاب الرياضيات الصف السابع | الصف السابع | الرياضيات
+
+Existing IDs requiring permission verification:
+- book-41ec865c0071 | العلوم كتاب التلميذ الجزء الأول الصف التاسع | 1bFNJTmXmMm1UKhkoL3MdpHBYNXRz4KX0 | requires-login
+- book-cdb0491ed00e | كتاب الحاسوب الصف التاسع | 1SgQrihScfdtRvPymvP8bjRF3QWTsDB1y | requires-login
+- book-1b53a8c6b098 | التربية الإسلامية الصف الثالث | 1up5BdVZ213B3LuluBGDKNvZEDmeKj7L9 | requires-login
+- book-a4cae56b8101 | الرياضيات كتاب التلميذ الصف الثالث الجزء الأول | 1RtoPlKxniaO__BwUh9bH8xA4b6Y5rQ_g | requires-login
+- book-e96b6096e981 | الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني | 1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8 | requires-login
+- book-f60eb74911b2 | الرياضيات كراسة التدريبات الجزء الثاني - الصف الثالث | 1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn | requires-login
+- book-1385a029c7cd | العلوم كتاب التلميذ الجزء الثاني | 18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy | requires-login
+- book-6bf636f5a449 | العلوم كتاب التلميذ الفصل الأول الصف الثالث | 1aqRFchgF07_2oA29oha9Hq589LkzFw7c | requires-login
+- book-a10e189a0721 | دليل المعلم للتربية البدنية - الصف الثالث | 1kh204NVnDiNeUSgbbqEVyBjQDgUpI4eS | requires-login
+- book-b6991e980983 | دليل المعلم للتربية الفنية الصف الثالث | 1FplpKNvE2c7k222Rm1h17mhrg0IED2Ur | requires-login
+- book-1b8ff1a8772d | كتاب الحاسوب الصف الثالث | 1Gj1F_3xaJjYAFymajHRQ1YOSbk6Qeqkl | requires-login
+- book-1114826e9026 | كتاب اللغة العربية الصف الثالث | 1pXRMWvRkmCxm-YQXohs4z5AYl-dEAUpW | requires-login
+- book-9506ba638d87 | كراسة_التربية_الفنية_المصورة | 1yyTTruJRFBvqpeplINpRDRJzrNxsPBe2 | requires-login
+- book-0afdb4e37a09 | التربية الاسلامية للصف الثامن | 1bMfrOuBrYP1-3ObeK2BUSixWCNsbafZN | requires-login
+- book-c656ab37d672 | علوم كتاب التلميذ الفصل الأول الصف الثامن | 1q-uI_v7Dqt2nKxYanTDDilpF5SB7pgfI | requires-login
+- book-24f059801ba0 | علوم كتاب التلميذ الفصل الثاني الصف الثامن | 1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k | requires-login
+- book-dc4c809a607f | علوم كراسة النشاط الفصل الأول الصف الثامن | 1EIiPqMVIcbglW_RpqMy5721pWlHbVMN3 | requires-login
+- book-bc297e3eca5d | كتاب الحاسوب الصف الثامن | 1d4if-KFlun_EZTbLB-YKJqrVbBJIl-ZO | requires-login
+- book-1a76195ed2ff | التربية الإسلامية الصف الثاني | 1y93XKP9JKxyx7_bGLHnbDu0sn8valT6C | requires-login
+- book-84ee52219dc4 | الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026 | 1l8aYumir--7BvpCNzhXKv3dIna09CGxK | requires-login
+- book-882889273977 | الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني | 1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E | requires-login
+- book-74ff513bff10 | اللغة العربية الصف الثاني | 1T33Idl8lwBFLSuoSCrCNdXLCaUCf2JII | requires-login
+- book-f5b83bc03fcc | دليل المعلم للتربية الفنية - الصف الثاني | 1FybreiJHP9KD2-tkX6aqgfAJaMGU8M5r | requires-login
+- book-dd8ef0d4b74e | كتاب الحاسوب الصف الثاني | 14bPwCeKdmqdJP1-X6YbIcF-cJvishyiu | requires-login
+- book-b639df3fe33d | كراسة_التربية_الفنية_المصورة | 17r-U1q95z8y7N068BfAgjyA9r6gwhNTE | requires-login
+- book-cee0ac43fdab | العلوم كتاب التلميذ الفصل الأول | 1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G | requires-login
+- book-7883466234ff | الرياضيات كتاب التلميذ الصف السادس | 1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK | requires-login
+- book-712346cff495 | العلوم كتاب التلميذ الفصل الأول الصف السادس | 1uVSgMUEIrtRCrW2MWU6gckUzOV1_zVrJ | requires-login
+- book-724b2b5160e6 | كتاب التربية الفنية  الصف السادس | 1ndjFIqaYgZZcxBEQYhECIjLDLyGThZNW | requires-login
+- book-1bf98a4ebae3 | كتاب الحاسوب الصف السادس | 1VGJlnZce5BdYn7fbsN-jBbBce2LUv7x5 | requires-login
+- book-4b8c78ea4358 | اللغة الأمازيغية - الصف الأول - [libyabooks.com] | 1h66TqbTbezw-Pcqmt5UuEdDejQ172Ndo | requires-login
+- book-5613dc294e3a | اللغة الأمازيغية - الصف الثاني - [libyabooks.com] | 1ZmWgPQB_f7_Wq_wmzMX_n93U5pt8mSEV | requires-login
+- book-3c3dd4b56422 | اللغة الامازيغية كتاب التلميذ - الصف الخامس - [libyabooks.com] | 15CdD2vvTGsy1oY_92HrgbnYEM4DT5wXt | requires-login
+- book-81912b98dec4 | اللغة الامازيغية كتاب التلميذ - الصف الرابع - [libyabooks.com] | 1e4QUZLVuUt-un37gan8oJAZiZ8gi2Qdm | requires-login
+- book-b863ec02d6a1 | اللغة الامازيغية كتاب التلميذ - الصف السادس - [libyabooks.com] | 1H0n71nFMZXpaJ1exFT24cAlmp-84yNSB | requires-login
+- book-982a35577e96 | اللغة الأمازيغية كراسة الخط - الصف الرابع - [libyabooks.com] | 1K1zoacVbzEdkOLShQyY5SjSCQ4H-EC0M | requires-login
+- book-bd58524025f2 | كراسة الخط العربي | 1YYBM_yZ2bbNrsjJAi2BhxZjrsaFt8MCP | requires-login

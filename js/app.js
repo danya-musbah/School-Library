@@ -1,8 +1,25 @@
-import { validateBooks, escapeHTML, normalize, gradeNames, previewURL, downloadURL, openURL, formatBytes, bookCard } from "./library.js";
+import { validateBooks, escapeHTML, normalize, gradeNames, previewURL, downloadURL, openURL, parseGoogleDriveFileId, formatBytes, bookCard } from "./library.js";
 import { getOfflineBooks, getOfflineBook, downloadOfflineBook, deleteOfflineBook, importOfflineFile, storageUsage } from "./offline.js";
 
 const main = document.querySelector("#main");
 const state = { books:[], offline:[], pendingImport:null };
+const ASSOCIATIONS_KEY="pioneers-library-associations";
+
+function readAssociations() {
+  try {
+    const value=JSON.parse(localStorage.getItem(ASSOCIATIONS_KEY)||"{}");
+    return value && typeof value==="object" ? value : {};
+  } catch { return {}; }
+}
+
+function mergeAssociations(books) {
+  const associations=readAssociations();
+  return books.map((book)=>{
+    const fileId=associations[book.id];
+    if(!fileId) return book;
+    return {...book,fileId,fileSource:"drive",fileStatus:"unverified"};
+  });
+}
 
 function toast(message, type="") {
   const region = document.querySelector("#toast-region");
@@ -17,7 +34,7 @@ async function loadBooks() {
   const response = await fetch("books.json");
   if (!response.ok) throw new Error(`تعذر تحميل فهرس المكتبة (${response.status}).`);
   const data = await response.json();
-  return validateBooks(data);
+  return mergeAssociations(validateBooks(data));
 }
 
 function bookById(id) {
@@ -200,6 +217,29 @@ async function shareBook(book) {
   if (navigator.share) {
     try { await navigator.share({ title:book.title, text:book.title, url }); return; } catch (error) { if (error?.name==="AbortError") return; }
   }
+
+  function exportCatalog() {
+    const associations=readAssociations();
+    const exported=state.books.map((book)=>{
+      const copy={...book};
+      if(associations[book.id]){
+        copy.fileId=associations[book.id];
+        copy.fileSource="drive";
+        copy.fileStatus="unverified";
+      }
+      return copy;
+    });
+    const blob=new Blob([JSON.stringify(exported,null,2)+"\n"],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="books.json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast("تم تنزيل نسخة books.json. استبدل بها الملف في المستودع بعد التحقق.");
+  }
   try { await navigator.clipboard.writeText(url); toast("تم نسخ رابط الكتاب."); }
   catch {
     const area = document.createElement("textarea"); area.value=url; document.body.append(area); area.select(); document.execCommand("copy"); area.remove(); toast("تم نسخ رابط الكتاب.");
@@ -255,10 +295,49 @@ async function renderDetails(id) {
           <button class="button secondary" id="detail-offline" type="button">${downloaded?"متاح دون اتصال":"تنزيل للقراءة دون اتصال"}</button>
           <button class="button secondary" id="detail-share" type="button">مشاركة</button>
         </div>
+        <section class="association-panel">
+          <h2>ربط ملف Google Drive</h2>
+          <p>الصق معرّف الملف أو رابط المشاركة العام للكتاب. يتم التحقق من صيغة الرابط دون اختلاق أي معرّف.</p>
+          <div class="association-row">
+            <input id="drive-association" type="text" value="${book.fileId||""}" placeholder="ملف Drive أو رابط المشاركة">
+            <button class="button" id="save-association" type="button">حفظ الربط</button>
+            ${book.fileId?'<button class="button secondary" id="clear-association" type="button">مسح الربط</button>':''}
+          </div>
+          <button class="button secondary" id="export-catalog" type="button">تنزيل books.json محدثًا</button>
+        </section>
       </section>
     </div>`;
   main.querySelector("#detail-share").addEventListener("click",()=>shareBook(book));
   main.querySelector("#detail-offline").addEventListener("click",(event)=>startOfflineDownload(book,event.currentTarget));
+  main.querySelector("#save-association").addEventListener("click",()=>{
+    const input=main.querySelector("#drive-association");
+    const fileId=parseGoogleDriveFileId(input.value);
+    if(!fileId){
+      toast("أدخل معرّفًا صالحًا أو رابط مشاركة Google Drive.", "error");
+      input.focus();
+      return;
+    }
+    const associations=readAssociations();
+    associations[book.id]=fileId;
+    localStorage.setItem(ASSOCIATIONS_KEY,JSON.stringify(associations));
+    book.fileId=fileId;
+    book.fileSource="drive";
+    book.fileStatus="unverified";
+    toast("تم حفظ الربط على هذا الجهاز. نزّل النسخة المحدثة لإضافتها إلى GitHub.");
+    renderDetails(book.id);
+  });
+  main.querySelector("#clear-association")?.addEventListener("click",()=>{
+    if(!confirm("هل تريد مسح ربط Google Drive لهذا الكتاب؟")) return;
+    const associations=readAssociations();
+    delete associations[book.id];
+    localStorage.setItem(ASSOCIATIONS_KEY,JSON.stringify(associations));
+    delete book.fileId;
+    book.fileSource=null;
+    book.fileStatus="unavailable";
+    toast("تم مسح ربط Google Drive لهذا الكتاب.");
+    renderDetails(book.id);
+  });
+  main.querySelector("#export-catalog").addEventListener("click",()=>exportCatalog());
 }
 
 async function renderReader(id) {
@@ -285,9 +364,22 @@ async function renderReader(id) {
 
   if (url && offline?.blob) await initPDFJS(url,stage,book);
   else if (url) {
-    stage.innerHTML=`<iframe src="${escapeHTML(url)}" title="${escapeHTML(book.title)}" allowfullscreen></iframe>`;
-    document.querySelector("#reader-status").innerHTML=`معاينة Google Drive: قد تظهر رسالة تسجيل دخول إذا كانت المشاركة لم تُضبط. <button type="button" id="reader-import">استيراد PDF يدويًا</button>`;
-    document.querySelector("#reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});
+    try {
+      const response=await fetch(downloadURL(book.fileId),{mode:"cors",credentials:"omit"});
+      if(!response.ok) throw new Error(`HTTP ${response.status}`);
+      const blob=await response.blob();
+      const prefix=new Uint8Array(await blob.slice(0,5).arrayBuffer());
+      if(String.fromCharCode(...prefix)==="%PDF-"){
+        const localURL=URL.createObjectURL(new Blob([blob],{type:"application/pdf"}));
+        await initPDFJS(localURL,stage,book);
+      }else{
+        throw new Error("استجابة Google Drive ليست ملف PDF.");
+      }
+    } catch(error) {
+      stage.innerHTML=`<iframe src="${escapeHTML(url)}" title="${escapeHTML(book.title)}" allowfullscreen></iframe>`;
+      document.querySelector("#reader-status").innerHTML=`المعاينة المباشرة غير متاحة عبر المتصفح (${escapeHTML(error.message)}). قد تعمل المعاينة أو تتطلب تسجيل الدخول. <button type="button" id="reader-import">استيراد PDF يدويًا</button>`;
+      document.querySelector("#reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});
+    }
   } else {
     stage.innerHTML=`<div class="error-state"><strong>لا يوجد ملف مرتبط بهذا الكتاب</strong><p>لا يمكن عرض الكتاب حتى يتم توفير معرّف ملف صالح.</p><button class="button" id="manual-reader-import" type="button">استيراد PDF يدويًا</button></div>`;
     document.querySelector("#manual-reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});
