@@ -1,0 +1,33 @@
+PDF Integration Test Report
+
+Catalog:
+- 67 unique books
+- 37 records have syntactically valid Drive file IDs
+- 30 records have no file ID
+- 0 duplicate book IDs
+- 0 malformed file ID values
+
+Google Drive folder:
+- Public folder URL https://drive.google.com/drive/folders/1vpZ1wQEceH2KpFtDde6Nmchvh_Sz3sV
+- The tested URL redirected to Google Sign-in, so folder contents could not be scanned in this environment.
+
+Existing file IDs:
+- All 37 preview URLs were probed directly.
+- All 37 returned HTTP 401 or a sign-in redirect in this environment.
+- A representative direct download URL redirected through Google Accounts and returned text/html rather than application/pdf.
+- These records remain marked requires-login and are not classified as working.
+
+Viewer and browser tests:
+- Validated HTML, JavaScript, books.json, and PDF.js asset paths.
+- Tested catalog loading and searching.
+- Tested invalid Google Drive association input rejection.
+- Tested manual PDF import with a valid PDF-signature test file.
+- Verified the imported PDF was stored in IndexedDB.
+- Verified PDF.js rendered the stored PDF canvas online.
+- Set browser network offline and verified the saved PDF still opened and PDF.js rendered the canvas.
+- No JavaScript page or console errors were observed in the manual-import/offline test.
+
+Not yet verified:
+- A real school PDF from Google Drive could not be opened because the Drive permissions return sign-in pages.
+- IndexedDB online Google Drive download cannot be considered working until public viewer/downloader permissions are corrected.
+- The actual PDF page navigation and zoom controls require a real school PDF to be available; the offline canvas rendering test confirms PDF.js rendering, not the Google Drive source.
