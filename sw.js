@@ -1,4 +1,4 @@
-const CACHE_NAME = "pioneers-library-v2";
+const CACHE_NAME = "pioneers-library-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
