@@ -41,7 +41,7 @@ Interactive controls tested
 Mobile testing
 - 390x844 viewport tested.
 - 10 shelves rendered.
-- Grid view rendered 67 cards.
+- Grid view rendered 136 cards.
 - Search rendered 16 matching cards.
 - Theme switcher changed to dark mode.
 - No JavaScript console or page errors observed.
@@ -56,5 +56,5 @@ Offline testing
 Remaining limitations
 - Google Drive direct fetch can be blocked by CORS even for public files.
 - PDF.js is not used against Google Drive HTML pages.
-- 29 catalog records still need a verified file ID.
+- 98 catalog records still need a verified file ID.
 - The source folder contains more PDF files than the current catalog; they cannot be mapped safely without explicit title/file-ID listings.
