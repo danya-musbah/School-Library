@@ -25,9 +25,9 @@ function bookById(id) {
 }
 
 function getHashRoute() {
-  const hash = location.hash.replace(/^#/, "") || "/";
+  const hash = (location.hash.replace(/^#/, "") || "/").split("?")[0];
   const parts = hash.split("/").filter(Boolean);
-  return { name:parts[0] || "home", id:parts[1] ? decodeURIComponent(parts[1]) : "" };
+  return { name:parts[0] && parts[0] !== "/" ? parts[0] : "home", id:parts[1] ? decodeURIComponent(parts[1]) : "" };
 }
 
 async function refreshOffline() {
@@ -42,35 +42,83 @@ function subjects() {
   return [...new Set(state.books.map((book) => book.subject).filter(Boolean))].sort((a,b) => a.localeCompare(b,"ar"));
 }
 
+function buildHeroScene() {
+  const scene=document.querySelector("#scene");
+  if(!scene) return;
+  const pal=["#e9a23b","#3d9a96","#d9769a","#c8452f","#7c2c52","#2f7f88","#d4771f","#5b7fc7"];
+  let seed=7;
+  const random=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  [100,195,295,400].forEach((y)=>{
+    for(let x=185;x<760;){
+      const w=10+random()*14,h=45+random()*40,c=pal[Math.floor(random()*pal.length)];
+      const NS="http://www.w3.org/2000/svg";
+      const rect=document.createElementNS(NS,"rect");
+      rect.setAttribute("x",x);rect.setAttribute("y",y-h);rect.setAttribute("width",w);rect.setAttribute("height",h);rect.setAttribute("rx","1.5");rect.setAttribute("fill",c);
+      scene.append(rect);
+      const board=document.createElementNS(NS,"rect");
+      board.setAttribute("x","150");board.setAttribute("y",y);board.setAttribute("width","700");board.setAttribute("height","11");board.setAttribute("fill","var(--wood)");
+      scene.append(board);
+      x+=w+1+(random()>.9?6:0);
+    }
+  });
+  const dust=document.querySelector("#dust");
+  if(dust){for(let i=0;i<14;i++){const mote=document.createElement("i");mote.className="mote";mote.style.cssText=`position:absolute;left:${Math.random()*100}%;bottom:-10px;width:4px;height:4px;border-radius:50%;background:rgba(240,192,90,.7)`;dust.append(mote)}}
+  const hsv=document.querySelector("#hsv");
+  document.querySelector(".hero")?.addEventListener("pointermove",(event)=>hsv?.style.setProperty("--px",((event.clientX/innerWidth)-.5).toFixed(2)));
+}
+
+function buildShelf(container,title,books,shelfIndex=0) {
+  if(!container) return;
+  const shelf=document.createElement("div");
+  shelf.className="shelf";
+  shelf.innerHTML=`<div class="shead"><h3>${escapeHTML(title)}<span>${books.length} كتاب</span></h3><div class="nav"><button type="button" aria-label="السابق" class="prev">›</button><button type="button" aria-label="التالي" class="next">‹</button></div></div><div class="row"></div><div class="board"></div>`;
+  const row=shelf.querySelector(".row");
+  const colors=["#e9a23b","#3d9a96","#d9769a","#c8452f","#7c2c52","#2f7f88","#d4771f","#5b7fc7"];
+  books.forEach((book,index)=>{
+    const link=document.createElement("a");
+    link.className="book";
+    link.href=`#/book/${encodeURIComponent(book.id)}`;
+    link.title=book.title;
+    link.setAttribute("aria-label",`${book.title}، عرض تفاصيل الكتاب`);
+    link.innerHTML=`<span class="cv" style="--c1:${colors[(index+shelfIndex*3)%colors.length]}">${book.cover?`<img loading="lazy" src="${escapeHTML(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`:`<span class="ci"><i class="em">❖</i><b class="tt">${escapeHTML(book.title)}</b><span class="au">${escapeHTML(book.subject)}</span></span>`}</span><span class="book-status">${book.fileId?"ملف مرتبط":"استيراد PDF"}</span>`;
+    row.append(link);
+  });
+  shelf.querySelector(".prev").onclick=()=>row.scrollBy({left:row.clientWidth*.7,behavior:"smooth"});
+  shelf.querySelector(".next").onclick=()=>row.scrollBy({left:-row.clientWidth*.7,behavior:"smooth"});
+  container.append(shelf);
+}
+
 function renderHome() {
-  const grades = gradeNames.map((name,index) => {
-    const count = state.books.filter((book) => book.gradeNumber === index + 1).length;
-    return `<a class="grade-card" href="#/catalog?grade=${index+1}"><strong>${index+1}</strong><span>${name.replace("الصف ","")}</span><span>${count} كتابًا</span></a>`;
-  }).join("");
-  const subjectCards = subjects().slice(0,10).map((subject) => {
-    const count = state.books.filter((book) => book.subject === subject).length;
-    return `<a class="subject-card" href="#/catalog?subject=${encodeURIComponent(subject)}"><strong>${escapeHTML(subject)}</strong><span>${count} كتابًا</span></a>`;
-  }).join("");
-  const recent = [...state.books].slice(0,8);
+  const recent = [...state.books].slice(0,10);
   main.innerHTML = `
-    <div class="container">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">مرحبًا بكم في مكتبة المدرسة</p>
-          <h1>القراءة باب المعرفة</h1>
-          <p>تصفح مناهج الصفوف الأول إلى التاسع واقرأ الكتب والمواد الدراسية من أي جهاز.</p>
-          <form class="search-box" id="home-search">
-            <input name="query" type="search" placeholder="ابحث باسم الكتاب أو المادة..." aria-label="البحث في المكتبة">
-            <button class="button" type="submit">بحث</button>
-          </form>
-        </div>
-        <div class="hero-art"><img src="assets/images/hero.svg" alt="" onerror="this.src='assets/logo.png'"></div>
-      </section>
-      <section class="section"><div class="section-head"><h2>اختر الصف الدراسي</h2><a href="#/catalog">عرض جميع الكتب</a></div><div class="grade-grid">${grades}</div></section>
-      <section class="section"><div class="section-head"><h2>المواد الدراسية</h2></div><div class="subject-grid">${subjectCards}</div></section>
-      <section class="section"><div class="section-head"><h2>الكتب المضافة حديثًا</h2><a href="#/catalog">المكتبة كاملة</a></div><div class="book-grid">${recent.length ? recent.map((book) => bookCard(book,false)).join("") : skeletons(8)}</div></section>
-      <section class="offline-banner"><div><strong>مكتبتي دون اتصال</strong><p>احفظ الكتب واقرأها حتى بدون إنترنت.</p></div><a class="button secondary" href="#/offline">فتح المكتبة دون اتصال</a></section>
-    </div>`;
+    <section class="hero">
+      <div class="dust" id="dust"></div>
+      <div class="copy">
+        <h1><span>المكتبة</span> <span>المدرسية الرقمية</span></h1>
+        <p>مناهج الصفوف الأول إلى التاسع في مكان واحد. تصفّح كتب المدرسة وابحث واقرأ واستخدمها دون اتصال عند توفر ملفاتها.</p>
+        <form class="search-box" id="home-search">
+          <input name="query" type="search" placeholder="ابحث باسم الكتاب أو المادة" aria-label="البحث في المكتبة">
+          <button class="button" type="submit">بحث</button>
+        </form>
+      </div>
+      <div class="art">
+        <svg id="hsv" viewBox="190 0 560 414" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="رفوف كتب ملونة">
+          <defs><clipPath id="blob"><rect x="300" y="52" width="520" height="140" rx="62"/><rect x="332" y="186" width="480" height="108" rx="50"/><rect x="188" y="288" width="640" height="150" rx="62"/><rect x="560" y="-40" width="260" height="480"/><rect x="420" y="100" width="200" height="250"/></clipPath></defs>
+          <g clip-path="url(#blob)" id="scene"><rect x="150" y="-50" width="700" height="520" fill="var(--wall)"/></g>
+          <circle cx="388" cy="100" r="13" fill="var(--dot)"/><circle cx="253" cy="328" r="19" fill="var(--dot)"/>
+        </svg>
+      </div>
+    </section>
+    <section class="stats" id="stats">
+      <div><b>${state.books.length}</b><span>كتاباً في الفهرس</span></div>
+      <div><b>9</b><span>صفوف دراسية</span></div>
+      <div><b>${subjects().length}</b><span>مواد دراسية</span></div>
+      <div><b>${state.offline.length}</b><span>كتاب محفوظ دون اتصال</span></div>
+    </section>
+    <section class="sec rv"><div class="sh"><h2>من رفوفنا</h2><a href="#/catalog">عرض كل الرفوف ←</a></div><div class="case" id="hcase"></div></section>
+    <section class="sec cta rv"><h2>رفّك الأول ينتظرك</h2><p>تصفّح المناهج وابدأ القراءة من داخل المكتبة أو عبر Google Drive عند توفره.</p><a class="btn" href="#/catalog">تصفّح الرفوف</a></section>`;
+  buildHeroScene();
+  buildShelf(document.querySelector("#hcase"), "كتب مختارة", recent.slice(0,10), 0);
   document.querySelector("#home-search").addEventListener("submit",(event) => {
     event.preventDefault();
     const query = new FormData(event.currentTarget).get("query");
@@ -88,18 +136,19 @@ function queryParams() {
 function renderCatalog() {
   const params = queryParams();
   main.innerHTML = `
-    <div class="container catalog-layout">
-      <aside class="filters" aria-label="تصفية الكتب">
+    <section class="lib">
+      <h2>رفوف المكتبة</h2>
+      <p>اختر كتاباً من الرفوف لتشاهد التفاصيل وتقرا PDF أو تستورده للقراءة دون اتصال.</p>
+      <div class="catalog-tools">
         <div class="field"><label for="q">البحث</label><input id="q" type="search" value="${escapeHTML(params.get("q") || "")}" placeholder="اسم الكتاب"></div>
         <div class="field"><label for="grade-filter">الصف</label><select id="grade-filter"><option value="">كل الصفوف</option>${gradeNames.map((grade,index)=>`<option value="${index+1}" ${params.get("grade")==String(index+1)?"selected":""}>${grade}</option>`).join("")}</select></div>
         <div class="field"><label for="subject-filter">المادة</label><select id="subject-filter"><option value="">كل المواد</option>${subjects().map((subject)=>`<option ${params.get("subject")==subject?"selected":""}>${escapeHTML(subject)}</option>`).join("")}</select></div>
         <div class="field"><label for="term-filter">الفصل</label><select id="term-filter"><option value="">كل الفصول</option><option>الفصل الأول</option><option>الفصل الثاني</option><option>الفصلان</option><option>غير محدد</option></select></div>
-        <div class="field"><label for="type-filter">نوع الكتاب</label><select id="type-filter"><option value="">كل الأنواع</option>${[...new Set(state.books.map((book)=>book.type))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"ar")).map((type)=>`<option>${escapeHTML(type)}</option>`).join("")}</select></div>
         <div class="field"><label for="sort-filter">ترتيب</label><select id="sort-filter"><option value="title">حسب العنوان</option><option value="grade">حسب الصف</option></select></div>
-        <button class="button secondary" id="clear-filters" type="button">مسح التصفية</button>
-      </aside>
-      <section class="catalog"><div class="results-toolbar"><strong id="results-count"></strong><span id="active-summary"></span></div><div id="catalog-grid" class="book-grid"></div></section>
-    </div>`;
+        <button class="button secondary" id="clear-filters" type="button">مسح</button>
+      </div>
+      <div class="case" id="catalog-case"></div>
+    </section>`;
   const controls = main.querySelectorAll("input,select");
   controls.forEach((control) => control.addEventListener(control.tagName==="SELECT"?"change":"input", applyCatalogFilters));
   main.querySelector("#clear-filters").addEventListener("click", () => {
@@ -127,11 +176,23 @@ function applyCatalogFilters() {
   results.sort(sort === "grade"
     ? (a,b) => (a.gradeNumber||99)-(b.gradeNumber||99) || a.title.localeCompare(b.title,"ar")
     : (a,b) => a.title.localeCompare(b.title,"ar"));
-  document.querySelector("#results-count").textContent = `${results.length} من ${state.books.length} كتاب`;
-  document.querySelector("#active-summary").textContent = [q?"نتائج البحث":"",grade?`الصف ${grade}`:"",subject||"",term||"",type||""].filter(Boolean).join(" · ");
-  const grid = document.querySelector("#catalog-grid");
-  grid.innerHTML = results.length ? results.map((book)=>bookCard(book,false)).join("") : `<div class="empty-state"><strong>لا توجد كتب مطابقة</strong><p>جرّب تغيير كلمات البحث أو مسح التصفية.</p></div>`;
-  bindCardActions(grid);
+  const caseEl=document.querySelector("#catalog-case");
+  if(!caseEl) return;
+  caseEl.innerHTML="";
+  if(!results.length){
+    caseEl.innerHTML=`<div class="empty-state"><strong>لا توجد كتب مطابقة</strong><p>جرّب تغيير كلمات البحث أو مسح التصفية.</p></div>`;
+    return;
+  }
+  const groups=new Map();
+  results.forEach((book)=>{
+    const key=book.grade || "غير مصنف";
+    if(!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(book);
+  });
+  let index=0;
+  groups.forEach((items,title)=>{
+    buildShelf(caseEl,title,items,index++);
+  });
 }
 
 async function shareBook(book) {
@@ -186,7 +247,7 @@ async function renderDetails(id) {
           <div class="info-item"><span>الصف</span><strong>${escapeHTML(book.grade)}</strong></div>
           <div class="info-item"><span>الفصل</span><strong>${escapeHTML(book.term)}</strong></div>
           <div class="info-item"><span>النوع</span><strong>${escapeHTML(book.type)}</strong></div>
-          <div class="info-item"><span>الحالة</span><strong>${downloaded?"محفوظ دون اتصال":(book.fileId?"متاح عبر Google Drive":"ملف غير مرتبط")}</strong></div>
+          <div class="info-item"><span>الحالة</span><strong>${downloaded?"محفوظ دون اتصال":(book.fileStatus==="requires-login"?"مشاركته لم تُثبت كعامّة بعد":(book.fileId?"ملف مرتبط بGoogle Drive":"ملف غير مرتبط"))}</strong></div>
         </div>
         <div class="detail-actions">
           <a class="button" href="#/read/${encodeURIComponent(book.id)}">قراءة داخل المكتبة</a>
@@ -225,7 +286,8 @@ async function renderReader(id) {
   if (url && offline?.blob) await initPDFJS(url,stage,book);
   else if (url) {
     stage.innerHTML=`<iframe src="${escapeHTML(url)}" title="${escapeHTML(book.title)}" allowfullscreen></iframe>`;
-    document.querySelector("#reader-status").textContent="يعرض الملف في معاينة Google Drive.";
+    document.querySelector("#reader-status").innerHTML=`معاينة Google Drive: قد تظهر رسالة تسجيل دخول إذا كانت المشاركة لم تُضبط. <button type="button" id="reader-import">استيراد PDF يدويًا</button>`;
+    document.querySelector("#reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});
   } else {
     stage.innerHTML=`<div class="error-state"><strong>لا يوجد ملف مرتبط بهذا الكتاب</strong><p>لا يمكن عرض الكتاب حتى يتم توفير معرّف ملف صالح.</p><button class="button" id="manual-reader-import" type="button">استيراد PDF يدويًا</button></div>`;
     document.querySelector("#manual-reader-import").addEventListener("click",()=>{state.pendingImport=book;document.querySelector("#manual-import-input").click();});
@@ -293,9 +355,29 @@ function renderNotFound(message="الصفحة غير موجودة") {
   main.innerHTML=`<div class="container" style="padding:5rem 0"><div class="error-state"><strong>${escapeHTML(message)}</strong><p>تأكد من الرابط أو ارجع إلى الرئيسية.</p><a class="button" href="#/">العودة للرئيسية</a></div></div>`;
 }
 
+function buildFooterFloor() {
+  const floor=document.querySelector("#fl");
+  if(!floor) return;
+  [40,46,54,64,76].forEach((height,ri)=>{
+    const row=document.createElement("div");
+    row.className="fr";
+    row.style.cssText=`flex:${height} 1 0`;
+    for(let x=0;x<2600;){
+      const width=200+Math.random()*240*(1+ri*.1);
+      const plank=document.createElement("i");
+      plank.className="pk";
+      plank.style.cssText=`--w:${width}px;--g:${4+Math.random()*5}px`;
+      row.append(plank);
+      x+=width;
+    }
+    floor.append(row);
+  });
+}
+
 async function route() {
   const route=getHashRoute();
-  document.querySelectorAll(".main-nav a").forEach((link)=>link.classList.toggle("active",link.getAttribute("href")==="#" || link.getAttribute("href")===`#/${route.name}`));
+  document.body.classList.toggle("v-read",route.name==="read");
+  document.querySelectorAll(".main-nav a").forEach((link)=>link.classList.toggle("on",link.dataset.view===route.name));
   if(route.name==="home") renderHome();
   else if(route.name==="catalog") renderCatalog();
   else if(route.name==="book") await renderDetails(route.id);
@@ -307,6 +389,7 @@ async function route() {
 
 async function init() {
   main.innerHTML=`<div class="container" style="padding:3rem 0">${skeletons()}</div>`;
+  buildFooterFloor();
   try { state.books=await loadBooks(); await refreshOffline(); await route(); }
   catch(error) { main.innerHTML=`<div class="container" style="padding:3rem 0"><div class="error-state"><strong>تعذر تحميل المكتبة</strong><p>${escapeHTML(error.message)}</p></div></div>`; }
 

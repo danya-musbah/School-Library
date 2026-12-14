@@ -50,7 +50,7 @@ export function coverMarkup(book) {
 }
 
 export function bookCard(book, offline) {
-  const offlineStatus = offline ? `<span class="status-dot offline"></span>محفوظ دون اتصال` : `<span class="status-dot online"></span>${book.fileId ? "متاح للقراءة" : "يحتاج ربط ملف"}`;
+  const offlineStatus = offline ? `<span class="status-dot offline"></span>محفوظ دون اتصال` : `<span class="status-dot online"></span>${book.fileId ? "ملف مرتبط - يحتاج تحقق المشاركة" : "يحتاج ربط ملف أو استيراد PDF"}`;
   return `
     <article class="book-card" data-book-id="${escapeHTML(book.id)}">
       <a class="cover" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">${coverMarkup(book)}</a>

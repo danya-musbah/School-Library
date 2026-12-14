@@ -86,9 +86,9 @@ export async function downloadOfflineBook(book, onProgress = () => {}) {
       if (blob.size < 100) throw new Error("استجابة الملف غير صالحة أو تتطلب تأكيدًا.");
       const prefix = new Uint8Array(await blob.slice(0, 5).arrayBuffer());
       const signature = String.fromCharCode(...prefix);
-      if (signature !== "%PDF-" && blob.size < 1024) throw new Error("الخادم أعاد صفحة تأكيد بدل ملف PDF.");
+      if (signature !== "%PDF-") throw new Error("الخادم أعاد صفحة أو رسالة خطأ بدل ملف PDF، وليس ملفًا يمكن حفظه.");
       blob = new Blob([blob], { type:"application/pdf" });
-      await saveOfflineBlob(book, blob);
+      await saveOfflineBlob(book, blob, "drive");
       onProgress(100, blob.size);
       return blob;
     } catch (error) {
@@ -98,12 +98,12 @@ export async function downloadOfflineBook(book, onProgress = () => {}) {
   throw new Error(`${lastError?.message || "تعذر التنزيل"} قد تمنع Google Drive التنزيل المباشر بسبب CORS أو صفحة التأكيد.`);
 }
 
-export async function saveOfflineBlob(book, blob) {
+export async function saveOfflineBlob(book, blob, source="drive") {
   if (!(blob instanceof Blob)) throw new Error("بيانات الملف غير صالحة.");
   if (blob.type && blob.type !== "application/pdf") {
     blob = new Blob([blob], { type:"application/pdf" });
   }
-  const record = { ...book, blob, size:blob.size, downloadedAt:new Date().toISOString(), source:"manual" };
+  const record = { ...book, blob, size:blob.size, downloadedAt:new Date().toISOString(), source };
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE, "readwrite");
@@ -118,7 +118,7 @@ export async function importOfflineFile(book, file, onProgress = () => {}) {
     throw new Error("يرجى اختيار ملف PDF صالح.");
   }
   onProgress(100, file.size);
-  return saveOfflineBlob(book, file);
+  return saveOfflineBlob(book, file, "manual");
 }
 
 export async function storageUsage() {

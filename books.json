@@ -11,7 +11,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-4e357c12260f.webp",
     "addedAt": null,
-    "size": 51300233
+    "size": 51300233,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-af98b0bc5a3e",
@@ -25,7 +27,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-af98b0bc5a3e.webp",
     "addedAt": null,
-    "size": 50711555
+    "size": 50711555,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-a9a013dfd605",
@@ -39,7 +43,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-a9a013dfd605.webp",
     "addedAt": null,
-    "size": 8324089
+    "size": 8324089,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-b44e2215a185",
@@ -53,7 +59,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-b44e2215a185.webp",
     "addedAt": null,
-    "size": 3890896
+    "size": 3890896,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-e55051947ae4",
@@ -67,7 +75,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-e55051947ae4.webp",
     "addedAt": null,
-    "size": 4310235
+    "size": 4310235,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-a95035685ad8",
@@ -81,7 +91,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-a95035685ad8.webp",
     "addedAt": null,
-    "size": 11228513
+    "size": 11228513,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-51e3dee0a146",
@@ -95,7 +107,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-51e3dee0a146.webp",
     "addedAt": null,
-    "size": 18575989
+    "size": 18575989,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-befc26b6e561",
@@ -109,7 +123,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-befc26b6e561.webp",
     "addedAt": null,
-    "size": 46951331
+    "size": 46951331,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-bd94666f590c",
@@ -123,7 +139,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-bd94666f590c.webp",
     "addedAt": null,
-    "size": 125541073
+    "size": 125541073,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-1f7716172e36",
@@ -137,7 +155,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-1f7716172e36.webp",
     "addedAt": null,
-    "size": 9078422
+    "size": 9078422,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-41ec865c0071",
@@ -151,7 +171,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-41ec865c0071.webp",
     "addedAt": null,
-    "size": 75688339
+    "size": 75688339,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-cdb0491ed00e",
@@ -165,7 +187,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-cdb0491ed00e.webp",
     "addedAt": null,
-    "size": 21815034
+    "size": 21815034,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-1b53a8c6b098",
@@ -179,7 +203,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-1b53a8c6b098.webp",
     "addedAt": null,
-    "size": 92230907
+    "size": 92230907,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-a4cae56b8101",
@@ -193,7 +219,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-a4cae56b8101.webp",
     "addedAt": null,
-    "size": 23240077
+    "size": 23240077,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-e96b6096e981",
@@ -207,7 +235,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-e96b6096e981.webp",
     "addedAt": null,
-    "size": 31927466
+    "size": 31927466,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-f60eb74911b2",
@@ -221,7 +251,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-f60eb74911b2.webp",
     "addedAt": null,
-    "size": 20127178
+    "size": 20127178,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-1385a029c7cd",
@@ -235,7 +267,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-1385a029c7cd.webp",
     "addedAt": null,
-    "size": 82452843
+    "size": 82452843,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-6bf636f5a449",
@@ -249,7 +283,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-6bf636f5a449.webp",
     "addedAt": null,
-    "size": 28619259
+    "size": 28619259,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-a10e189a0721",
@@ -263,7 +299,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-a10e189a0721.webp",
     "addedAt": null,
-    "size": 2359294
+    "size": 2359294,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-b6991e980983",
@@ -277,7 +315,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-b6991e980983.webp",
     "addedAt": null,
-    "size": 13297428
+    "size": 13297428,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-1b8ff1a8772d",
@@ -291,7 +331,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-1b8ff1a8772d.webp",
     "addedAt": null,
-    "size": 58402344
+    "size": 58402344,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-1114826e9026",
@@ -305,7 +347,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-1114826e9026.webp",
     "addedAt": null,
-    "size": 81046342
+    "size": 81046342,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-9506ba638d87",
@@ -319,7 +363,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-9506ba638d87.webp",
     "addedAt": null,
-    "size": 9078422
+    "size": 9078422,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-0afdb4e37a09",
@@ -333,7 +379,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-0afdb4e37a09.webp",
     "addedAt": null,
-    "size": 34504946
+    "size": 34504946,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-c656ab37d672",
@@ -347,7 +395,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-c656ab37d672.webp",
     "addedAt": null,
-    "size": 71152188
+    "size": 71152188,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-24f059801ba0",
@@ -361,7 +411,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-24f059801ba0.webp",
     "addedAt": null,
-    "size": 76264287
+    "size": 76264287,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-dc4c809a607f",
@@ -375,7 +427,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-dc4c809a607f.webp",
     "addedAt": null,
-    "size": 4415003
+    "size": 4415003,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-bc297e3eca5d",
@@ -389,7 +443,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-bc297e3eca5d.webp",
     "addedAt": null,
-    "size": 55984040
+    "size": 55984040,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-1a76195ed2ff",
@@ -403,7 +459,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-1a76195ed2ff.webp",
     "addedAt": null,
-    "size": 38618218
+    "size": 38618218,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-84ee52219dc4",
@@ -417,7 +475,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-84ee52219dc4.webp",
     "addedAt": null,
-    "size": 42827870
+    "size": 42827870,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-882889273977",
@@ -431,7 +491,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-882889273977.webp",
     "addedAt": null,
-    "size": 75654672
+    "size": 75654672,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-74ff513bff10",
@@ -445,7 +507,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-74ff513bff10.webp",
     "addedAt": null,
-    "size": 75427355
+    "size": 75427355,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-f5b83bc03fcc",
@@ -459,7 +523,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-f5b83bc03fcc.webp",
     "addedAt": null,
-    "size": 18332459
+    "size": 18332459,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-dd8ef0d4b74e",
@@ -473,7 +539,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-dd8ef0d4b74e.webp",
     "addedAt": null,
-    "size": 46610019
+    "size": 46610019,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-b639df3fe33d",
@@ -487,7 +555,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-b639df3fe33d.webp",
     "addedAt": null,
-    "size": 9078422
+    "size": 9078422,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-3981f75796de",
@@ -501,7 +571,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-3981f75796de.webp",
     "addedAt": null,
-    "size": 84930586
+    "size": 84930586,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-d4e763b2058f",
@@ -515,7 +587,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-d4e763b2058f.webp",
     "addedAt": null,
-    "size": 70204621
+    "size": 70204621,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-0100f3685fc3",
@@ -529,7 +603,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-0100f3685fc3.webp",
     "addedAt": null,
-    "size": 68860666
+    "size": 68860666,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-1bdd802391eb",
@@ -543,7 +619,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-1bdd802391eb.webp",
     "addedAt": null,
-    "size": 45160291
+    "size": 45160291,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-ff721385c878",
@@ -557,7 +635,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-ff721385c878.webp",
     "addedAt": null,
-    "size": 63602515
+    "size": 63602515,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-fa153d047984",
@@ -571,7 +651,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-fa153d047984.webp",
     "addedAt": null,
-    "size": 37715032
+    "size": 37715032,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-d11860d901b8",
@@ -585,7 +667,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-d11860d901b8.webp",
     "addedAt": null,
-    "size": 24751977
+    "size": 24751977,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-daf4633a68b5",
@@ -599,7 +683,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-daf4633a68b5.webp",
     "addedAt": null,
-    "size": 7120924
+    "size": 7120924,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-e141a3371d95",
@@ -613,7 +699,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-e141a3371d95.webp",
     "addedAt": null,
-    "size": 4756419
+    "size": 4756419,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-8156f1ac5cb3",
@@ -627,7 +715,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-8156f1ac5cb3.webp",
     "addedAt": null,
-    "size": 80517692
+    "size": 80517692,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-2c4209e229e8",
@@ -641,7 +731,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-2c4209e229e8.webp",
     "addedAt": null,
-    "size": 62795833
+    "size": 62795833,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-74dbd4e5dd84",
@@ -655,7 +747,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-74dbd4e5dd84.webp",
     "addedAt": null,
-    "size": 3091453
+    "size": 3091453,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-6faca6590f6e",
@@ -669,7 +763,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-6faca6590f6e.webp",
     "addedAt": null,
-    "size": 2236625
+    "size": 2236625,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-40902ee8128a",
@@ -683,7 +779,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-40902ee8128a.webp",
     "addedAt": null,
-    "size": 75817411
+    "size": 75817411,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-526e6f672d64",
@@ -697,7 +795,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-526e6f672d64.webp",
     "addedAt": null,
-    "size": 48985789
+    "size": 48985789,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-cee0ac43fdab",
@@ -711,7 +811,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-cee0ac43fdab.webp",
     "addedAt": null,
-    "size": 78795411
+    "size": 78795411,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-2226f7fb024f",
@@ -725,7 +827,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-2226f7fb024f.webp",
     "addedAt": null,
-    "size": 98991701
+    "size": 98991701,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-6170ef28ce87",
@@ -739,7 +843,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-6170ef28ce87.webp",
     "addedAt": null,
-    "size": 91769216
+    "size": 91769216,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-cadbdc9ac6ec",
@@ -753,7 +859,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-cadbdc9ac6ec.webp",
     "addedAt": null,
-    "size": 100538929
+    "size": 100538929,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-bda31061970a",
@@ -767,7 +875,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-bda31061970a.webp",
     "addedAt": null,
-    "size": 58205978
+    "size": 58205978,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-cb7311c6b777",
@@ -781,7 +891,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-cb7311c6b777.webp",
     "addedAt": null,
-    "size": 102992364
+    "size": 102992364,
+    "fileStatus": "unavailable",
+    "fileSource": null
   },
   {
     "id": "book-7883466234ff",
@@ -795,7 +907,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-7883466234ff.webp",
     "addedAt": null,
-    "size": 45235388
+    "size": 45235388,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-712346cff495",
@@ -809,7 +923,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-712346cff495.webp",
     "addedAt": null,
-    "size": 60942120
+    "size": 60942120,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-724b2b5160e6",
@@ -823,7 +939,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-724b2b5160e6.webp",
     "addedAt": null,
-    "size": 5267774
+    "size": 5267774,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-1bf98a4ebae3",
@@ -837,7 +955,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-1bf98a4ebae3.webp",
     "addedAt": null,
-    "size": 54023874
+    "size": 54023874,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-4b8c78ea4358",
@@ -851,7 +971,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-4b8c78ea4358.webp",
     "addedAt": null,
-    "size": 7839127
+    "size": 7839127,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-5613dc294e3a",
@@ -865,7 +987,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-5613dc294e3a.webp",
     "addedAt": null,
-    "size": 7839127
+    "size": 7839127,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-3c3dd4b56422",
@@ -879,7 +1003,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-3c3dd4b56422.webp",
     "addedAt": null,
-    "size": 11744633
+    "size": 11744633,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-81912b98dec4",
@@ -893,7 +1019,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-81912b98dec4.webp",
     "addedAt": null,
-    "size": 15075027
+    "size": 15075027,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-b863ec02d6a1",
@@ -907,7 +1035,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-b863ec02d6a1.webp",
     "addedAt": null,
-    "size": 9753182
+    "size": 9753182,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-982a35577e96",
@@ -921,7 +1051,9 @@
     "format": "pdf",
     "cover": "assets/covers/book-982a35577e96.webp",
     "addedAt": null,
-    "size": 1970964
+    "size": 1970964,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   },
   {
     "id": "book-bd58524025f2",
@@ -935,6 +1067,8 @@
     "format": "pdf",
     "cover": "assets/covers/book-bd58524025f2.webp",
     "addedAt": null,
-    "size": 4645582
+    "size": 4645582,
+    "fileStatus": "requires-login",
+    "fileSource": "drive"
   }
 ]

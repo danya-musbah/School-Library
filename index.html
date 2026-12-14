@@ -3,40 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#055ba6">
+  <meta name="theme-color" content="#1d6b73">
   <title>مكتبة رواد العلم الرقمية</title>
   <meta name="description" content="المكتبة الرقمية لمدرسة رواد العلم الأولى للتعليم الحديث">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Reem+Kufi:wght@500&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">انتقال إلى المحتوى</a>
-  <header class="topbar">
-    <a class="brand" href="#/" aria-label="العودة إلى الرئيسية">
-      <img src="assets/logo.png" alt="شعار مدرسة رواد العلم">
-      <span><strong>مدرسة رواد العلم الأولى</strong><small>Pioneers of Science School</small></span>
-    </a>
+  <header id="top">
+    <a class="logo" href="#/"><i>❖</i><span>مكتبة رواد العلم</span></a>
     <nav class="main-nav" aria-label="التنقل الرئيسي">
-      <a href="#/">الرئيسية</a>
-      <a href="#/catalog">المكتبة</a>
-      <a href="#/offline">كتبّي</a>
+      <a href="#/" data-view="home">الرئيسية</a>
+      <a href="#/catalog" data-view="catalog">الرفوف</a>
+      <a href="#/offline" data-view="offline">مكتبتي</a>
     </nav>
     <div class="header-actions">
       <button id="theme-toggle" class="icon-button" type="button" aria-label="تبديل الوضع الليلي">☾</button>
-      <button id="install-button" class="button compact" type="button" hidden>تثبيت التطبيق</button>
+      <button id="install-button" class="hcta" type="button" hidden>تثبيت التطبيق</button>
+      <a class="hcta" id="start-reading" href="#/catalog">ابدأ القراءة</a>
     </div>
   </header>
 
   <main id="main" tabindex="-1"></main>
 
-  <footer class="footer">
-    <div class="brand footer-brand">
-      <img src="assets/logo.png" alt="">
-      <span><strong>مدرسة رواد العلم الأولى للتعليم الحديث</strong><small>Pioneers of Science School</small></span>
+  <footer id="contact">
+    <div class="base"></div>
+    <div class="floor"><div class="fl" id="fl"></div></div>
+    <div class="plate">
+      <b>مدرسة رواد العلم الأولى للتعليم الحديث</b>
+      <a href="#/">الرئيسية</a><a href="#/catalog">المكتبة</a><a href="#/offline">المكتبة دون اتصال</a>
+      <small>Pioneers of Science School</small>
     </div>
-    <p>مكتبة المناهج الليبية الرقمية للصفوف الأول حتى التاسع</p>
-    <p class="developer">تطوير: فريق المدرسة الرقمي</p>
   </footer>
 
   <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
