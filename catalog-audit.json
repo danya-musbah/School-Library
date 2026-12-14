@@ -1,6 +1,6 @@
 {
-  "totalRecords": 67,
-  "successfullyDisplayed": 67,
+  "totalRecords": 136,
+  "successfullyDisplayed": 136,
   "missingMetadata": [],
   "missingPdfLinks": [
     {
@@ -147,11 +147,357 @@
       "id": "book-cb7311c6b777",
       "title": "كتاب الرياضيات الصف السابع",
       "fileId": null
+    },
+    {
+      "id": "book-folder-5ec4fb524126",
+      "title": "دليل المعلم للتربية الفنية - الصف الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-1a5b3b42f139",
+      "title": "كتاب-القران-الكريم-الصف-الاول-الابتدائي-ليبيا-2027-pdf",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-594f86f3e4ff",
+      "title": "G1 Primary 1 English for Libya Activity Book",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-22e6e72ccafa",
+      "title": "G1 Primary 1 English for Libya Pupils Book",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-41f326e234e4",
+      "title": "كتاب-القران-الكريم-الثاني-الابتدائي",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-9352c46d9610",
+      "title": "G2 Primary 2 AB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-52e5b9f2ce83",
+      "title": "G2 Primary 2 PB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-b360026ab91b",
+      "title": "03_الرياضيات_كراسة_التدريبات_الجزء_الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-ce188c4d48a5",
+      "title": "03_دليل_المعلم_للتربية_الموسيقية",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-8e5253e43b5d",
+      "title": "كتاب-القران-الكريم-الثالث-الابتدائي",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-0162c7ea8187",
+      "title": "كراسة الخط العربي - الصف الثالث",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-97387a500a52",
+      "title": "G3 Primary 3 AB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-901433e133ae",
+      "title": "G3 Primary 3 PB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-38d9722c5a11",
+      "title": "04_التربية_الوطنية",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-74140abffbff",
+      "title": "كتاب-القران-الكريم-الصف-الرابع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-37bc1b90bb2b",
+      "title": "English for Libya_ Primary 4 Activity Book",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-06c196a847dd",
+      "title": "G4 Primary 4 PB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-ae1a112eb779",
+      "title": "05_التربية_الوطنية",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-ac94c06ad407",
+      "title": "05_العلوم_كراسة_الأنشطة_الفصل_الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-5decd998db00",
+      "title": "05_العلوم_كراسة_الأنشطة_الفصل_الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-1b6242118301",
+      "title": "05_كراسة_الخط_العربي",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-b1292c687771",
+      "title": "05_English_for_Libya_Activity_Book",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-334d800cb699",
+      "title": "الاجتماعيات الصف الخامس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-b3bddf0b2167",
+      "title": "التربية الإسلامية الصف الخامس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-9d81e18fd0cb",
+      "title": "كتاب الحاسوب الصف الخامس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-9ffe9aecb414",
+      "title": "كتاب اللغة العربية للصف الخامس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-964af86632ea",
+      "title": "كتاب-القران-الكريم-الصف-الخامس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-30f57ccae013",
+      "title": "English for Libya_ Primary 5 Pupil’s Book",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-cfcf83a912d3",
+      "title": "06_كراسة_الخط_العربي",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-a8d75edf1113",
+      "title": "التربية الإسلامية الصف السادس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-e34b8269302e",
+      "title": "التربية الوطنية - الصف السادس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-1b877bb77dc2",
+      "title": "العلوم الصف السادس كراسة النشاط الفصل الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-a35c49396784",
+      "title": "العلوم الصف السادس كراسة النشاط الفصل الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-b36aaf31f4e7",
+      "title": "كتاب الاجتماعيات الصف السادس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-a18bf13e3ef8",
+      "title": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-b9f4ddcc6087",
+      "title": "كتاب-القران-الكريم-الصف-السادس",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-17274a547e97",
+      "title": "G6 Primary 6 PB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-f0651254ac5b",
+      "title": "07_كراسة_الخط_العربي",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-7aef74412533",
+      "title": "التربية الاسلامية للصف السابع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-cbae8b34f1d4",
+      "title": "العلوم الصف السابع كراسة النشاط العملي الفصل الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-6c56f85ef01c",
+      "title": "العلوم الصف السابع كراسة النشاط العملي الفصل الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-734cd17925a2",
+      "title": "جغرافيا الصف السابع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-db1c819c073d",
+      "title": "كتاب التاريخ للصف السابع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-e11a91190390",
+      "title": "كتاب-القران-الكريم-الصف-السابع-منهج-ليبيا-الجديد-2027-pdf",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-ced0081d3b95",
+      "title": "G7 Preparatory 1 CB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-509810324531",
+      "title": "G7 Preparatory 1 WB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-54a7a99fe5ee",
+      "title": "08_كراسة_الخط_العربي",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-6675445a2eac",
+      "title": "التربية الوطنية الثامن",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-fc6439ca7c4c",
+      "title": "الرياضيات الصف الثامن الكتاب دليل التقويم مجمع كاملا",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-45af85db3e1d",
+      "title": "العلوم كراسة النشاط العملي الفصل الثاني - الصف الثامن",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-d8fa7ef6f1e6",
+      "title": "رياضيات الثامن",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-225104f4e378",
+      "title": "كتاب التاريخ الثامن",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-19c36e9336f5",
+      "title": "G8 Preparatory 2 CB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-340b70ce6cbc",
+      "title": "G8 Preparatory 2 WB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-2089e5a7e20c",
+      "title": "التربية الاسلامية للصف التاسع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-ceccba91dc47",
+      "title": "التربية الوطنية الصف التاسع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-324d9e94e0ac",
+      "title": "الرياضيات للصف التاسع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-80885d6b2b0d",
+      "title": "العلوم الصف التاسع كتاب التلميذ الجزء الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-855ee55ffe8f",
+      "title": "العلوم الصف التاسع كتاب التلميذ الجزء الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-de97bcc064bb",
+      "title": "العلوم الصف التاسع كراسة النشاط العملي الجزء الأول",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-85c3e501f994",
+      "title": "العلوم الصف التاسع كراسة النشاط العملي الجزء الثاني",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-07e8d15b38ea",
+      "title": "جغرافيا التاسع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-b812ab872486",
+      "title": "كتاب التاريخ التاسع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-a7ae2ffa4178",
+      "title": "كتاب اللغة العربية للصف التاسع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-81e9731d7f11",
+      "title": "كتاب تقويم التلمليذ رياضيات الصف التاسع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-ef25f0ef4ce7",
+      "title": "كتاب-القران-الكريم-الصف-التاسع-منهج-ليبيا-2027-pdf",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-628f07a097cb",
+      "title": "كراسة الخط العربي - الصف التاسع",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-9b64567d0ce4",
+      "title": "G9 Preparatory 3 CB",
+      "fileId": null
+    },
+    {
+      "id": "book-folder-308cab90eed7",
+      "title": "G9 Preparatory 3 WB",
+      "fileId": null
     }
   ],
   "duplicateIds": [],
   "invalidIds": [],
   "missingCoverFiles": [],
   "linkedPdfRecords": 38,
-  "validCoverRecords": 67
+  "validCoverRecords": 67,
+  "sourceFolderVerifiedPdfNames": 126
 }
