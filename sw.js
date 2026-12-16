@@ -1,13 +1,13 @@
-const CACHE_NAME = "pioneers-library-v5";
+const CACHE_NAME = "pioneers-library-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./books.json",
+  "./drive-files.json",
   "./css/style.css",
   "./js/app.js",
   "./js/library.js",
-  "./js/offline.js",
   "./assets/logo.png",
   "./assets/vendor/pdfjs/pdf.min.mjs",
   "./assets/vendor/pdfjs/pdf.worker.min.mjs"
@@ -30,6 +30,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
+  if (url.pathname.includes("/api/pdf/")) return;
   if (url.hostname === "drive.google.com" || url.hostname === "lh3.googleusercontent.com") return;
   event.respondWith(
     caches.match(request).then((cached) => {

@@ -8,10 +8,6 @@ export function normalize(value) {
   return String(value ?? "").normalize("NFD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\p{L}\p{N}]+/gu," ").trim().toLocaleLowerCase("ar");
 }
 
-export function previewURL(fileId) {
-  return /^[A-Za-z0-9_-]+$/.test(fileId || "") ? `https://drive.google.com/file/d/${fileId}/preview` : "";
-}
-
 export function canonicalDriveFileId(book) {
   const candidates=[book.fileId,book.driveFileId,book.file_id,book.googleDriveFileId,book.google_drive_file_id];
   for(const candidate of candidates){
@@ -23,18 +19,6 @@ export function canonicalDriveFileId(book) {
     }
   }
   return "";
-}
-
-export function downloadURL(fileId) {
-  return /^[A-Za-z0-9_-]+$/.test(fileId || "") ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}` : "";
-}
-
-export function downloadConfirmationURL(fileId) {
-  return /^[A-Za-z0-9_-]+$/.test(fileId || "") ? `https://drive.google.com/uc?export=download&confirm=t&id=${encodeURIComponent(fileId)}` : "";
-}
-
-export function openURL(fileId) {
-  return /^[A-Za-z0-9_-]+$/.test(fileId || "") ? `https://drive.google.com/file/d/${fileId}/view?usp=sharing` : "";
 }
 
 export function parseGoogleDriveFileId(value) {

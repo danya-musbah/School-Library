@@ -13,7 +13,6 @@ body.v-read header,body.v-read footer{display:none}
 /* header: floating capsule */
 header{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline:max(10px,3%);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 8px 7px 8px;padding-inline-start:20px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:60px;box-shadow:0 8px 26px rgba(0,0,0,.14)}
 .logo{display:flex;align-items:center;gap:10px;color:var(--teal);text-decoration:none;font:500 22px "Reem Kufi",sans-serif}
-.logo i{width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:var(--bg);font-style:normal;font-size:17px}
 header nav{display:flex;gap:4px}
 header nav a{color:var(--text);text-decoration:none;font-size:15px;padding:6px 16px;border-radius:30px;transition:background .25s,color .25s}
 header nav a:hover,header nav a.on{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
@@ -21,7 +20,7 @@ header nav a:hover,header nav a.on{background:color-mix(in srgb,var(--teal) 16%,
 .hcta:hover{transform:scale(1.06)}
 
 /* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(320px,42%) 1fr;align-items:center;overflow:hidden}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(320px,42%) 1fr;align-items:center;overflow:hidden;direction:rtl}
 .copy{padding:120px 5% 90px;max-width:560px;position:relative;z-index:2}
 h1{margin:0 0 28px;font-family:"Reem Kufi","Cairo",sans-serif;font-weight:500;font-size:clamp(40px,5.4vw,68px);color:var(--teal);line-height:1.15}
 h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}h1 span+span{animation-delay:.18s}
@@ -48,7 +47,7 @@ h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwar
 .shead{display:flex;align-items:center;justify-content:space-between;color:#fdfcec}
 .shead h3{margin:0;font-size:clamp(17px,2vw,22px);font-weight:600}
 .shead span{opacity:.6;font-size:14px;margin-inline-start:10px;font-weight:400}
-.nav button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(253,252,236,.4);background:transparent;color:#fdfcec;font-size:20px;cursor:pointer;margin-inline-start:6px;transition:background .2s,transform .2s}
+.nav button{min-height:38px;border-radius:24px;border:1px solid rgba(253,252,236,.4);background:transparent;color:#fdfcec;font:600 13px "Cairo",sans-serif;padding:4px 12px;cursor:pointer;margin-inline-start:6px;transition:background .2s,transform .2s}
 .nav button:hover{background:var(--btn);border-color:var(--btn);transform:scale(1.08)}
 .row{display:flex;align-items:flex-end;gap:clamp(12px,2vw,22px);overflow-x:auto;padding:46px 16px 0;scroll-snap-type:x proximity;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
@@ -62,7 +61,10 @@ h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwar
 .book:hover::after,.book:focus-visible::after{opacity:1}
 
 /* generated covers */
-.cv{container-type:inline-size;position:absolute;inset:0;display:block;overflow:hidden;color:#fff;border-radius:3px 8px 8px 3px;background:linear-gradient(160deg,var(--c1),color-mix(in srgb,var(--c1) 55%,#000));box-shadow:inset -6px 0 8px -3px rgba(0,0,0,.4),0 14px 18px rgba(0,0,0,.5)}
+.cv{container-type:inline-size;position:absolute;inset:0;display:block;overflow:hidden;color:#fff;border-radius:3px 8px 8px 3px;background:linear-gradient(160deg,var(--teal),#0f3f45);box-shadow:inset -6px 0 8px -3px rgba(0,0,0,.4),0 14px 18px rgba(0,0,0,.5)}
+.cv.has-cover{background:#fff}
+.cv.has-cover::before,.cv.has-cover::after{display:none}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
 .cv::before{content:"";position:absolute;inset:0}
 .cv::after{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3cqw;background:repeating-linear-gradient(180deg,#efe2bf 0 1px,#cdbd94 1px 2px)}
 .p0::before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.13) 0 2cqw,transparent 2cqw 6cqw)}
@@ -108,9 +110,7 @@ footer{position:relative;background:#2a1a0d;overflow:hidden}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .step{position:relative;padding:28px 24px;border-radius:22px;background:color-mix(in srgb,var(--teal) 8%,var(--bg));border:1px solid var(--line)}
 .step:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 18px 30px rgba(0,0,0,.14)}
-.step i{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--btn);color:#fff;font-size:26px;font-style:normal;margin-bottom:14px;transition:transform .6s}
-.step:hover i{transform:rotate(360deg)}.step h3{margin:0 0 4px;color:var(--teal)}.step p{margin:0}
-.step em{position:absolute;top:10px;left:20px;font:500 56px "Reem Kufi",sans-serif;opacity:.12;font-style:normal}
+.step h3{margin:0 0 4px;color:var(--teal)}.step p{margin:0}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
 .step.on:hover{transform:translateY(-8px) rotate(-1deg)}
 .mq{margin-top:90px;overflow:hidden;direction:ltr;display:grid;gap:14px}
@@ -177,9 +177,9 @@ header .header-actions + .hcta{margin-inline-start:0}
 .catalog-count{margin:-8px 0 16px;color:var(--teal);font-weight:600}
 .catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;background:transparent;border-radius:0;padding:0}
 .catalog-grid-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.12)}
-.catalog-grid-cover{display:grid;place-items:center;aspect-ratio:2/3;background:var(--wall);overflow:hidden;text-decoration:none}
-.catalog-grid-cover img{width:100%;height:100%;object-fit:cover}
-.cover-fallback{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:14px;color:#fff;background:linear-gradient(160deg,var(--teal),#0f3f45);font:500 18px "Reem Kufi",sans-serif}
+.catalog-grid-cover{display:grid;place-items:center;aspect-ratio:2/3;background:#fff;overflow:hidden;text-decoration:none}
+.catalog-grid-cover img{width:100%;height:100%;object-fit:contain;object-position:center}
+.cover-fallback{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:14px;color:#fff;background:linear-gradient(160deg,var(--teal),#0f3f45);font:500 18px "Reem Kufi",sans-serif;overflow-wrap:anywhere}
 .catalog-grid-info{padding:14px}
 .catalog-grid-info h3{margin:0 0 6px;font-size:16px;line-height:1.5}.catalog-grid-info h3 a{color:var(--text);text-decoration:none}
 .catalog-grid-info p{margin:0 0 8px;color:var(--teal);font-size:13px}
@@ -191,7 +191,7 @@ header .header-actions + .hcta{margin-inline-start:0}
 @media(max-width:620px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.header-actions .hcta{display:none}.header-actions{margin-inline-start:auto}.catalog-grid-info{padding:9px}.catalog-grid-info h3{font-size:13px}.catalog-grid-info p{font-size:11px}}
 
 /* Catalog, details, reader and offline views extend the reference identity. */
-.hero{direction:ltr}.hero .copy{direction:rtl}
+.hero .copy{direction:rtl}
 .skip-link{position:absolute;top:-60px;right:1rem;z-index:30;background:var(--teal);color:#fff;padding:.6rem 1rem;border-radius:8px}
 .skip-link:focus{top:1rem}
 .catalog-tools{display:flex;gap:.7rem;align-items:end;flex-wrap:wrap;margin-bottom:18px}
@@ -200,8 +200,8 @@ header .header-actions + .hcta{margin-inline-start:0}
 .field label{font-size:.82rem;font-weight:600}
 .field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:.72rem}
 .detail-layout{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:2rem;padding:130px 5% 70px}
-.detail-cover{aspect-ratio:2/3;border-radius:12px;overflow:hidden;box-shadow:0 18px 30px rgba(0,0,0,.28)}
-.detail-cover img{width:100%;height:100%;object-fit:cover}
+.detail-cover{aspect-ratio:2/3;border-radius:12px;overflow:hidden;box-shadow:0 18px 30px rgba(0,0,0,.28);background:#fff}
+.detail-cover img{width:100%;height:100%;object-fit:contain;object-position:center}
 .detail-info h1{font:500 clamp(30px,5vw,48px)/1.25 "Reem Kufi",sans-serif;color:var(--teal)}
 .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
 .info-item{border:1px solid var(--line);border-radius:12px;padding:.8rem}
@@ -214,14 +214,16 @@ header .header-actions + .hcta{margin-inline-start:0}
 .association-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:.72rem}
 .association-panel>#export-catalog{margin-top:.7rem}
 .reader-shell{--pbg:#fbf5e6;--ptx:#2d2118;--pac:#8c1f2b;min-height:100vh;background:var(--pbg);color:var(--ptx);padding:100px 5% 100px}
-.reader-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.reader-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .reader-header h1{font:500 clamp(24px,4vw,38px) "Reem Kufi",sans-serif;color:var(--pac)}
-.reader-controls{display:flex;gap:4px}
-.reader-controls input{width:70px;text-align:center;border-radius:8px;border:1px solid var(--line)}
+.reader-back{color:var(--pac);font-weight:600;text-decoration:none}
+.reader-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.reader-controls .button{padding:7px 12px}
+.reader-controls input{width:64px;text-align:center;border-radius:8px;border:1px solid var(--line);background:#fff;color:#222;padding:7px}
+.page-control{display:flex;align-items:center;gap:5px}
 .reader-status{min-height:26px}
-.pdf-stage{height:calc(100vh - 190px);min-height:520px;border-radius:12px;overflow:hidden;background:#1d2830}
-.pdf-stage iframe,.pdf-stage canvas{width:100%;height:100%;border:0}
-.pdf-stage canvas{object-fit:contain}
+.pdf-stage{height:calc(100vh - 230px);min-height:420px;border-radius:12px;overflow:auto;background:#1d2830;display:grid;place-items:center}
+.pdf-stage canvas{display:block;width:auto;height:auto;max-width:none;max-height:none}
 .offline-banner{margin:120px 5% 30px;padding:1.2rem;border:1px solid var(--line);border-radius:18px;display:flex;justify-content:space-between;gap:1rem}
 .offline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0 5% 70px}
 .storage-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;width:min(240px,40vw)}
@@ -231,5 +233,5 @@ header .header-actions + .hcta{margin-inline-start:0}
 .toast{background:#1d6b73;color:#fff;border-radius:30px;padding:.7rem 1.2rem;box-shadow:0 10px 25px rgba(0,0,0,.25);max-width:calc(100vw - 2rem)}
 .toast.error{background:#9e2a2a}
 @media(max-width:860px){.detail-layout{grid-template-columns:220px 1fr}.offline-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.detail-layout{grid-template-columns:1fr;padding:110px 20px 50px}.detail-cover{width:min(260px,85%);margin:auto}.info-grid{grid-template-columns:1fr}.association-row{align-items:stretch;flex-direction:column}.reader-shell{padding:90px 12px 80px}.reader-header{align-items:flex-start}.reader-header h1{font-size:20px}.pdf-stage{height:calc(100vh - 210px);min-height:430px}.offline-banner{margin:100px 20px 30px}.offline-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 20px 50px}}
+@media(max-width:620px){.detail-layout{grid-template-columns:1fr;padding:110px 20px 50px}.detail-cover{width:min(260px,85%);margin:auto}.info-grid{grid-template-columns:1fr}.reader-shell{padding:90px 12px 80px}.reader-header{align-items:flex-start}.reader-header h1{font-size:20px}.reader-controls{width:100%;justify-content:center}.reader-controls .button{padding:7px 9px;font-size:13px}.pdf-stage{height:calc(100vh - 250px);min-height:360px}.header-actions .button{padding:7px 10px;font-size:12px}}
 

@@ -12,8 +12,9 @@
     "cover": "assets/covers/book-4e357c12260f.webp",
     "addedAt": null,
     "size": 51300233,
-    "fileStatus": "public",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف الأول الجزء الأول.pdf"
   },
   {
     "id": "book-af98b0bc5a3e",
@@ -23,13 +24,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": null,
+    "fileId": "1Fs_oEqJlF5vEqEGmWVxb6KRpZh7uMU7m",
     "format": "pdf",
     "cover": "assets/covers/book-af98b0bc5a3e.webp",
     "addedAt": null,
     "size": 50711555,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف الأول الجزء الثاني.pdf"
   },
   {
     "id": "book-a9a013dfd605",
@@ -39,13 +41,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كراسة تدريبات",
-    "fileId": null,
+    "fileId": "1S10FJiBYj29AshiavLAeqQC2zTxQPoHx",
     "format": "pdf",
     "cover": "assets/covers/book-a9a013dfd605.webp",
     "addedAt": null,
     "size": 8324089,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كراسة التدريبات الصف الأول الجزء الثاني.pdf"
   },
   {
     "id": "book-b44e2215a185",
@@ -55,13 +58,14 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "دليل المعلم",
-    "fileId": null,
+    "fileId": "1Q56YgZzYo7Ilr7TZjU9ov1Jr09CPzOn8",
     "format": "pdf",
     "cover": "assets/covers/book-b44e2215a185.webp",
     "addedAt": null,
     "size": 3890896,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "دليل المعلم للتربية البدنية - الصف الأول.pdf"
   },
   {
     "id": "book-e55051947ae4",
@@ -71,13 +75,14 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "دليل المعلم",
-    "fileId": null,
+    "fileId": "1LPv1FSRJLDtNaTKE3OthULDyt6vOZC3U",
     "format": "pdf",
     "cover": "assets/covers/book-e55051947ae4.webp",
     "addedAt": null,
     "size": 4310235,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "دليل المعلم للتربية الموسيقية - الصف الأول.pdf"
   },
   {
     "id": "book-a95035685ad8",
@@ -87,13 +92,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كراسة تدريبات",
-    "fileId": null,
+    "fileId": "1aYhhBP5yEMn85-pS9JAF5fvIG-ZVVJnJ",
     "format": "pdf",
     "cover": "assets/covers/book-a95035685ad8.webp",
     "addedAt": null,
     "size": 11228513,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "رياضيات كراسة التدريبات الصف الأول الجزء الأول.pdf"
   },
   {
     "id": "book-51e3dee0a146",
@@ -103,13 +109,14 @@
     "subject": "التربية الإسلامية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1t95WGs74wPnPgpFC5d7aU8I7hQYqHElJ",
     "format": "pdf",
     "cover": "assets/covers/book-51e3dee0a146.webp",
     "addedAt": null,
     "size": 18575989,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب التربية الإسلامية الصف الأول.pdf"
   },
   {
     "id": "book-befc26b6e561",
@@ -119,13 +126,14 @@
     "subject": "الحاسوب",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1iwEZfjTHThb4OPyj7csmC5rgFD4OmM_v",
     "format": "pdf",
     "cover": "assets/covers/book-befc26b6e561.webp",
     "addedAt": null,
     "size": 46951331,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب الحاسوب الصف الأول.pdf"
   },
   {
     "id": "book-bd94666f590c",
@@ -135,13 +143,14 @@
     "subject": "اللغة العربية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "14m0_YUw6RdYRlcmG24yudMbTg8x6PzXY",
     "format": "pdf",
     "cover": "assets/covers/book-bd94666f590c.webp",
     "addedAt": null,
     "size": 125541073,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب اللغة العربية الصف الأول.pdf"
   },
   {
     "id": "book-1f7716172e36",
@@ -151,13 +160,14 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1XWz_Q3RwOPuCtd5YGp--zVGz1GOGIsyX",
     "format": "pdf",
     "cover": "assets/covers/book-1f7716172e36.webp",
     "addedAt": null,
     "size": 9078422,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كراسة_التربية_الفنية_المصورة.pdf"
   },
   {
     "id": "book-41ec865c0071",
@@ -183,13 +193,14 @@
     "subject": "الحاسوب",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1SgQrihScfdtRvPymvP8bjRF3QWTsDB1y",
+    "fileId": "18CPTtOwl_kQ1n7pgzjj-KF7qZbivmq1r",
     "format": "pdf",
     "cover": "assets/covers/book-cdb0491ed00e.webp",
     "addedAt": null,
     "size": 21815034,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب الحاسوب الصف التاسع.pdf"
   },
   {
     "id": "book-1b53a8c6b098",
@@ -199,13 +210,14 @@
     "subject": "التربية الإسلامية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1up5BdVZ213B3LuluBGDKNvZEDmeKj7L9",
+    "fileId": "1YJQJGw18y9YUZcgqlIIVSu6xMv9PdKyw",
     "format": "pdf",
     "cover": "assets/covers/book-1b53a8c6b098.webp",
     "addedAt": null,
     "size": 92230907,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "التربية الإسلامية الصف الثالث.pdf"
   },
   {
     "id": "book-a4cae56b8101",
@@ -220,8 +232,9 @@
     "cover": "assets/covers/book-a4cae56b8101.webp",
     "addedAt": null,
     "size": 23240077,
-    "fileStatus": "public",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf"
   },
   {
     "id": "book-e96b6096e981",
@@ -231,13 +244,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": "1lojIMZWus8dA1waNyqCcp2rIxHy7kbI8",
+    "fileId": "1HrWQdWTPoYf1F6elVEL4qtVG7CCLx-Mq",
     "format": "pdf",
     "cover": "assets/covers/book-e96b6096e981.webp",
     "addedAt": null,
     "size": 31927466,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf"
   },
   {
     "id": "book-f60eb74911b2",
@@ -247,13 +261,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كراسة تدريبات",
-    "fileId": "1xodMUJjG3wGhZUs1GYtdYn55ZK6yx9Zn",
+    "fileId": "1Dn0oMist5baEjNuZC8sgO1z3cVN-A7jq",
     "format": "pdf",
     "cover": "assets/covers/book-f60eb74911b2.webp",
     "addedAt": null,
     "size": 20127178,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الثالث.pdf"
   },
   {
     "id": "book-1385a029c7cd",
@@ -263,13 +278,14 @@
     "subject": "العلوم",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": "18BDOEcdERg-5ite6j2Xh3o3K2IxeOVSy",
+    "fileId": "1lAsYa_t3hUUwaqlj3AidJn7M-9SuVhEA",
     "format": "pdf",
     "cover": "assets/covers/book-1385a029c7cd.webp",
     "addedAt": null,
     "size": 82452843,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كتاب التلميذ الجزء الثاني.pdf"
   },
   {
     "id": "book-6bf636f5a449",
@@ -279,13 +295,14 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "كتاب الطالب",
-    "fileId": "1aqRFchgF07_2oA29oha9Hq589LkzFw7c",
+    "fileId": "1VDu_blCNCJOCFigynFzBRWSTQonVQljl",
     "format": "pdf",
     "cover": "assets/covers/book-6bf636f5a449.webp",
     "addedAt": null,
     "size": 28619259,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كتاب التلميذ الفصل الأول الصف الثالث.pdf"
   },
   {
     "id": "book-a10e189a0721",
@@ -295,13 +312,14 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "دليل المعلم",
-    "fileId": "1kh204NVnDiNeUSgbbqEVyBjQDgUpI4eS",
+    "fileId": "1OoHc7dMmuNtNNG1UihXIeLK_3k7DMecL",
     "format": "pdf",
     "cover": "assets/covers/book-a10e189a0721.webp",
     "addedAt": null,
     "size": 2359294,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "دليل المعلم للتربية البدنية - الصف الثالث.pdf"
   },
   {
     "id": "book-b6991e980983",
@@ -311,13 +329,14 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "دليل المعلم",
-    "fileId": "1FplpKNvE2c7k222Rm1h17mhrg0IED2Ur",
+    "fileId": "1HcjTFsM53RmHejtX2iHoar7KR32geQEh",
     "format": "pdf",
     "cover": "assets/covers/book-b6991e980983.webp",
     "addedAt": null,
     "size": 13297428,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "دليل المعلم للتربية الفنية الصف الثالث.pdf"
   },
   {
     "id": "book-1b8ff1a8772d",
@@ -327,13 +346,14 @@
     "subject": "الحاسوب",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1Gj1F_3xaJjYAFymajHRQ1YOSbk6Qeqkl",
+    "fileId": "1LWVmnDawM6yiDb07SYWPbeKg_A1s31JW",
     "format": "pdf",
     "cover": "assets/covers/book-1b8ff1a8772d.webp",
     "addedAt": null,
     "size": 58402344,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب الحاسوب الصف الثالث.pdf"
   },
   {
     "id": "book-1114826e9026",
@@ -343,13 +363,14 @@
     "subject": "اللغة العربية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1pXRMWvRkmCxm-YQXohs4z5AYl-dEAUpW",
+    "fileId": "1YbqEOVzxHEy4WbCT-666O2A_bHl8gNs0",
     "format": "pdf",
     "cover": "assets/covers/book-1114826e9026.webp",
     "addedAt": null,
     "size": 81046342,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب اللغة العربية الصف الثالث.pdf"
   },
   {
     "id": "book-9506ba638d87",
@@ -359,13 +380,14 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1yyTTruJRFBvqpeplINpRDRJzrNxsPBe2",
+    "fileId": "1j479ev4QVjB0Psq7G8j6qmH6XaEf3RWV",
     "format": "pdf",
     "cover": "assets/covers/book-9506ba638d87.webp",
     "addedAt": null,
     "size": 9078422,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كراسة_التربية_الفنية_المصورة.pdf"
   },
   {
     "id": "book-0afdb4e37a09",
@@ -375,13 +397,14 @@
     "subject": "التربية الإسلامية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1bMfrOuBrYP1-3ObeK2BUSixWCNsbafZN",
+    "fileId": "1UBt01AuZp8gHzrufQLitdgk7OLfPhoAC",
     "format": "pdf",
     "cover": "assets/covers/book-0afdb4e37a09.webp",
     "addedAt": null,
     "size": 34504946,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "التربية الاسلامية للصف الثامن.pdf"
   },
   {
     "id": "book-c656ab37d672",
@@ -391,13 +414,14 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "كتاب الطالب",
-    "fileId": "1q-uI_v7Dqt2nKxYanTDDilpF5SB7pgfI",
+    "fileId": "1_L5tyW178uMSYBeX9L4E9q2RQTAP7Tt2",
     "format": "pdf",
     "cover": "assets/covers/book-c656ab37d672.webp",
     "addedAt": null,
     "size": 71152188,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "علوم كتاب التلميذ الفصل الأول الصف الثامن.pdf"
   },
   {
     "id": "book-24f059801ba0",
@@ -407,13 +431,14 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "كتاب الطالب",
-    "fileId": "1xuEJW3f9NQXjBW4SIxJOtpwDj6A-y_1k",
+    "fileId": "1gh9YF4_CyncOytXFd9iiA1btKuxwJt-n",
     "format": "pdf",
     "cover": "assets/covers/book-24f059801ba0.webp",
     "addedAt": null,
     "size": 76264287,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "علوم كتاب التلميذ الفصل الثاني الصف الثامن.pdf"
   },
   {
     "id": "book-dc4c809a607f",
@@ -423,13 +448,14 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "كراسة أنشطة",
-    "fileId": "1EIiPqMVIcbglW_RpqMy5721pWlHbVMN3",
+    "fileId": "1SrSX-8OY6wkaN6K5Kxc3rb8WYQuUk_TQ",
     "format": "pdf",
     "cover": "assets/covers/book-dc4c809a607f.webp",
     "addedAt": null,
     "size": 4415003,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "علوم كراسة النشاط الفصل الأول الصف الثامن.pdf"
   },
   {
     "id": "book-bc297e3eca5d",
@@ -455,13 +481,14 @@
     "subject": "التربية الإسلامية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1y93XKP9JKxyx7_bGLHnbDu0sn8valT6C",
+    "fileId": "1DNYO_dAUx_sUgNrZDkkwfQnA4GlLJ0Th",
     "format": "pdf",
     "cover": "assets/covers/book-1a76195ed2ff.webp",
     "addedAt": null,
     "size": 38618218,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "التربية الإسلامية الصف الثاني.pdf"
   },
   {
     "id": "book-84ee52219dc4",
@@ -471,13 +498,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": "1l8aYumir--7BvpCNzhXKv3dIna09CGxK",
+    "fileId": "1I6Pa0yZBtEPPibO9CdrKsxlsVulZfJyw",
     "format": "pdf",
     "cover": "assets/covers/book-84ee52219dc4.webp",
     "addedAt": null,
     "size": 42827870,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf"
   },
   {
     "id": "book-882889273977",
@@ -487,13 +515,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": "1Nlx44VYi3ytRzXxPgQsgFwdHCl_D2W8E",
+    "fileId": "1Xmfo1Z18nHVhUvJfIwJFRzyDqCeT2TN-",
     "format": "pdf",
     "cover": "assets/covers/book-882889273977.webp",
     "addedAt": null,
     "size": 75654672,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf"
   },
   {
     "id": "book-74ff513bff10",
@@ -503,13 +532,14 @@
     "subject": "اللغة العربية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1T33Idl8lwBFLSuoSCrCNdXLCaUCf2JII",
+    "fileId": "1bY6Xtys_eSAsCOftg8o6kz_4_JY-6GaG",
     "format": "pdf",
     "cover": "assets/covers/book-74ff513bff10.webp",
     "addedAt": null,
     "size": 75427355,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "اللغة العربية الصف الثاني.pdf"
   },
   {
     "id": "book-f5b83bc03fcc",
@@ -535,13 +565,14 @@
     "subject": "الحاسوب",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "14bPwCeKdmqdJP1-X6YbIcF-cJvishyiu",
+    "fileId": "1LDAJ6c75XiNByBsK_xiM7_s6T96FO60Z",
     "format": "pdf",
     "cover": "assets/covers/book-dd8ef0d4b74e.webp",
     "addedAt": null,
     "size": 46610019,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب الحاسوب الصف الثاني.pdf"
   },
   {
     "id": "book-b639df3fe33d",
@@ -551,13 +582,14 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "17r-U1q95z8y7N068BfAgjyA9r6gwhNTE",
+    "fileId": "1wNWlYDD0ghMkwXlfMEhENvSqzvnXDxWW",
     "format": "pdf",
     "cover": "assets/covers/book-b639df3fe33d.webp",
     "addedAt": null,
     "size": 9078422,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كراسة_التربية_الفنية_المصورة.pdf"
   },
   {
     "id": "book-3981f75796de",
@@ -567,13 +599,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": null,
+    "fileId": "1MjmltiCNzkoD_ALMcoaQNsNLdmnzencB",
     "format": "pdf",
     "cover": "assets/covers/book-3981f75796de.webp",
     "addedAt": null,
     "size": 84930586,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف الخامس.pdf"
   },
   {
     "id": "book-d4e763b2058f",
@@ -583,13 +616,14 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "كتاب الطالب",
-    "fileId": null,
+    "fileId": "1TvkzPZOOl2LxjZ7LWZHYyoxbEEMKHtUx",
     "format": "pdf",
     "cover": "assets/covers/book-d4e763b2058f.webp",
     "addedAt": null,
     "size": 70204621,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كتاب التلميذ الفصل الأول الصف الخامس.pdf"
   },
   {
     "id": "book-0100f3685fc3",
@@ -599,13 +633,14 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "كتاب الطالب",
-    "fileId": null,
+    "fileId": "1FNCDT3XCJ1To1iRh8bgNoZe69OvAvl5z",
     "format": "pdf",
     "cover": "assets/covers/book-0100f3685fc3.webp",
     "addedAt": null,
     "size": 68860666,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كتاب التلميذ الفصل الثاني الصف الخامس.pdf"
   },
   {
     "id": "book-1bdd802391eb",
@@ -615,13 +650,14 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1yLgRpOYkAwTKhWnQw7iSiv2AQJFVA7LE",
     "format": "pdf",
     "cover": "assets/covers/book-1bdd802391eb.webp",
     "addedAt": null,
     "size": 45160291,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "إجتماعيات الصف الرابع.pdf"
   },
   {
     "id": "book-ff721385c878",
@@ -631,13 +667,14 @@
     "subject": "التربية الإسلامية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1P9oOrPQ6kTiobjEsnuAUa9cJK9_Xb2Qo",
     "format": "pdf",
     "cover": "assets/covers/book-ff721385c878.webp",
     "addedAt": null,
     "size": 63602515,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "التربية الإسلامية الصف الرابع.pdf"
   },
   {
     "id": "book-fa153d047984",
@@ -647,13 +684,14 @@
     "subject": "الرياضيات",
     "term": "الفصل الأول",
     "type": "كتاب الطالب",
-    "fileId": null,
+    "fileId": "1dX2wB1HgUEZyDojIAjl9wK4qaLNoApMk",
     "format": "pdf",
     "cover": "assets/covers/book-fa153d047984.webp",
     "addedAt": null,
     "size": 37715032,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الأول.pdf"
   },
   {
     "id": "book-d11860d901b8",
@@ -663,13 +701,14 @@
     "subject": "الرياضيات",
     "term": "الفصل الثاني",
     "type": "كتاب الطالب",
-    "fileId": null,
+    "fileId": "1vsxxqoqP4CqY5KP0fltJU72eOIfJ9Xel",
     "format": "pdf",
     "cover": "assets/covers/book-d11860d901b8.webp",
     "addedAt": null,
     "size": 24751977,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الثاني.pdf"
   },
   {
     "id": "book-daf4633a68b5",
@@ -679,13 +718,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كراسة تدريبات",
-    "fileId": null,
+    "fileId": "1KadHDqhutwgU51_6jsLfbNn2D9_SjYlf",
     "format": "pdf",
     "cover": "assets/covers/book-daf4633a68b5.webp",
     "addedAt": null,
     "size": 7120924,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كراسة التدريبات الجزء الأول - الصف الرابع.pdf"
   },
   {
     "id": "book-e141a3371d95",
@@ -695,13 +735,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كراسة تدريبات",
-    "fileId": null,
+    "fileId": "1MHI8USI387ikG2HM-bcmpL_x_xGU_qEe",
     "format": "pdf",
     "cover": "assets/covers/book-e141a3371d95.webp",
     "addedAt": null,
     "size": 4756419,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الرابع.pdf"
   },
   {
     "id": "book-8156f1ac5cb3",
@@ -711,13 +752,14 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1o_mA5YNHO_VbOAc_ftmaJwk8qXmBrkPf",
     "format": "pdf",
     "cover": "assets/covers/book-8156f1ac5cb3.webp",
     "addedAt": null,
     "size": 80517692,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم الفصل الدراسي الأول - الصف الرابع.pdf"
   },
   {
     "id": "book-2c4209e229e8",
@@ -727,13 +769,14 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "كتاب الطالب",
-    "fileId": null,
+    "fileId": "15Qb4UQlbaRkatKkw1XS6NONc1pdog6sd",
     "format": "pdf",
     "cover": "assets/covers/book-2c4209e229e8.webp",
     "addedAt": null,
     "size": 62795833,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كتاب التلميذ الفصل الثاني.pdf"
   },
   {
     "id": "book-74dbd4e5dd84",
@@ -743,13 +786,14 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "كراسة أنشطة",
-    "fileId": null,
+    "fileId": "1Kfbz4OQpXWPqrFGP_VTYulhcbFKJu37j",
     "format": "pdf",
     "cover": "assets/covers/book-74dbd4e5dd84.webp",
     "addedAt": null,
     "size": 3091453,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كراسة الأنشطة الفصل الأول - الصف الرابع.pdf"
   },
   {
     "id": "book-6faca6590f6e",
@@ -759,13 +803,14 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "كراسة أنشطة",
-    "fileId": null,
+    "fileId": "1TM6s86vK0b_eRlGBAdzhXafQYSbNQqf3",
     "format": "pdf",
     "cover": "assets/covers/book-6faca6590f6e.webp",
     "addedAt": null,
     "size": 2236625,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع.pdf"
   },
   {
     "id": "book-40902ee8128a",
@@ -775,13 +820,14 @@
     "subject": "اللغة العربية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1fDf6VVD-25t2LReUQ1FMYRhuMs1LEGlJ",
     "format": "pdf",
     "cover": "assets/covers/book-40902ee8128a.webp",
     "addedAt": null,
     "size": 75817411,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "اللغة العربية الصف الرابع.pdf"
   },
   {
     "id": "book-526e6f672d64",
@@ -791,13 +837,14 @@
     "subject": "الحاسوب",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1YXHOao4zsvjYZtoKAlo-7tivAoWLaWRJ",
     "format": "pdf",
     "cover": "assets/covers/book-526e6f672d64.webp",
     "addedAt": null,
     "size": 48985789,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب الحاسوب الصف الرابع.pdf"
   },
   {
     "id": "book-cee0ac43fdab",
@@ -807,13 +854,14 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "كتاب الطالب",
-    "fileId": "1loDEDjnWRH3gWTB8gsD4Uegg7yePDo0G",
+    "fileId": "1vlHi9yAwTCVjLZ76VcX_riUMocSQETER",
     "format": "pdf",
     "cover": "assets/covers/book-cee0ac43fdab.webp",
     "addedAt": null,
     "size": 78795411,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كتاب التلميذ الفصل الأول.pdf"
   },
   {
     "id": "book-2226f7fb024f",
@@ -823,13 +871,14 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "كتاب الطالب",
-    "fileId": null,
+    "fileId": "1SLbkjGt4P37l31-foR9dtOLtS3WpvnpA",
     "format": "pdf",
     "cover": "assets/covers/book-2226f7fb024f.webp",
     "addedAt": null,
     "size": 98991701,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كتاب التلميذ الفصل الثاني.pdf"
   },
   {
     "id": "book-6170ef28ce87",
@@ -839,13 +888,14 @@
     "subject": "اللغة العربية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1jK3zYGeJs_nGvBFaLw54cAh3bsK8UU5l",
     "format": "pdf",
     "cover": "assets/covers/book-6170ef28ce87.webp",
     "addedAt": null,
     "size": 91769216,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "اللغة العربية الصف السابع.pdf"
   },
   {
     "id": "book-cadbdc9ac6ec",
@@ -855,13 +905,14 @@
     "subject": "التربية الوطنية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1YBdzVllGq4Ct6yxWNzmsaxDz4ZB6sbTk",
     "format": "pdf",
     "cover": "assets/covers/book-cadbdc9ac6ec.webp",
     "addedAt": null,
     "size": 100538929,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب التربية الوطنية الصف السابع.pdf"
   },
   {
     "id": "book-bda31061970a",
@@ -871,13 +922,14 @@
     "subject": "الحاسوب",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1yqSsb_zBwtgalhjf4v_RIDIzlTh9kQVI",
     "format": "pdf",
     "cover": "assets/covers/book-bda31061970a.webp",
     "addedAt": null,
     "size": 58205978,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب الحاسوب الصف السابع.pdf"
   },
   {
     "id": "book-cb7311c6b777",
@@ -887,13 +939,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1_BW-b7h5XNfuML_5DmGv-su1tfjLgsxE",
     "format": "pdf",
     "cover": "assets/covers/book-cb7311c6b777.webp",
     "addedAt": null,
     "size": 102992364,
-    "fileStatus": "unavailable",
-    "fileSource": null
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب الرياضيات الصف السابع.pdf"
   },
   {
     "id": "book-7883466234ff",
@@ -903,13 +956,14 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "كتاب الطالب",
-    "fileId": "1pKZlbigLnstWgYiJR8C76PqbJ9-G5apK",
+    "fileId": "1YC_tgJO6bsWZmY1M4u2Xxjwg3FzHSoWK",
     "format": "pdf",
     "cover": "assets/covers/book-7883466234ff.webp",
     "addedAt": null,
     "size": 45235388,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "الرياضيات كتاب التلميذ الصف السادس.pdf"
   },
   {
     "id": "book-712346cff495",
@@ -919,13 +973,14 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "كتاب الطالب",
-    "fileId": "1uVSgMUEIrtRCrW2MWU6gckUzOV1_zVrJ",
+    "fileId": "1wLnlAgArwh2bLGYTSJCB2L2JBPOk77wR",
     "format": "pdf",
     "cover": "assets/covers/book-712346cff495.webp",
     "addedAt": null,
     "size": 60942120,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "العلوم كتاب التلميذ الفصل الأول الصف السادس.pdf"
   },
   {
     "id": "book-724b2b5160e6",
@@ -935,13 +990,14 @@
     "subject": "التربية الفنية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1ndjFIqaYgZZcxBEQYhECIjLDLyGThZNW",
+    "fileId": "1i9bjG9uqFOGT_gUvuwvdsJSiLT2mw4v5",
     "format": "pdf",
     "cover": "assets/covers/book-724b2b5160e6.webp",
     "addedAt": null,
     "size": 5267774,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب التربية الفنية  الصف السادس.pdf"
   },
   {
     "id": "book-1bf98a4ebae3",
@@ -951,13 +1007,14 @@
     "subject": "الحاسوب",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": "1VGJlnZce5BdYn7fbsN-jBbBce2LUv7x5",
+    "fileId": "1YIUvnz8r7vOZVDUq3xGv5WOiDxkiykhl",
     "format": "pdf",
     "cover": "assets/covers/book-1bf98a4ebae3.webp",
     "addedAt": null,
     "size": 54023874,
-    "fileStatus": "requires-login",
-    "fileSource": "drive"
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
+    "sourceName": "كتاب الحاسوب الصف السادس.pdf"
   },
   {
     "id": "book-4b8c78ea4358",
@@ -1079,15 +1136,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1zOe_YJImF0iiSb98PiJR0Tej2ofVQhYh",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الأول",
-    "driveFilename": "دليل المعلم للتربية الفنية - الصف الأول.pdf"
+    "driveFilename": "دليل المعلم للتربية الفنية - الصف الأول.pdf",
+    "sourceName": "دليل المعلم للتربية الفنية - الصف الأول.pdf"
   },
   {
     "id": "book-folder-1a5b3b42f139",
@@ -1097,15 +1155,16 @@
     "subject": "القرآن الكريم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1RIeyXNt5GZJAzL7OdjKZMTSJI_b-y5w2",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الأول",
-    "driveFilename": "كتاب-القران-الكريم-الصف-الاول-الابتدائي-ليبيا-2027-pdf.pdf"
+    "driveFilename": "كتاب-القران-الكريم-الصف-الاول-الابتدائي-ليبيا-2027-pdf.pdf",
+    "sourceName": "كتاب-القران-الكريم-الصف-الاول-الابتدائي-ليبيا-2027-pdf.pdf"
   },
   {
     "id": "book-folder-594f86f3e4ff",
@@ -1115,15 +1174,16 @@
     "subject": "اللغة الإنجليزية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1GrUZF7P6mGHq6juTne93u1fo6pJFIpTl",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الأول",
-    "driveFilename": "G1 Primary 1 English for Libya Activity Book.pdf"
+    "driveFilename": "G1 Primary 1 English for Libya Activity Book.pdf",
+    "sourceName": "G1 Primary 1 English for Libya Activity Book.pdf"
   },
   {
     "id": "book-folder-22e6e72ccafa",
@@ -1133,15 +1193,16 @@
     "subject": "اللغة الإنجليزية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1WUCT9yYPFQL_UNwJjZ8SC76j-csu976D",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الأول",
-    "driveFilename": "G1 Primary 1 English for Libya Pupils Book.pdf"
+    "driveFilename": "G1 Primary 1 English for Libya Pupils Book.pdf",
+    "sourceName": "G1 Primary 1 English for Libya Pupils Book.pdf"
   },
   {
     "id": "book-folder-41f326e234e4",
@@ -1151,15 +1212,16 @@
     "subject": "القرآن الكريم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "19yrrkEnqEBew2psvr6lOWQ9Leifu_nca",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثاني",
-    "driveFilename": "كتاب-القران-الكريم-الثاني-الابتدائي.pdf"
+    "driveFilename": "كتاب-القران-الكريم-الثاني-الابتدائي.pdf",
+    "sourceName": "كتاب-القران-الكريم-الثاني-الابتدائي.pdf"
   },
   {
     "id": "book-folder-9352c46d9610",
@@ -1169,15 +1231,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1GwKgQ0oJKFaSvd_-iBy0LsDtrFMtXrHg",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثاني",
-    "driveFilename": "G2 Primary 2 AB.pdf"
+    "driveFilename": "G2 Primary 2 AB.pdf",
+    "sourceName": "G2 Primary 2 AB.pdf"
   },
   {
     "id": "book-folder-52e5b9f2ce83",
@@ -1187,15 +1250,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1O-TuAygZOeSezPGnwrTUCl8kLWUdXHkE",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثاني",
-    "driveFilename": "G2 Primary 2 PB.pdf"
+    "driveFilename": "G2 Primary 2 PB.pdf",
+    "sourceName": "G2 Primary 2 PB.pdf"
   },
   {
     "id": "book-folder-b360026ab91b",
@@ -1205,15 +1269,16 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1BYdb48MnYYSG2ortdEZOpeoydmyO1VV6",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثالث",
-    "driveFilename": "03_الرياضيات_كراسة_التدريبات_الجزء_الأول.pdf"
+    "driveFilename": "03_الرياضيات_كراسة_التدريبات_الجزء_الأول.pdf",
+    "sourceName": "03_الرياضيات_كراسة_التدريبات_الجزء_الأول.pdf"
   },
   {
     "id": "book-folder-ce188c4d48a5",
@@ -1223,15 +1288,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1aSoMD58jn1i_RGQIYaVpSVViwblvVVBI",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثالث",
-    "driveFilename": "03_دليل_المعلم_للتربية_الموسيقية.pdf"
+    "driveFilename": "03_دليل_المعلم_للتربية_الموسيقية.pdf",
+    "sourceName": "03_دليل_المعلم_للتربية_الموسيقية.pdf"
   },
   {
     "id": "book-folder-8e5253e43b5d",
@@ -1241,15 +1307,16 @@
     "subject": "القرآن الكريم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1F4OWCsVBg7hQ-YkGO77dTr6OAJas00v2",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثالث",
-    "driveFilename": "كتاب-القران-الكريم-الثالث-الابتدائي.pdf"
+    "driveFilename": "كتاب-القران-الكريم-الثالث-الابتدائي.pdf",
+    "sourceName": "كتاب-القران-الكريم-الثالث-الابتدائي.pdf"
   },
   {
     "id": "book-folder-0162c7ea8187",
@@ -1259,15 +1326,16 @@
     "subject": "الخط العربي",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1mfgmGFAUD9oHUhhGFtByQLXVAe7ZAw-W",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثالث",
-    "driveFilename": "كراسة الخط العربي - الصف الثالث.pdf"
+    "driveFilename": "كراسة الخط العربي - الصف الثالث.pdf",
+    "sourceName": "كراسة الخط العربي - الصف الثالث.pdf"
   },
   {
     "id": "book-folder-97387a500a52",
@@ -1277,15 +1345,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "14tVl8BFFDWbKHch4thuoff2lHL46ssZh",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثالث",
-    "driveFilename": "G3 Primary 3 AB.pdf"
+    "driveFilename": "G3 Primary 3 AB.pdf",
+    "sourceName": "G3 Primary 3 AB.pdf"
   },
   {
     "id": "book-folder-901433e133ae",
@@ -1295,15 +1364,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1RHidCNLsKIaC35mbgjZ3i_lIILsnoxD5",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثالث",
-    "driveFilename": "G3 Primary 3 PB.pdf"
+    "driveFilename": "G3 Primary 3 PB.pdf",
+    "sourceName": "G3 Primary 3 PB.pdf"
   },
   {
     "id": "book-folder-38d9722c5a11",
@@ -1313,15 +1383,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1vVMAipScWYD-Ljg3LuFDiSRO5Z5LQzn1",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الرابع",
-    "driveFilename": "04_التربية_الوطنية.pdf"
+    "driveFilename": "04_التربية_الوطنية.pdf",
+    "sourceName": "04_التربية_الوطنية.pdf"
   },
   {
     "id": "book-folder-74140abffbff",
@@ -1331,15 +1402,16 @@
     "subject": "القرآن الكريم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1shigmbk6-3WJwzr5Lbg62LHwei6XQtbe",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الرابع",
-    "driveFilename": "كتاب-القران-الكريم-الصف-الرابع.pdf"
+    "driveFilename": "كتاب-القران-الكريم-الصف-الرابع.pdf",
+    "sourceName": "كتاب-القران-الكريم-الصف-الرابع.pdf"
   },
   {
     "id": "book-folder-37bc1b90bb2b",
@@ -1349,15 +1421,16 @@
     "subject": "اللغة الإنجليزية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "10HGy4RyiyMhlZO-RJPcY939J7fOkHZ8M",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الرابع",
-    "driveFilename": "English for Libya_ Primary 4 Activity Book.pdf"
+    "driveFilename": "English for Libya_ Primary 4 Activity Book.pdf",
+    "sourceName": "English for Libya_ Primary 4 Activity Book.pdf"
   },
   {
     "id": "book-folder-06c196a847dd",
@@ -1367,15 +1440,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1PANa1RfBjTuVHAtrZgaqccoCMf_z49KB",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الرابع",
-    "driveFilename": "G4 Primary 4 PB.pdf"
+    "driveFilename": "G4 Primary 4 PB.pdf",
+    "sourceName": "G4 Primary 4 PB.pdf"
   },
   {
     "id": "book-folder-ae1a112eb779",
@@ -1385,15 +1459,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1je_xDpE-CY5sJYBu4q2zsVA-YH_XZpVK",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "05_التربية_الوطنية.pdf"
+    "driveFilename": "05_التربية_الوطنية.pdf",
+    "sourceName": "05_التربية_الوطنية.pdf"
   },
   {
     "id": "book-folder-ac94c06ad407",
@@ -1403,15 +1478,16 @@
     "subject": "العلوم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1GQvPbIIFJoQELOGrX4GY9l1U71ZQyRsw",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "05_العلوم_كراسة_الأنشطة_الفصل_الأول.pdf"
+    "driveFilename": "05_العلوم_كراسة_الأنشطة_الفصل_الأول.pdf",
+    "sourceName": "05_العلوم_كراسة_الأنشطة_الفصل_الأول.pdf"
   },
   {
     "id": "book-folder-5decd998db00",
@@ -1421,15 +1497,16 @@
     "subject": "العلوم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1wqsGmQww1rq2Fw9oN705KaSmBumsC8dQ",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "05_العلوم_كراسة_الأنشطة_الفصل_الثاني.pdf"
+    "driveFilename": "05_العلوم_كراسة_الأنشطة_الفصل_الثاني.pdf",
+    "sourceName": "05_العلوم_كراسة_الأنشطة_الفصل_الثاني.pdf"
   },
   {
     "id": "book-folder-1b6242118301",
@@ -1439,15 +1516,16 @@
     "subject": "الخط العربي",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1VxdrUf6u9xZcKP9dN76_HkNSpEXHoWsJ",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "05_كراسة_الخط_العربي.pdf"
+    "driveFilename": "05_كراسة_الخط_العربي.pdf",
+    "sourceName": "05_كراسة_الخط_العربي.pdf"
   },
   {
     "id": "book-folder-b1292c687771",
@@ -1457,15 +1535,16 @@
     "subject": "اللغة الإنجليزية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1kK1TzPOYoUd5_quyhQQ7rec8xReAUNQ2",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "05_English_for_Libya_Activity_Book.pdf"
+    "driveFilename": "05_English_for_Libya_Activity_Book.pdf",
+    "sourceName": "05_English_for_Libya_Activity_Book.pdf"
   },
   {
     "id": "book-folder-334d800cb699",
@@ -1475,15 +1554,16 @@
     "subject": "الاجتماعيات",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1-eiOQRz3tyRx2L8P1rwTlOZLDO2QBU-A",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "الاجتماعيات الصف الخامس.pdf"
+    "driveFilename": "الاجتماعيات الصف الخامس.pdf",
+    "sourceName": "الاجتماعيات الصف الخامس.pdf"
   },
   {
     "id": "book-folder-b3bddf0b2167",
@@ -1493,15 +1573,16 @@
     "subject": "التربية الإسلامية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1GOMLb7Xecg4r95iso2iQSJg6KYliWlZy",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "التربية الإسلامية الصف الخامس.pdf"
+    "driveFilename": "التربية الإسلامية الصف الخامس.pdf",
+    "sourceName": "التربية الإسلامية الصف الخامس.pdf"
   },
   {
     "id": "book-folder-9d81e18fd0cb",
@@ -1511,15 +1592,16 @@
     "subject": "الحاسوب",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1xmLRJwEKXP76JsdPheOB2cOkFUIlYyKA",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "كتاب الحاسوب الصف الخامس.pdf"
+    "driveFilename": "كتاب الحاسوب الصف الخامس.pdf",
+    "sourceName": "كتاب الحاسوب الصف الخامس.pdf"
   },
   {
     "id": "book-folder-9ffe9aecb414",
@@ -1529,15 +1611,16 @@
     "subject": "اللغة العربية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "17gvJSwafaa1oopGhsBrCDZCrlcymduR9",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "كتاب اللغة العربية للصف الخامس.pdf"
+    "driveFilename": "كتاب اللغة العربية للصف الخامس.pdf",
+    "sourceName": "كتاب اللغة العربية للصف الخامس.pdf"
   },
   {
     "id": "book-folder-964af86632ea",
@@ -1547,15 +1630,16 @@
     "subject": "القرآن الكريم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1LZpZrsXDOdE3QVm3-P4pGOzYT9zaPEWZ",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "كتاب-القران-الكريم-الصف-الخامس.pdf"
+    "driveFilename": "كتاب-القران-الكريم-الصف-الخامس.pdf",
+    "sourceName": "كتاب-القران-الكريم-الصف-الخامس.pdf"
   },
   {
     "id": "book-folder-30f57ccae013",
@@ -1565,15 +1649,16 @@
     "subject": "اللغة الإنجليزية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1gMUhRMCmz2UQ5_1X10GKIPmgGHHaEDtZ",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الخامس",
-    "driveFilename": "English for Libya_ Primary 5 Pupil’s Book.pdf"
+    "driveFilename": "English for Libya_ Primary 5 Pupil’s Book.pdf",
+    "sourceName": "English for Libya_ Primary 5 Pupil’s Book.pdf"
   },
   {
     "id": "book-folder-cfcf83a912d3",
@@ -1583,15 +1668,16 @@
     "subject": "الخط العربي",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "17E4P6aJ4PBw5dB2kyEmtqQ-haAJ11hKn",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السادس",
-    "driveFilename": "06_كراسة_الخط_العربي.pdf"
+    "driveFilename": "06_كراسة_الخط_العربي.pdf",
+    "sourceName": "06_كراسة_الخط_العربي.pdf"
   },
   {
     "id": "book-folder-a8d75edf1113",
@@ -1601,15 +1687,16 @@
     "subject": "التربية الإسلامية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1pFgMtYBvnBvjwxr234lvblsgilN1W1zW",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السادس",
-    "driveFilename": "التربية الإسلامية الصف السادس.pdf"
+    "driveFilename": "التربية الإسلامية الصف السادس.pdf",
+    "sourceName": "التربية الإسلامية الصف السادس.pdf"
   },
   {
     "id": "book-folder-e34b8269302e",
@@ -1619,15 +1706,16 @@
     "subject": "التربية الوطنية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1Zj8dEvW9tBSFqz64aPRmiSiZ0aaOmoRL",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السادس",
-    "driveFilename": "التربية الوطنية - الصف السادس.pdf"
+    "driveFilename": "التربية الوطنية - الصف السادس.pdf",
+    "sourceName": "التربية الوطنية - الصف السادس.pdf"
   },
   {
     "id": "book-folder-1b877bb77dc2",
@@ -1637,15 +1725,16 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1tO-Rt5U7KRDqjr-SsmUx9kVMZZCPLade",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السادس",
-    "driveFilename": "العلوم الصف السادس كراسة النشاط الفصل الأول.pdf"
+    "driveFilename": "العلوم الصف السادس كراسة النشاط الفصل الأول.pdf",
+    "sourceName": "العلوم الصف السادس كراسة النشاط الفصل الأول.pdf"
   },
   {
     "id": "book-folder-a35c49396784",
@@ -1655,15 +1744,16 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1x85NDx2VYT0tjvvbY16oWRxBTH_z3QDM",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السادس",
-    "driveFilename": "العلوم الصف السادس كراسة النشاط الفصل الثاني.pdf"
+    "driveFilename": "العلوم الصف السادس كراسة النشاط الفصل الثاني.pdf",
+    "sourceName": "العلوم الصف السادس كراسة النشاط الفصل الثاني.pdf"
   },
   {
     "id": "book-folder-b36aaf31f4e7",
@@ -1673,15 +1763,16 @@
     "subject": "الاجتماعيات",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1ts355Uga4xqit0Uf3hQyH3jgI2ZhQyx4",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السادس",
-    "driveFilename": "كتاب الاجتماعيات الصف السادس.pdf"
+    "driveFilename": "كتاب الاجتماعيات الصف السادس.pdf",
+    "sourceName": "كتاب الاجتماعيات الصف السادس.pdf"
   },
   {
     "id": "book-folder-a18bf13e3ef8",
@@ -1691,15 +1782,16 @@
     "subject": "العلوم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1t4FLjthhxE_j-rVb5Bbdcc8KYQ_a1ee4",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السادس",
-    "driveFilename": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس.pdf"
+    "driveFilename": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس.pdf",
+    "sourceName": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس.pdf"
   },
   {
     "id": "book-folder-b9f4ddcc6087",
@@ -1709,15 +1801,16 @@
     "subject": "القرآن الكريم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1kwcEm586E35EsaDmIxVfIcaJZRAfc0st",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السادس",
-    "driveFilename": "كتاب-القران-الكريم-الصف-السادس.pdf"
+    "driveFilename": "كتاب-القران-الكريم-الصف-السادس.pdf",
+    "sourceName": "كتاب-القران-الكريم-الصف-السادس.pdf"
   },
   {
     "id": "book-folder-17274a547e97",
@@ -1727,15 +1820,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1qB0PB-RIm57mvGguR3vB4WAeNWyTwVWD",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السادس",
-    "driveFilename": "G6 Primary 6 PB.pdf"
+    "driveFilename": "G6 Primary 6 PB.pdf",
+    "sourceName": "G6 Primary 6 PB.pdf"
   },
   {
     "id": "book-folder-f0651254ac5b",
@@ -1745,15 +1839,16 @@
     "subject": "الخط العربي",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1ClEhrh1DfYh3YnXR3GPD22PMPeHpOHSM",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السابع",
-    "driveFilename": "07_كراسة_الخط_العربي.pdf"
+    "driveFilename": "07_كراسة_الخط_العربي.pdf",
+    "sourceName": "07_كراسة_الخط_العربي.pdf"
   },
   {
     "id": "book-folder-7aef74412533",
@@ -1763,15 +1858,16 @@
     "subject": "التربية الإسلامية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "10QSvbmCY4k7hXvfoHnsrdjw8nD1k5h2X",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السابع",
-    "driveFilename": "التربية الاسلامية للصف السابع.pdf"
+    "driveFilename": "التربية الاسلامية للصف السابع.pdf",
+    "sourceName": "التربية الاسلامية للصف السابع.pdf"
   },
   {
     "id": "book-folder-cbae8b34f1d4",
@@ -1781,15 +1877,16 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1t9joDAc5Qaezr7htvea6UMCe2U18tfOs",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السابع",
-    "driveFilename": "العلوم الصف السابع كراسة النشاط العملي الفصل الأول.pdf"
+    "driveFilename": "العلوم الصف السابع كراسة النشاط العملي الفصل الأول.pdf",
+    "sourceName": "العلوم الصف السابع كراسة النشاط العملي الفصل الأول.pdf"
   },
   {
     "id": "book-folder-6c56f85ef01c",
@@ -1799,15 +1896,16 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1P7SZBgMVRwaqiXkDSTxZ_GTHzB76-occ",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السابع",
-    "driveFilename": "العلوم الصف السابع كراسة النشاط العملي الفصل الثاني.pdf"
+    "driveFilename": "العلوم الصف السابع كراسة النشاط العملي الفصل الثاني.pdf",
+    "sourceName": "العلوم الصف السابع كراسة النشاط العملي الفصل الثاني.pdf"
   },
   {
     "id": "book-folder-734cd17925a2",
@@ -1817,15 +1915,16 @@
     "subject": "الجغرافيا",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1z9epvuK2s74JhlfoaMd1Uw_eHVcMeS9x",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السابع",
-    "driveFilename": "جغرافيا الصف السابع.pdf"
+    "driveFilename": "جغرافيا الصف السابع.pdf",
+    "sourceName": "جغرافيا الصف السابع.pdf"
   },
   {
     "id": "book-folder-db1c819c073d",
@@ -1835,15 +1934,16 @@
     "subject": "التاريخ",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "13HKbzX1_pDsqv_LPOdroW53wvp667FBM",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السابع",
-    "driveFilename": "كتاب التاريخ للصف السابع.pdf"
+    "driveFilename": "كتاب التاريخ للصف السابع.pdf",
+    "sourceName": "كتاب التاريخ للصف السابع.pdf"
   },
   {
     "id": "book-folder-e11a91190390",
@@ -1853,15 +1953,16 @@
     "subject": "القرآن الكريم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1juinNfMahufUIXNchbdapRJKOpHX8n5k",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السابع",
-    "driveFilename": "كتاب-القران-الكريم-الصف-السابع-منهج-ليبيا-الجديد-2027-pdf.pdf"
+    "driveFilename": "كتاب-القران-الكريم-الصف-السابع-منهج-ليبيا-الجديد-2027-pdf.pdf",
+    "sourceName": "كتاب-القران-الكريم-الصف-السابع-منهج-ليبيا-الجديد-2027-pdf.pdf"
   },
   {
     "id": "book-folder-ced0081d3b95",
@@ -1871,15 +1972,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "12PWQv5mn402wTn5Vv3YmmJIVVMGx4CQs",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السابع",
-    "driveFilename": "G7 Preparatory 1 CB.pdf"
+    "driveFilename": "G7 Preparatory 1 CB.pdf",
+    "sourceName": "G7 Preparatory 1 CB.pdf"
   },
   {
     "id": "book-folder-509810324531",
@@ -1889,15 +1991,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1k90tt1O-J_5lce49tDdrRYoHeljr30GH",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف السابع",
-    "driveFilename": "G7 Preparatory 1 WB.pdf"
+    "driveFilename": "G7 Preparatory 1 WB.pdf",
+    "sourceName": "G7 Preparatory 1 WB.pdf"
   },
   {
     "id": "book-folder-54a7a99fe5ee",
@@ -1907,15 +2010,16 @@
     "subject": "الخط العربي",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1q3T8v3O5GIfntRNedwPYGKGGaoRfsyAB",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثامن",
-    "driveFilename": "08_كراسة_الخط_العربي.pdf"
+    "driveFilename": "08_كراسة_الخط_العربي.pdf",
+    "sourceName": "08_كراسة_الخط_العربي.pdf"
   },
   {
     "id": "book-folder-6675445a2eac",
@@ -1925,15 +2029,16 @@
     "subject": "التربية الوطنية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1gDSsaNvregn82mgceLJXWmhvLeRVAa29",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثامن",
-    "driveFilename": "التربية الوطنية الثامن.pdf"
+    "driveFilename": "التربية الوطنية الثامن.pdf",
+    "sourceName": "التربية الوطنية الثامن.pdf"
   },
   {
     "id": "book-folder-fc6439ca7c4c",
@@ -1943,15 +2048,16 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1bS7rEtDI9F4w3HKpz-Fb9LXXNTtptlJP",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثامن",
-    "driveFilename": "الرياضيات الصف الثامن الكتاب دليل التقويم مجمع كاملا.pdf"
+    "driveFilename": "الرياضيات الصف الثامن الكتاب دليل التقويم مجمع كاملا.pdf",
+    "sourceName": "الرياضيات الصف الثامن الكتاب دليل التقويم مجمع كاملا.pdf"
   },
   {
     "id": "book-folder-45af85db3e1d",
@@ -1961,15 +2067,16 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1hHZ1Bq4PjBjnyuXt_ZP92PI5-csbJ1v2",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثامن",
-    "driveFilename": "العلوم كراسة النشاط العملي الفصل الثاني - الصف الثامن.pdf"
+    "driveFilename": "العلوم كراسة النشاط العملي الفصل الثاني - الصف الثامن.pdf",
+    "sourceName": "العلوم كراسة النشاط العملي الفصل الثاني - الصف الثامن.pdf"
   },
   {
     "id": "book-folder-d8fa7ef6f1e6",
@@ -1979,15 +2086,16 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1q9lQB_2JIXocFGgE7D4WceXCl3QzX9jU",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثامن",
-    "driveFilename": "رياضيات الثامن.pdf"
+    "driveFilename": "رياضيات الثامن.pdf",
+    "sourceName": "رياضيات الثامن.pdf"
   },
   {
     "id": "book-folder-225104f4e378",
@@ -1997,15 +2105,16 @@
     "subject": "التاريخ",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1N-5VKsrC-vafq9ML6val2kncTlg-kWrx",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثامن",
-    "driveFilename": "كتاب التاريخ الثامن.pdf"
+    "driveFilename": "كتاب التاريخ الثامن.pdf",
+    "sourceName": "كتاب التاريخ الثامن.pdf"
   },
   {
     "id": "book-folder-19c36e9336f5",
@@ -2015,15 +2124,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "13UpG1vshRym-hT0rXwkJc0BkDfCkLsZV",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثامن",
-    "driveFilename": "G8 Preparatory 2 CB.pdf"
+    "driveFilename": "G8 Preparatory 2 CB.pdf",
+    "sourceName": "G8 Preparatory 2 CB.pdf"
   },
   {
     "id": "book-folder-340b70ce6cbc",
@@ -2033,15 +2143,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1npKaIay0ouX3w27qzPwumaNB6UGcxqKE",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف الثامن",
-    "driveFilename": "G8 Preparatory 2 WB.pdf"
+    "driveFilename": "G8 Preparatory 2 WB.pdf",
+    "sourceName": "G8 Preparatory 2 WB.pdf"
   },
   {
     "id": "book-folder-2089e5a7e20c",
@@ -2051,15 +2162,16 @@
     "subject": "التربية الإسلامية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1L6M6eXeVSEsXzada5yKo6tMW0k3oNaiF",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "التربية الاسلامية للصف التاسع.pdf"
+    "driveFilename": "التربية الاسلامية للصف التاسع.pdf",
+    "sourceName": "التربية الاسلامية للصف التاسع.pdf"
   },
   {
     "id": "book-folder-ceccba91dc47",
@@ -2069,15 +2181,16 @@
     "subject": "التربية الوطنية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "19OhoB_91T9aarl3t_EiZVt0SP6MUVSgD",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "التربية الوطنية الصف التاسع.pdf"
+    "driveFilename": "التربية الوطنية الصف التاسع.pdf",
+    "sourceName": "التربية الوطنية الصف التاسع.pdf"
   },
   {
     "id": "book-folder-324d9e94e0ac",
@@ -2087,15 +2200,16 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1xT6oxm9_4qdGkU0RFTRtOySqql4aojNO",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "الرياضيات للصف التاسع.pdf"
+    "driveFilename": "الرياضيات للصف التاسع.pdf",
+    "sourceName": "الرياضيات للصف التاسع.pdf"
   },
   {
     "id": "book-folder-80885d6b2b0d",
@@ -2105,15 +2219,16 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1D6Xo1E1AQIInjIvtfE9ok7rq_8yu824A",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "العلوم الصف التاسع كتاب التلميذ الجزء الأول.pdf"
+    "driveFilename": "العلوم الصف التاسع كتاب التلميذ الجزء الأول.pdf",
+    "sourceName": "العلوم الصف التاسع كتاب التلميذ الجزء الأول.pdf"
   },
   {
     "id": "book-folder-855ee55ffe8f",
@@ -2123,15 +2238,16 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "106Mj1XrRvFXY-Vd9P2fBja-3UF0h2Gc6",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "العلوم الصف التاسع كتاب التلميذ الجزء الثاني.pdf"
+    "driveFilename": "العلوم الصف التاسع كتاب التلميذ الجزء الثاني.pdf",
+    "sourceName": "العلوم الصف التاسع كتاب التلميذ الجزء الثاني.pdf"
   },
   {
     "id": "book-folder-de97bcc064bb",
@@ -2141,15 +2257,16 @@
     "subject": "العلوم",
     "term": "الفصل الأول",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1EB9kwNNPOwYAWeq0wkBVj2CJxwPHk9pr",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "العلوم الصف التاسع كراسة النشاط العملي الجزء الأول.pdf"
+    "driveFilename": "العلوم الصف التاسع كراسة النشاط العملي الجزء الأول.pdf",
+    "sourceName": "العلوم الصف التاسع كراسة النشاط العملي الجزء الأول.pdf"
   },
   {
     "id": "book-folder-85c3e501f994",
@@ -2159,15 +2276,16 @@
     "subject": "العلوم",
     "term": "الفصل الثاني",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1eBSSRSPKHvv0OjupjpayKwPxKBSYsEus",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "العلوم الصف التاسع كراسة النشاط العملي الجزء الثاني.pdf"
+    "driveFilename": "العلوم الصف التاسع كراسة النشاط العملي الجزء الثاني.pdf",
+    "sourceName": "العلوم الصف التاسع كراسة النشاط العملي الجزء الثاني.pdf"
   },
   {
     "id": "book-folder-07e8d15b38ea",
@@ -2177,15 +2295,16 @@
     "subject": "الجغرافيا",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1IEL-Xv2AYd_WRx4MI4ooLR6NUiBwNOrG",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "جغرافيا التاسع.pdf"
+    "driveFilename": "جغرافيا التاسع.pdf",
+    "sourceName": "جغرافيا التاسع.pdf"
   },
   {
     "id": "book-folder-b812ab872486",
@@ -2195,15 +2314,16 @@
     "subject": "التاريخ",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1WEMugVr95rJgm0wk8BXkn1nuhRkkvKpc",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "كتاب التاريخ التاسع.pdf"
+    "driveFilename": "كتاب التاريخ التاسع.pdf",
+    "sourceName": "كتاب التاريخ التاسع.pdf"
   },
   {
     "id": "book-folder-a7ae2ffa4178",
@@ -2213,15 +2333,16 @@
     "subject": "اللغة العربية",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1hODGvCfoVr0yJWe-GzghsTuKmn0AoKk1",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "كتاب اللغة العربية للصف التاسع.pdf"
+    "driveFilename": "كتاب اللغة العربية للصف التاسع.pdf",
+    "sourceName": "كتاب اللغة العربية للصف التاسع.pdf"
   },
   {
     "id": "book-folder-81e9731d7f11",
@@ -2231,15 +2352,16 @@
     "subject": "الرياضيات",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1v017DBZgZD9k7V5F19eoM3pn4l2HCVbS",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "كتاب تقويم التلمليذ رياضيات الصف التاسع.pdf"
+    "driveFilename": "كتاب تقويم التلمليذ رياضيات الصف التاسع.pdf",
+    "sourceName": "كتاب تقويم التلمليذ رياضيات الصف التاسع.pdf"
   },
   {
     "id": "book-folder-ef25f0ef4ce7",
@@ -2249,15 +2371,16 @@
     "subject": "القرآن الكريم",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1CObAyO3g5W-w75J1cKIIlzgLDULciHwp",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "كتاب-القران-الكريم-الصف-التاسع-منهج-ليبيا-2027-pdf.pdf"
+    "driveFilename": "كتاب-القران-الكريم-الصف-التاسع-منهج-ليبيا-2027-pdf.pdf",
+    "sourceName": "كتاب-القران-الكريم-الصف-التاسع-منهج-ليبيا-2027-pdf.pdf"
   },
   {
     "id": "book-folder-628f07a097cb",
@@ -2267,15 +2390,16 @@
     "subject": "الخط العربي",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "13EzaMRCNxjkZtIxhfXpoT4_MSgjVo6Ey",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "كراسة الخط العربي - الصف التاسع.pdf"
+    "driveFilename": "كراسة الخط العربي - الصف التاسع.pdf",
+    "sourceName": "كراسة الخط العربي - الصف التاسع.pdf"
   },
   {
     "id": "book-folder-9b64567d0ce4",
@@ -2285,15 +2409,16 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1Gt5RfSokzQb1vhiQiEnbMx8tR_oncfcb",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "G9 Preparatory 3 CB.pdf"
+    "driveFilename": "G9 Preparatory 3 CB.pdf",
+    "sourceName": "G9 Preparatory 3 CB.pdf"
   },
   {
     "id": "book-folder-308cab90eed7",
@@ -2303,14 +2428,15 @@
     "subject": "غير مصنف",
     "term": "غير محدد",
     "type": "غير محدد",
-    "fileId": null,
+    "fileId": "1eAaqmSfaDZ0TH9xLgPIxPL318sSIgpRw",
     "format": "pdf",
     "cover": null,
     "addedAt": null,
     "size": null,
-    "fileStatus": "unavailable",
-    "fileSource": null,
+    "fileStatus": "source-listed",
+    "fileSource": "drive",
     "sourceFolderTitle": "الصف التاسع",
-    "driveFilename": "G9 Preparatory 3 WB.pdf"
+    "driveFilename": "G9 Preparatory 3 WB.pdf",
+    "sourceName": "G9 Preparatory 3 WB.pdf"
   }
 ]
