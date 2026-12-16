@@ -57,7 +57,7 @@ h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwar
   transition:transform .4s cubic-bezier(.3,1.3,.5,1),opacity .6s;transition-delay:0s,calc(var(--i)*70ms)}
 .shelf.in .book{opacity:1;transform:perspective(800px) rotateY(10deg)}
 .shelf.in .book:hover,.shelf.in .book:focus-visible{transform:translateY(-16px) perspective(800px) rotateY(0) scale(1.05);transition-delay:0s}
-.book::after{content:"فتح في تبويب جديد ↗";position:absolute;bottom:calc(100% + 6px);left:50%;translate:-50% 0;white-space:nowrap;background:var(--btn);color:#fff;font-size:12px;padding:2px 12px;border-radius:20px;opacity:0;transition:opacity .25s;pointer-events:none}
+.book::after{content:"عرض تفاصيل الكتاب";position:absolute;bottom:calc(100% + 6px);left:50%;translate:-50% 0;white-space:nowrap;background:var(--btn);color:#fff;font-size:12px;padding:2px 12px;border-radius:20px;opacity:0;transition:opacity .25s;pointer-events:none}
 .book:hover::after,.book:focus-visible::after{opacity:1}
 
 /* generated covers */
@@ -146,7 +146,6 @@ footer{position:relative;background:#2a1a0d;overflow:hidden}
 .rinfo h1{margin:4px 0;font:500 clamp(30px,5vw,48px)/1.25 "Reem Kufi",sans-serif;color:var(--pac)}.rinfo p{margin:0;opacity:.85}
 .rp article{max-width:680px;margin:0 auto;padding:10px 24px;font-size:var(--fs);line-height:2.15;transition:font-size .25s}
 .rp article h3{font:500 1.5em "Reem Kufi",sans-serif;color:var(--pac);margin:2.2em 0 .6em;text-align:center}
-.rp article h3::before,.rp article h3::after{content:"❖";font-size:.5em;margin:0 .8em;opacity:.6}
 .rp article p{margin:0 0 1em;text-align:justify}
 .rp article .drop::first-letter{float:right;font:500 3.4em/.85 "Reem Kufi",sans-serif;color:var(--pac);margin-inline-start:.12em}
 .tool{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;translate:-50% 0;z-index:6;display:flex;gap:2px;padding:7px;border-radius:50px;background:rgba(30,24,20,.92);backdrop-filter:blur(10px);color:#f6e7c1;box-shadow:0 14px 30px rgba(0,0,0,.4);max-width:96vw}

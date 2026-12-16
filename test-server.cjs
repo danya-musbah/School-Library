@@ -17,7 +17,7 @@ const types = {
 const pdfFunction = import("./functions/api/pdf/[bookId].js");
 
 http.createServer(async (request, response) => {
-  const url = new URL(request.url, "http://localhost");
+  const url = new URL(request.url, "http://127.0.0.1:4174");
   if (url.pathname.startsWith("/api/pdf/")) {
     try {
       const { onRequestGet } = await pdfFunction;

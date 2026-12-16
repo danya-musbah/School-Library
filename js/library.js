@@ -90,6 +90,7 @@ export function reconcileDriveBooks(books, driveFiles) {
     usedBookIds.add(book.id);
     return {
       ...book,
+      gradeNumber: gradeNames.findIndex((grade) => normalize(grade) === normalize(book.grade)) + 1,
       fileId: file.fileId,
       fileSource: "drive",
       fileStatus: "source-listed",

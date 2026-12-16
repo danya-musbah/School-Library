@@ -243,7 +243,7 @@ function renderCatalog() {
   main.innerHTML = `
     <section class="lib">
       <h2>رفوف المكتبة</h2>
-      <p>اختر كتاباً من الرفوف لتشاهد التفاصيل وتقرا PDF أو تستورده للقراءة دون اتصال.</p>
+      <p>اختر كتاباً من الرفوف لتشاهد بياناته وتقرأ ملف PDF داخل المكتبة.</p>
       <div class="catalog-tools">
         <div class="field"><label for="q">البحث</label><input id="q" type="search" value="${escapeHTML(params.get("q") || "")}" placeholder="اسم الكتاب"></div>
         <div class="field"><label for="grade-filter">الصف</label><select id="grade-filter"><option value="">كل الصفوف</option>${gradeNames.map((grade,index)=>`<option value="${index+1}" ${params.get("grade")==String(index+1)?"selected":""}>${grade}</option>`).join("")}</select></div>

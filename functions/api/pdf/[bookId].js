@@ -54,7 +54,7 @@ export async function onRequestGet({ request, params }) {
   } catch {
     return jsonError("تعذر الاتصال بمصدر الكتاب في Google Drive.", 502);
   }
-  const contentType = upstream.headers.get("Content-Type") || "";
+  const contentType = (upstream.headers.get("Content-Type") || "").toLowerCase();
   if (!upstream.ok || (!contentType.includes("application/pdf") && !contentType.includes("application/octet-stream"))) {
     await upstream.body?.cancel();
     return jsonError("ملف Google Drive غير متاح للقراءة العامة أو لم يُرجع ملف PDF.", 502);
