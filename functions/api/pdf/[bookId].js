@@ -23,42 +23,72 @@ export async function onRequestGet({ request, params }) {
     return jsonError("معرّف الكتاب غير صالح.", 400);
   }
 
-  let catalogResponse;
-  try {
-    catalogResponse = await fetch(new URL("/books.json", request.url));
-  } catch (error) {
-    console.error("Could not load the catalog for a PDF request.", { bookId, error });
-    return jsonError("تعذر تحميل بيانات فهرس الكتب.", 503);
-  }
-  if (!catalogResponse.ok) {
-    console.error("The catalog request for a PDF failed.", {
-      bookId,
-      status:catalogResponse.status
-    });
-    return jsonError("تعذر تحميل بيانات فهرس الكتب.", 503);
-  }
+  let fileId;
+  const syntheticId = bookId.match(/^drive-([A-Za-z0-9_-]{20,})$/);
+  if (syntheticId) {
+    let inventoryResponse;
+    try {
+      inventoryResponse = await fetch(new URL("/drive-files.json", request.url));
+    } catch (error) {
+      console.error("Could not load the Drive allowlist for a metadata-free PDF.", { bookId, error });
+      return jsonError("تعذر التحقق من وجود ملف الكتاب في جرد Google Drive.", 503);
+    }
+    if (!inventoryResponse.ok) {
+      console.error("The Drive allowlist request failed.", { bookId, status:inventoryResponse.status });
+      return jsonError("تعذر التحقق من وجود ملف الكتاب في جرد Google Drive.", 503);
+    }
+    let inventory;
+    try {
+      inventory = await inventoryResponse.json();
+    } catch (error) {
+      console.error("The Drive allowlist JSON is invalid.", { bookId, error });
+      return jsonError("بيانات جرد Google Drive غير صالحة.", 500);
+    }
+    if (!Array.isArray(inventory?.files)
+      || !inventory.files.some((file) => file?.fileId === syntheticId[1])) {
+      console.error("The synthetic book ID is not in the Drive allowlist.", { bookId });
+      return jsonError("هذا الكتاب غير موجود في جرد ملفات PDF المنشور.", 404);
+    }
+    fileId = syntheticId[1];
+  } else {
+    let catalogResponse;
+    try {
+      catalogResponse = await fetch(new URL("/books.json", request.url));
+    } catch (error) {
+      console.error("Could not load the catalog for a PDF request.", { bookId, error });
+      return jsonError("تعذر تحميل بيانات فهرس الكتب.", 503);
+    }
+    if (!catalogResponse.ok) {
+      console.error("The catalog request for a PDF failed.", {
+        bookId,
+        status:catalogResponse.status
+      });
+      return jsonError("تعذر تحميل بيانات فهرس الكتب.", 503);
+    }
 
-  let catalog;
-  try {
-    catalog = await catalogResponse.json();
-  } catch (error) {
-    console.error("The catalog JSON for a PDF request is invalid.", { bookId, error });
-    return jsonError("بيانات فهرس الكتب غير صالحة.", 500);
-  }
-  const book = Array.isArray(catalog)
-    ? catalog.find((item) => item?.id === bookId && item.fileStatus === "source-listed")
-    : null;
-  if (!book || !/^[A-Za-z0-9_-]{20,}$/.test(book.fileId || "")) {
-    console.error("The requested book has no valid listed PDF source.", {
-      bookId,
-      catalogEntryFound:Boolean(book),
-      fileId:book?.fileId
-    });
-    return jsonError("هذا الكتاب غير موجود في جرد ملفات PDF المنشور.", 404);
+    let catalog;
+    try {
+      catalog = await catalogResponse.json();
+    } catch (error) {
+      console.error("The catalog JSON for a PDF request is invalid.", { bookId, error });
+      return jsonError("بيانات فهرس الكتب غير صالحة.", 500);
+    }
+    const book = Array.isArray(catalog)
+      ? catalog.find((item) => item?.id === bookId && item.fileStatus === "source-listed")
+      : null;
+    if (!book || !/^[A-Za-z0-9_-]{20,}$/.test(book.fileId || "")) {
+      console.error("The requested book has no valid listed PDF source.", {
+        bookId,
+        catalogEntryFound:Boolean(book),
+        fileId:book?.fileId
+      });
+      return jsonError("هذا الكتاب غير موجود في جرد ملفات PDF المنشور.", 404);
+    }
+    fileId = book.fileId;
   }
 
   const upstreamURL = new URL("https://drive.usercontent.google.com/download");
-  upstreamURL.searchParams.set("id", book.fileId);
+  upstreamURL.searchParams.set("id", fileId);
   upstreamURL.searchParams.set("export", "download");
   upstreamURL.searchParams.set("confirm", "t");
   const headers = new Headers({ Accept:"application/pdf, application/octet-stream" });
@@ -71,7 +101,7 @@ export async function onRequestGet({ request, params }) {
   try {
     upstream = await fetch(upstreamURL, { headers, redirect:"follow" });
   } catch (error) {
-    console.error("Could not reach the Google Drive PDF source.", { bookId, fileId:book.fileId, error });
+    console.error("Could not reach the Google Drive PDF source.", { bookId, fileId, error });
     return jsonError("تعذر الاتصال بمصدر الكتاب في Google Drive.", 502);
   }
   const contentType = (upstream.headers.get("Content-Type") || "").toLowerCase();
@@ -79,7 +109,7 @@ export async function onRequestGet({ request, params }) {
     await upstream.body?.cancel();
     console.error("Google Drive rejected the PDF request.", {
       bookId,
-      fileId:book.fileId,
+      fileId,
       status:upstream.status,
       contentType,
       redirected:upstream.redirected
@@ -91,7 +121,7 @@ export async function onRequestGet({ request, params }) {
     await upstream.body?.cancel();
     console.error("Google Drive returned a non-PDF response.", {
       bookId,
-      fileId:book.fileId,
+      fileId,
       status:upstream.status,
       contentType,
       redirected:upstream.redirected

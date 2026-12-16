@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { onRequestGet } from "../functions/api/pdf/[bookId].js";
 
 const catalog = JSON.parse(await readFile(new URL("../books.json", import.meta.url), "utf8"));
+const driveFiles = JSON.parse(await readFile(new URL("../drive-files.json", import.meta.url), "utf8"));
 const listedBook = catalog.find((book) => book.fileStatus === "source-listed");
 
 async function withFetch(mockFetch, callback) {
@@ -79,4 +80,35 @@ test("unknown book IDs return a localized 404 without contacting Drive", async (
   assert.equal(response.status, 404);
   assert.match((await response.json()).error, /غير موجود/);
   assert.equal(upstreamCount, 0);
+});
+
+test("metadata-free source IDs remain readable through the Drive allowlist", async () => {
+  const file = driveFiles.files[0];
+  const bytes = new Uint8Array([37, 80, 68, 70, 45, 10]);
+  let upstreamRequest;
+  const response = await withFetch(async (input, init) => {
+    if (new URL(input).pathname === "/drive-files.json") {
+      return new Response(JSON.stringify(driveFiles), { headers:{ "Content-Type":"application/json" } });
+    }
+    upstreamRequest = { url:new URL(input), headers:new Headers(init.headers) };
+    return new Response(bytes, {
+      status:206,
+      headers:{
+        "Content-Type":"application/octet-stream",
+        "Content-Range":"bytes 0-5/100",
+        "Content-Length":"6",
+        "Accept-Ranges":"bytes"
+      }
+    });
+  }, () => onRequestGet({
+    request:request(`drive-${file.fileId}`, { Range:"bytes=0-5" }),
+    params:{ bookId:`drive-${file.fileId}` }
+  }));
+
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get("Content-Disposition"), "inline");
+  assert.equal(response.headers.get("Content-Range"), "bytes 0-5/100");
+  assert.equal(upstreamRequest.url.searchParams.get("id"), file.fileId);
+  assert.equal(upstreamRequest.headers.get("Range"), "bytes=0-5");
+  assert.equal(new TextDecoder().decode(await response.arrayBuffer()).slice(0, 5), "%PDF-");
 });
