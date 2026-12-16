@@ -1,7 +1,13 @@
 import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, coverMarkup } from "./library.js";
+import { getCachedCover, storeCachedCover } from "./cover-cache.js";
 
 const main = document.querySelector("#main");
-const state = { books:[], catalogView:"shelves", readerCleanup:null };
+const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Set() };
+const coverTasks = new Map();
+const coverQueue = [];
+let activeCoverJobs = 0;
+let coverObserver;
+let pdfjsPromise;
 
 function toast(message, type="") {
   const region = document.querySelector("#toast-region");
@@ -12,30 +18,286 @@ function toast(message, type="") {
   setTimeout(() => item.remove(), 4200);
 }
 
+function catalogWarningMarkup() {
+  return state.catalogWarning
+    ? `<p class="source-warning" role="status">${escapeHTML(state.catalogWarning)}</p>`
+    : "";
+}
+
+async function readJSON(url, label) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${label}: HTTP ${response.status}`);
+  return response.json();
+}
+
+function unavailableDriveBook(file, index) {
+  const sourceName = typeof file?.name === "string" ? file.name : `ملف PDF غير معروف ${index + 1}`;
+  const title = sourceName.replace(/\.pdf$/i, "");
+  const grade = typeof file?.grade === "string" ? file.grade : "الصف غير محدد";
+  return {
+    id:`drive-unavailable-${index + 1}`,
+    title,
+    grade,
+    gradeNumber:gradeNames.findIndex((gradeName) => normalize(gradeName) === normalize(grade)) + 1,
+    subject:"غير مصنف",
+    term:"غير محدد",
+    type:"غير محدد",
+    format:"pdf",
+    cover:null,
+    fileId:null,
+    fileSource:"drive",
+    fileStatus:"invalid-source",
+    metadataStatus:"invalid",
+    sourceName
+  };
+}
+
 async function loadBooks() {
-  const [booksResponse, filesResponse] = await Promise.all([
-    fetch(new URL("../books.json", import.meta.url)),
-    fetch(new URL("../drive-files.json", import.meta.url))
+  const [booksResult, driveResult] = await Promise.allSettled([
+    readJSON(new URL("../books.json", import.meta.url), "فهرس الكتب"),
+    readJSON(new URL("../drive-files.json", import.meta.url), "جرد ملفات الكتب")
   ]);
-  if (!booksResponse.ok) throw new Error(`تعذر تحميل فهرس المكتبة (${booksResponse.status}).`);
-  if (!filesResponse.ok) throw new Error(`تعذر تحميل جرد ملفات الكتب (${filesResponse.status}).`);
-  const [books, driveFiles] = await Promise.all([booksResponse.json(), filesResponse.json()]);
-  return reconcileDriveBooks(validateBooks(books), validateDriveFiles(driveFiles));
+  let books = [];
+  let inventory = null;
+  let hasIssues = false;
+  const unavailable = [];
+
+  if (booksResult.status === "fulfilled") {
+    try {
+      books = validateBooks(booksResult.value);
+      if (books.length !== booksResult.value.length) {
+        hasIssues = true;
+        console.error("Some invalid catalog records were rejected.", {
+          received:booksResult.value.length,
+          accepted:books.length
+        });
+      }
+    } catch (error) {
+      hasIssues = true;
+      console.error("The book catalog is invalid.", error);
+    }
+  } else {
+    hasIssues = true;
+    console.error("Could not load the book catalog.", booksResult.reason);
+  }
+
+  if (driveResult.status === "fulfilled") {
+    const rawInventory = driveResult.value;
+    if (!rawInventory || !Array.isArray(rawInventory.files)) {
+      hasIssues = true;
+      console.error("The Drive inventory does not contain a files array.", rawInventory);
+    } else {
+      inventory = [];
+      const seenFileIds = new Set();
+      rawInventory.files.forEach((file, index) => {
+        if (typeof file?.name !== "string" || !file.name.toLowerCase().endsWith(".pdf")) {
+          hasIssues = true;
+          console.error("A Drive inventory record is not a PDF.", { index, file });
+          return;
+        }
+        try {
+          const [validatedFile] = validateDriveFiles({ files:[file] });
+          if (seenFileIds.has(validatedFile.fileId)) {
+            hasIssues = true;
+            console.error("A duplicate Drive file ID was ignored.", { index, fileId:validatedFile.fileId });
+            return;
+          }
+          seenFileIds.add(validatedFile.fileId);
+          inventory.push(validatedFile);
+        } catch (error) {
+          hasIssues = true;
+          console.error("A Drive PDF has invalid source metadata.", { index, file, error });
+          unavailable.push(unavailableDriveBook(file, index));
+        }
+      });
+    }
+  } else {
+    hasIssues = true;
+    console.error("Could not load the Drive inventory.", driveResult.reason);
+  }
+
+  if (inventory?.length) {
+    const catalog = reconcileDriveBooks(books, inventory);
+    if (catalog.some((book) => book.metadataStatus === "missing")) hasIssues = true;
+    state.catalogWarning = hasIssues
+      ? "تعذّر التحقق من بعض بيانات المصدر؛ أُبقيت الكتب المكتشفة ظاهرة ويمكن محاولة فتحها."
+      : null;
+    return [...catalog, ...unavailable];
+  }
+
+  if (books.length) {
+    state.catalogWarning = "تعذّر التحقق من جرد Google Drive؛ تظهر السجلات المعروفة بحالة مصدر غير مؤكدة.";
+    return [
+      ...books.map((book) => ({ ...book, fileStatus:"source-unverified" })),
+      ...unavailable
+    ];
+  }
+
+  if (unavailable.length) {
+    state.catalogWarning = "تعذّر التحقق من بعض ملفات Google Drive؛ أُبقيت سجلاتها ظاهرة.";
+    return unavailable;
+  }
+
+  throw new Error("تعذّر تحميل بيانات المكتبة ومصدر الكتب. أعد المحاولة لاحقاً.");
 }
 
 function pdfURL(bookId) {
   return new URL(`../api/pdf/${encodeURIComponent(bookId)}`, import.meta.url).href;
 }
 
+function getPDFJS() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import("../assets/vendor/pdfjs/pdf.min.mjs").then((pdfjs) => {
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL("../assets/vendor/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
+      return pdfjs;
+    }).catch((error) => {
+      pdfjsPromise = null;
+      throw error;
+    });
+  }
+  return pdfjsPromise;
+}
+
+async function renderCoverFromPDF(book) {
+  const pdfjs = await getPDFJS();
+  const loadingTask = pdfjs.getDocument({ url:pdfURL(book.id), rangeChunkSize:65536, disableStream:true });
+  let pdf;
+  try {
+    pdf = await loadingTask.promise;
+    const page = await pdf.getPage(1);
+    const pageViewport = page.getViewport({ scale:1 });
+    const scale = Math.min(1, 320 / pageViewport.width, 440 / pageViewport.height);
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.ceil(viewport.width);
+    canvas.height = Math.ceil(viewport.height);
+    const context = canvas.getContext("2d", { alpha:false });
+    if (!context) throw new Error("Canvas 2D context is unavailable.");
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext:context, viewport }).promise;
+    let dataURL = canvas.toDataURL("image/webp", 0.78);
+    if (!dataURL.startsWith("data:image/webp")) dataURL = canvas.toDataURL("image/jpeg", 0.78);
+    return dataURL;
+  } finally {
+    await (pdf ? pdf.destroy() : loadingTask.destroy());
+  }
+}
+
+async function getOrCreateCover(book, key) {
+  try {
+    const cached = await getCachedCover(key);
+    if (cached) return cached;
+  } catch (error) {
+    console.warn("Could not read the generated-cover cache.", { bookId:book.id, error });
+  }
+
+  const dataURL = await renderCoverFromPDF(book);
+  try {
+    await storeCachedCover(key, dataURL);
+  } catch (error) {
+    console.warn("Could not save the generated-cover cache.", { bookId:book.id, error });
+  }
+  return dataURL;
+}
+
+function pumpCoverQueue() {
+  while (activeCoverJobs < 2 && coverQueue.length) {
+    const job = coverQueue.shift();
+    activeCoverJobs++;
+    getOrCreateCover(job.book, job.key).then(job.resolve, job.reject).finally(() => {
+      activeCoverJobs--;
+      pumpCoverQueue();
+    });
+  }
+}
+
+function displayGeneratedCover(target, book, dataURL) {
+  if (!target.isConnected) return;
+  const image = document.createElement("img");
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.dataset.coverBookId = book.id;
+  image.dataset.coverGenerated = "true";
+  image.alt = `غلاف ${book.title}`;
+  image.src = dataURL;
+  image.addEventListener("error", () => {
+    const fallback = document.createElement("template");
+    fallback.innerHTML = coverMarkup({ ...book, cover:null });
+    const node = fallback.content.firstElementChild;
+    if (node) {
+      node.dataset.coverRetry = "false";
+      image.replaceWith(node);
+    }
+  }, { once:true });
+  target.replaceWith(image);
+  image.parentElement?.classList.add("has-cover");
+}
+
+function scheduleCoverExtraction(book, target) {
+  if (!book.fileId || book.fileStatus !== "source-listed") return;
+  const key = `${book.id}:${book.fileId}`;
+  let task = coverTasks.get(key);
+  if (!task) {
+    task = new Promise((resolve, reject) => {
+      coverQueue.push({ book, key, resolve, reject });
+      pumpCoverQueue();
+    });
+    coverTasks.set(key, task);
+  }
+  task.then((dataURL) => displayGeneratedCover(target, book, dataURL)).catch((error) => {
+    console.warn("Could not extract the first-page cover; keeping the text fallback.", {
+      bookId:book.id,
+      fileId:book.fileId,
+      error
+    });
+  });
+}
+
+function observeBookCover(element) {
+  if (!element.dataset.coverBookId || element.dataset.coverRetry === "false") return;
+  const book = bookById(element.dataset.coverBookId);
+  if (!book || (book.cover && element.dataset.coverOriginalFailed !== "true")) return;
+  if (!("IntersectionObserver" in window)) return;
+  if (!coverObserver) {
+    coverObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        coverObserver.unobserve(entry.target);
+        const visibleBook = bookById(entry.target.dataset.coverBookId);
+        if (visibleBook) scheduleCoverExtraction(visibleBook, entry.target);
+      });
+    }, { rootMargin:"160px 0px" });
+  }
+  coverObserver.observe(element);
+}
+
 function bindCoverErrors(root) {
-  root.querySelectorAll("img[alt^='غلاف']").forEach((image) => {
+  root.querySelectorAll("img[data-cover-book-id]").forEach((image) => {
     image.addEventListener("error", () => {
-      const fallback = document.createElement("span");
-      fallback.className = "cover-fallback";
-      fallback.textContent = image.alt.replace(/^غلاف\s*/, "");
-      image.replaceWith(fallback);
+      const book = bookById(image.dataset.coverBookId);
+      if (!book) return;
+      if (image.dataset.coverGenerated === "true") {
+        const fallback = document.createElement("template");
+        fallback.innerHTML = coverMarkup({ ...book, cover:null });
+        const node = fallback.content.firstElementChild;
+        if (node) {
+          node.dataset.coverRetry = "false";
+          image.replaceWith(node);
+        }
+        return;
+      }
+      const fallback = document.createElement("template");
+      fallback.innerHTML = coverMarkup({ ...book, cover:null });
+      const node = fallback.content.firstElementChild;
+      if (!node) return;
+      node.dataset.coverOriginalFailed = "true";
+      image.parentElement?.classList.remove("has-cover");
+      image.replaceWith(node);
+      observeBookCover(node);
     }, { once:true });
   });
+  root.querySelectorAll(".cover-fallback[data-cover-book-id]").forEach(observeBookCover);
 }
 
 function bookById(id) {
@@ -99,11 +361,11 @@ function buildShelf(container,title,books) {
   const row=shelf.querySelector(".row");
   books.forEach((book,index)=>{
     const link=document.createElement("a");
-    link.className="book";
+    link.className=`book${state.failedBooks.has(book.id)?" book-unavailable":""}`;
     link.style.setProperty("--i",index);
     link.href=`#/book/${encodeURIComponent(book.id)}`;
     link.title=book.title;
-    link.setAttribute("aria-label",`${book.title}، عرض تفاصيل الكتاب`);
+    link.setAttribute("aria-label",`${book.title}${state.failedBooks.has(book.id)?"، تعذّر فتحه في المحاولة السابقة":""}، عرض تفاصيل الكتاب`);
     link.innerHTML=`<span class="cv ${book.cover?"has-cover":""}">${coverMarkup(book)}</span>`;
     row.append(link);
   });
@@ -193,6 +455,7 @@ function buildHomeExtras(books) {
 function renderHome() {
   const recent = [...state.books].slice(0,10);
   main.innerHTML = `
+    ${catalogWarningMarkup()}
     <section class="hero">
       <div class="dust" id="dust"></div>
       <div class="copy">
@@ -241,6 +504,7 @@ function queryParams() {
 function renderCatalog() {
   const params = queryParams();
   main.innerHTML = `
+    ${catalogWarningMarkup()}
     <section class="lib">
       <h2>رفوف المكتبة</h2>
       <p>اختر كتاباً من الرفوف لتشاهد بياناته وتقرأ ملف PDF داخل المكتبة.</p>
@@ -309,7 +573,7 @@ function applyCatalogFilters() {
         <a class="catalog-grid-cover ${book.cover?"has-cover":""}" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
           ${coverMarkup(book)}
         </a>
-        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(book.grade)} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p><span class="availability">في مجلد الكتب المدرسية</span><div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(book.grade)} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p><span class="availability ${state.failedBooks.has(book.id)||book.fileStatus!=="source-listed"?"unavailable":""}">${state.failedBooks.has(book.id)?"تعذّر فتح الكتاب سابقاً":book.fileStatus==="source-listed"?"ملف PDF مسجل بالمصدر":"مصدر الكتاب غير مؤكد"}</span><div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
       </article>`;
     }).join("");
     bindCoverErrors(caseEl);
@@ -401,26 +665,51 @@ async function initPDFJS(url,stage,book) {
     pdf?.destroy();
   };
   state.readerCleanup=cleanup;
+  const setStatusError=(error)=>{
+    if(!stage.isConnected) return;
+    state.failedBooks.add(book.id);
+    console.error("PDF reader failed.", {
+      bookId:book.id,
+      fileId:book.fileId,
+      sourceName:book.sourceName,
+      httpStatus:error?.httpStatus,
+      error
+    });
+    const message=typeof error?.userMessage==="string"
+      ? error.userMessage
+      : "تعذّر تحميل هذا الكتاب حالياً. بقي ظاهراً في المكتبة ويمكنك إعادة المحاولة.";
+    status.textContent="تعذّر تحميل الكتاب.";
+    stage.innerHTML=`<div class="error-state"><strong>تعذّر فتح ملف PDF</strong><p>${escapeHTML(message)}</p><p>لم يُحذف الكتاب من الفهرس.</p><a class="button" href="#/catalog">العودة إلى المكتبة</a></div>`;
+  };
   try {
-    const pdfjs=await import("../assets/vendor/pdfjs/pdf.min.mjs");
-    pdfjs.GlobalWorkerOptions.workerSrc=new URL("../assets/vendor/pdfjs/pdf.worker.min.mjs",import.meta.url).href;
+    const pdfjs=await getPDFJS();
     const probe=await fetch(url,{headers:{Range:"bytes=0-4"}});
     if(!probe.ok){
-      let detail="";
-      try { detail=(await probe.json()).error||""; } catch {}
-      throw new Error(detail||`تعذر الوصول إلى ملف PDF (HTTP ${probe.status}).`);
+      let payload=null;
+      try { payload=await probe.json(); } catch(parseError) {
+        console.error("The PDF proxy returned a non-JSON error response.", parseError);
+      }
+      const detail=typeof payload?.error==="string"?payload.error:"";
+      const error=new Error(`PDF proxy HTTP ${probe.status}${detail?`: ${detail}`:""}`);
+      error.httpStatus=probe.status;
+      error.userMessage=detail||"تعذّر الوصول إلى مصدر هذا الكتاب حالياً. أعد المحاولة لاحقاً.";
+      throw error;
     }
     const probeType=probe.headers.get("content-type")?.toLowerCase()||"";
     if(!probeType.includes("application/pdf")&&!probeType.includes("application/octet-stream")){
       await probe.body?.cancel();
-      throw new Error("استجاب مصدر الملف بمحتوى غير PDF؛ لم يتم فتحه ككتاب.");
+      const error=new Error(`Unexpected PDF response content type: ${probeType||"(empty)"}`);
+      error.userMessage="لم يُرجع المصدر ملف PDF صالحاً. بقي الكتاب في الفهرس ويمكن إعادة المحاولة.";
+      throw error;
     }
     const reader=probe.body?.getReader();
-    if(!reader) throw new Error("تعذر قراءة استجابة ملف PDF.");
+    if(!reader) throw new Error("The PDF response body is not readable.");
     const firstChunk=await reader.read();
     await reader.cancel();
     if(!firstChunk.value||new TextDecoder().decode(firstChunk.value.subarray(0,5))!=="%PDF-"){
-      throw new Error("الملف المتاح لا يحتوي على توقيع PDF صالح.");
+      const error=new Error("The PDF response did not contain the %PDF- signature.");
+      error.userMessage="الملف المتاح ليس PDF صالحاً. بقي الكتاب ظاهراً في المكتبة.";
+      throw error;
     }
     loadingTask=pdfjs.getDocument({url,rangeChunkSize:65536,disableStream:true});
     pdf=await loadingTask.promise;
@@ -430,11 +719,6 @@ async function initPDFJS(url,stage,book) {
     const pageInput=document.querySelector("#page-number");
     const previous=document.querySelector("#prev-page");
     const next=document.querySelector("#next-page");
-    const setStatusError=(error)=>{
-      if(!stage.isConnected) return;
-      status.textContent="تعذر عرض الكتاب.";
-      stage.innerHTML=`<div class="error-state"><strong>تعذر فتح ملف PDF</strong><p>${escapeHTML(error.message||"حدث خطأ أثناء قراءة الملف.")}</p><a class="button" href="#/catalog">العودة إلى المكتبة</a></div>`;
-    };
     const updateControls=()=>{
       previous.disabled=pageNumber<=1;
       next.disabled=pageNumber>=pdf.numPages;
@@ -457,6 +741,7 @@ async function initPDFJS(url,stage,book) {
         throw error;
       }
       if(!stage.isConnected) return;
+      state.failedBooks.delete(book.id);
       status.textContent=`صفحة ${pageNumber} من ${pdf.numPages}`;
       updateControls();
     }
@@ -471,9 +756,7 @@ async function initPDFJS(url,stage,book) {
     updateControls();
     await renderPage();
   } catch (error) {
-    if(!stage.isConnected) return;
-    status.textContent="تعذر عرض الملف داخل القارئ المدمج.";
-    stage.innerHTML=`<div class="error-state"><strong>تعذر فتح ملف PDF</strong><p>${escapeHTML(error.message||"حدث خطأ أثناء قراءة الملف.")}</p><a class="button" href="#/catalog">العودة إلى المكتبة</a></div>`;
+    setStatusError(error);
   }
 }
 
@@ -524,7 +807,10 @@ async function init() {
   main.innerHTML=`<div class="container" style="padding:3rem 0">${skeletons()}</div>`;
   buildFooterFloor();
   try { state.books=await loadBooks(); await route(); }
-  catch(error) { main.innerHTML=`<div class="container" style="padding:3rem 0"><div class="error-state"><strong>تعذر تحميل المكتبة</strong><p>${escapeHTML(error.message)}</p></div></div>`; }
+  catch(error) {
+    console.error("Library initialization failed.", error);
+    main.innerHTML=`<div class="container" style="padding:3rem 0"><div class="error-state"><strong>تعذّر تحميل المكتبة</strong><p>تعذّر جلب بيانات الكتب ومصدرها. تحقق من الاتصال ثم أعد المحاولة.</p></div></div>`;
+  }
 
   const savedTheme=localStorage.getItem("theme");
   if(savedTheme==="dark") document.documentElement.dataset.theme="dark";

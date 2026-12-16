@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import {
   gradeNames,
+  coverMarkup,
   normalize,
   reconcileDriveBooks,
   validateBooks,
@@ -36,10 +37,28 @@ test("duplicate source file IDs are rejected", () => {
   assert.throws(() => validateDriveFiles({ files:[file, file] }), /غير صالح أو مكرر/);
 });
 
-test("a Drive file without a matching catalog record is rejected", () => {
+test("a Drive file without a matching record remains visible with source metadata", () => {
   const file = source.files[0];
-  assert.throws(
-    () => reconcileDriveBooks(validateBooks(books.slice(1)), [file]),
-    /لا يوجد سجل مطابق/
-  );
+  const [book] = reconcileDriveBooks([], [file]);
+
+  assert.equal(book.fileId, file.fileId);
+  assert.equal(book.fileStatus, "source-listed");
+  assert.equal(book.metadataStatus, "missing");
+  assert.equal(book.title, file.name.replace(/\.pdf$/i, ""));
+  assert.equal(book.grade, file.grade);
+});
+
+test("books without original artwork receive a complete text cover", () => {
+  const markup = coverMarkup({
+    id:"book-test",
+    title:"Title <safe>",
+    subject:"Science",
+    grade:"Grade 1",
+    cover:null
+  });
+
+  assert.match(markup, /data-cover-book-id="book-test"/);
+  assert.match(markup, /Title &lt;safe&gt;/);
+  assert.match(markup, /Science/);
+  assert.match(markup, /Grade 1/);
 });

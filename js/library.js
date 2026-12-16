@@ -77,31 +77,40 @@ export function reconcileDriveBooks(books, driveFiles) {
   const byKey = new Map();
   books.forEach((book) => {
     const key = `${normalize(book.grade)}|${normalize(book.title)}`;
-    if (byKey.has(key)) throw new Error(`يوجد أكثر من سجل للفهرسة بعنوان "${book.title}".`);
-    byKey.set(key, book);
+    if (!byKey.has(key)) byKey.set(key, []);
+    byKey.get(key).push(book);
   });
   const usedBookIds = new Set();
   return driveFiles.map((file) => {
     const title = file.name.replace(/\.pdf$/i, "");
     const key = `${normalize(file.grade)}|${normalize(title)}`;
-    const book = byKey.get(key);
-    if (!book) throw new Error(`لا يوجد سجل مطابق لملف المصدر: ${file.name}`);
-    if (usedBookIds.has(book.id)) throw new Error(`يرتبط سجل الكتاب "${book.title}" بأكثر من ملف مصدر.`);
-    usedBookIds.add(book.id);
+    const book = byKey.get(key)?.find((candidate) => !usedBookIds.has(candidate.id));
+    if (book) usedBookIds.add(book.id);
+    const grade = book?.grade || file.grade;
     return {
       ...book,
-      gradeNumber: gradeNames.findIndex((grade) => normalize(grade) === normalize(book.grade)) + 1,
+      id: book?.id || `drive-${file.fileId}`,
+      title: book?.title || title,
+      grade,
+      gradeNumber: gradeNames.findIndex((gradeName) => normalize(gradeName) === normalize(grade)) + 1,
+      subject: book?.subject || "غير مصنف",
+      term: book?.term || "غير محدد",
+      type: book?.type || "غير محدد",
+      format: book?.format || "pdf",
+      cover: book?.cover || null,
       fileId: file.fileId,
       fileSource: "drive",
       fileStatus: "source-listed",
+      metadataStatus: book ? "matched" : "missing",
       sourceName: file.name
     };
   });
 }
 
 export function coverMarkup(book) {
-  const fallback = escapeHTML(book.title || "كتاب مدرسي");
+  const title = escapeHTML(book.title || "كتاب مدرسي");
+  const bookId = escapeHTML(book.id || "");
   return book.cover
-    ? `<img loading="lazy" decoding="async" src="${escapeHTML(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`
-    : `<span class="cover-fallback">${fallback}</span>`;
+    ? `<img loading="lazy" decoding="async" data-cover-book-id="${bookId}" src="${escapeHTML(book.cover)}" alt="غلاف ${title}">`
+    : `<div class="cover-fallback" data-cover-book-id="${bookId}" role="img" aria-label="غلاف ${title}"><span class="cover-title">${title}</span><span class="cover-subject">${escapeHTML(book.subject || "المادة غير محددة")}</span><span class="cover-grade">${escapeHTML(book.grade || "الصف غير محدد")}</span></div>`;
 }

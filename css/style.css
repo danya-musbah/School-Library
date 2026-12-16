@@ -174,11 +174,17 @@ footer{position:relative;background:#2a1a0d;overflow:hidden}
 .icon-button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--teal)}
 header .header-actions + .hcta{margin-inline-start:0}
 .catalog-count{margin:-8px 0 16px;color:var(--teal);font-weight:600}
+.source-warning{margin:90px auto 0;padding:12px 18px;max-width:1100px;border:1px solid #d59a3b;border-radius:12px;background:rgba(213,154,59,.12);color:var(--text);text-align:right}
 .catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;background:transparent;border-radius:0;padding:0}
 .catalog-grid-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.12)}
 .catalog-grid-cover{display:grid;place-items:center;aspect-ratio:2/3;background:#fff;overflow:hidden;text-decoration:none}
 .catalog-grid-cover img{width:100%;height:100%;object-fit:contain;object-position:center}
-.cover-fallback{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:14px;color:#fff;background:linear-gradient(160deg,var(--teal),#0f3f45);font:500 18px "Reem Kufi",sans-serif;overflow-wrap:anywhere}
+.cover-fallback{position:relative;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:clamp(10px,4cqw,20px);color:#fff;background:linear-gradient(145deg,#28777c,#123f45 62%,#7d433c);font-family:"Cairo",sans-serif;overflow:hidden;overflow-wrap:anywhere}
+.cover-fallback::before{content:"";position:absolute;inset:6%;border:1px solid rgba(255,255,255,.42);pointer-events:none}
+.cover-title{position:relative;margin:auto 0;font:600 clamp(12px,6cqw,22px)/1.45 "Reem Kufi",sans-serif}
+.cover-subject,.cover-grade{position:relative;font-size:clamp(9px,3.2cqw,13px);line-height:1.5}
+.cover-grade{margin-top:10px}
+.catalog-grid-cover,.detail-cover{container-type:inline-size}
 .catalog-grid-info{padding:14px}
 .catalog-grid-info h3{margin:0 0 6px;font-size:16px;line-height:1.5}.catalog-grid-info h3 a{color:var(--text);text-decoration:none}
 .catalog-grid-info p{margin:0 0 8px;color:var(--teal);font-size:13px}
