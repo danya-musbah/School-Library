@@ -58,7 +58,7 @@ export function validateBooks(value) {
   return value.map((book)=>{
     if(!book || typeof book !== "object") return null;
     const fileId=canonicalDriveFileId(book);
-    return {...book,fileId:fileId||null,fileSource:fileId?"drive":null,fileStatus:fileId?(book.fileStatus==="public"?"public":"requires-login"):"unavailable"};
+    return {...book,fileId:fileId||null};
   }).filter((book) => {
     if (!book || typeof book !== "object") return false;
     if (!["id","title","grade","subject","term","type","format"].every((key) => typeof book[key] === "string" && book[key].trim())) return false;
@@ -69,36 +69,54 @@ export function validateBooks(value) {
   });
 }
 
-export function formatBytes(bytes) {
-  if (!Number.isFinite(bytes) || bytes < 0) return "الحجم غير متاح";
-  if (bytes === 0) return "0 بايت";
-  const units = ["بايت","ك.ب","م.ب","ج.ب"];
-  const index = Math.min(Math.floor(Math.log(bytes)/Math.log(1024)), units.length-1);
-  const value = bytes / Math.pow(1024,index);
-  return `${value.toFixed(index ? 1 : 0)} ${units[index]}`;
+export function validateDriveFiles(value) {
+  if (!value || typeof value !== "object" || !Array.isArray(value.files)) {
+    throw new Error("بيانات ملفات Google Drive غير صالحة.");
+  }
+  const fileIds = new Set();
+  return value.files.map((file) => {
+    if (!file || typeof file !== "object"
+      || typeof file.grade !== "string"
+      || typeof file.name !== "string"
+      || !file.name.toLowerCase().endsWith(".pdf")
+      || typeof file.fileId !== "string"
+      || !/^[A-Za-z0-9_-]{20,}$/.test(file.fileId)
+      || fileIds.has(file.fileId)) {
+      throw new Error("يحتوي جرد Google Drive على سجل PDF غير صالح أو مكرر.");
+    }
+    fileIds.add(file.fileId);
+    return file;
+  });
+}
+
+export function reconcileDriveBooks(books, driveFiles) {
+  const byKey = new Map();
+  books.forEach((book) => {
+    const key = `${normalize(book.grade)}|${normalize(book.title)}`;
+    if (byKey.has(key)) throw new Error(`يوجد أكثر من سجل للفهرسة بعنوان "${book.title}".`);
+    byKey.set(key, book);
+  });
+  const usedBookIds = new Set();
+  return driveFiles.map((file) => {
+    const title = file.name.replace(/\.pdf$/i, "");
+    const key = `${normalize(file.grade)}|${normalize(title)}`;
+    const book = byKey.get(key);
+    if (!book) throw new Error(`لا يوجد سجل مطابق لملف المصدر: ${file.name}`);
+    if (usedBookIds.has(book.id)) throw new Error(`يرتبط سجل الكتاب "${book.title}" بأكثر من ملف مصدر.`);
+    usedBookIds.add(book.id);
+    return {
+      ...book,
+      fileId: file.fileId,
+      fileSource: "drive",
+      fileStatus: "source-listed",
+      sourceName: file.name
+    };
+  });
 }
 
 export function coverMarkup(book) {
-  const fallback = escapeHTML(book.subject || "كتاب مدرسي");
+  const fallback = escapeHTML(book.title || "كتاب مدرسي");
   return book.cover
     ? `<img loading="lazy" decoding="async" src="${escapeHTML(book.cover)}" alt="غلاف ${escapeHTML(book.title)}">`
     : `<span class="cover-fallback">${fallback}</span>`;
-}
-
-export function bookCard(book, offline) {
-  const offlineStatus = offline ? `<span class="status-dot offline"></span>محفوظ دون اتصال` : `<span class="status-dot online"></span>${book.fileId ? "ملف مرتبط - يحتاج تحقق المشاركة" : "يحتاج ربط ملف أو استيراد PDF"}`;
-  return `
-    <article class="book-card" data-book-id="${escapeHTML(book.id)}">
-      <a class="cover" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">${coverMarkup(book)}</a>
-      <div class="book-card-body">
-        <h3><a href="#/book/${encodeURIComponent(book.id)}" style="color:inherit;text-decoration:none">${escapeHTML(book.title)}</a></h3>
-        <div class="book-meta">${escapeHTML(book.grade)} · ${escapeHTML(book.subject)}</div>
-        <div class="book-meta">${offlineStatus}</div>
-        <div class="card-actions">
-          <a class="button" href="#/read/${encodeURIComponent(book.id)}">قراءة</a>
-          <button class="icon-button offline-action" type="button" data-book="${escapeHTML(book.id)}" aria-label="تنزيل للاستخدام دون اتصال" title="تنزيل للقراءة دون اتصال">↓</button>
-          <button class="icon-button share-action" type="button" data-share="${escapeHTML(book.id)}" aria-label="مشاركة الكتاب" title="مشاركة">↗</button>
-        </div>
-      </div>
-    </article>`;
 }

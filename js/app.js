@@ -1,25 +1,7 @@
-import { validateBooks, escapeHTML, normalize, gradeNames, previewURL, downloadURL, openURL, parseGoogleDriveFileId, formatBytes, bookCard } from "./library.js";
-import { getOfflineBooks, getOfflineBook, downloadOfflineBook, deleteOfflineBook, importOfflineFile, storageUsage } from "./offline.js";
+import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, coverMarkup } from "./library.js";
 
 const main = document.querySelector("#main");
-const state = { books:[], offline:[], pendingImport:null, catalogView:"shelves" };
-const ASSOCIATIONS_KEY="pioneers-library-associations";
-
-function readAssociations() {
-  try {
-    const value=JSON.parse(localStorage.getItem(ASSOCIATIONS_KEY)||"{}");
-    return value && typeof value==="object" ? value : {};
-  } catch { return {}; }
-}
-
-function mergeAssociations(books) {
-  const associations=readAssociations();
-  return books.map((book)=>{
-    const fileId=associations[book.id];
-    if(!fileId) return book;
-    return {...book,fileId,fileSource:"drive",fileStatus:"unverified"};
-  });
-}
+const state = { books:[], catalogView:"shelves", readerCleanup:null };
 
 function toast(message, type="") {
   const region = document.querySelector("#toast-region");
@@ -31,10 +13,29 @@ function toast(message, type="") {
 }
 
 async function loadBooks() {
-  const response = await fetch("books.json");
-  if (!response.ok) throw new Error(`تعذر تحميل فهرس المكتبة (${response.status}).`);
-  const data = await response.json();
-  return mergeAssociations(validateBooks(data));
+  const [booksResponse, filesResponse] = await Promise.all([
+    fetch(new URL("../books.json", import.meta.url)),
+    fetch(new URL("../drive-files.json", import.meta.url))
+  ]);
+  if (!booksResponse.ok) throw new Error(`تعذر تحميل فهرس المكتبة (${booksResponse.status}).`);
+  if (!filesResponse.ok) throw new Error(`تعذر تحميل جرد ملفات الكتب (${filesResponse.status}).`);
+  const [books, driveFiles] = await Promise.all([booksResponse.json(), filesResponse.json()]);
+  return reconcileDriveBooks(validateBooks(books), validateDriveFiles(driveFiles));
+}
+
+function pdfURL(bookId) {
+  return new URL(`../api/pdf/${encodeURIComponent(bookId)}`, import.meta.url).href;
+}
+
+function bindCoverErrors(root) {
+  root.querySelectorAll("img[alt^='غلاف']").forEach((image) => {
+    image.addEventListener("error", () => {
+      const fallback = document.createElement("span");
+      fallback.className = "cover-fallback";
+      fallback.textContent = image.alt.replace(/^غلاف\s*/, "");
+      image.replaceWith(fallback);
+    }, { once:true });
+  });
 }
 
 function bookById(id) {
