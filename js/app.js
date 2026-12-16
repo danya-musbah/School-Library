@@ -160,8 +160,14 @@ function getPDFJS() {
 
 async function renderCoverFromPDF(book) {
   const pdfjs = await getPDFJS();
-  const loadingTask = pdfjs.getDocument({ url:pdfURL(book.id), rangeChunkSize:65536, disableStream:true });
+  const loadingTask = pdfjs.getDocument({
+    url:pdfURL(book.id),
+    rangeChunkSize:65536,
+    disableStream:true,
+    disableAutoFetch:true
+  });
   let pdf;
+  let dataURL;
   try {
     pdf = await loadingTask.promise;
     const page = await pdf.getPage(1);
@@ -176,12 +182,16 @@ async function renderCoverFromPDF(book) {
     context.fillStyle = "#fff";
     context.fillRect(0, 0, canvas.width, canvas.height);
     await page.render({ canvasContext:context, viewport }).promise;
-    let dataURL = canvas.toDataURL("image/webp", 0.78);
+    dataURL = canvas.toDataURL("image/webp", 0.78);
     if (!dataURL.startsWith("data:image/webp")) dataURL = canvas.toDataURL("image/jpeg", 0.78);
-    return dataURL;
   } finally {
-    await (pdf ? pdf.destroy() : loadingTask.destroy());
+    try {
+      await (pdf ? pdf.destroy() : loadingTask.destroy());
+    } catch (error) {
+      console.warn("Could not release the PDF.js cover-render task.", { bookId:book.id, error });
+    }
   }
+  return dataURL;
 }
 
 async function getOrCreateCover(book, key) {
@@ -235,7 +245,7 @@ function displayGeneratedCover(target, book, dataURL) {
 }
 
 function scheduleCoverExtraction(book, target) {
-  if (!book.fileId || book.fileStatus !== "source-listed") return;
+  if (!book.fileId || !["source-listed","source-unverified"].includes(book.fileStatus)) return;
   const key = `${book.id}:${book.fileId}`;
   let task = coverTasks.get(key);
   if (!task) {
@@ -258,7 +268,11 @@ function observeBookCover(element) {
   if (!element.dataset.coverBookId || element.dataset.coverRetry === "false") return;
   const book = bookById(element.dataset.coverBookId);
   if (!book || (book.cover && element.dataset.coverOriginalFailed !== "true")) return;
-  if (!("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window)) {
+    const bounds = element.getBoundingClientRect();
+    if (bounds.bottom >= 0 && bounds.top <= innerHeight) scheduleCoverExtraction(book, element);
+    return;
+  }
   if (!coverObserver) {
     coverObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -711,7 +725,7 @@ async function initPDFJS(url,stage,book) {
       error.userMessage="الملف المتاح ليس PDF صالحاً. بقي الكتاب ظاهراً في المكتبة.";
       throw error;
     }
-    loadingTask=pdfjs.getDocument({url,rangeChunkSize:65536,disableStream:true});
+    loadingTask=pdfjs.getDocument({url,rangeChunkSize:65536,disableStream:true,disableAutoFetch:true});
     pdf=await loadingTask.promise;
     stage.innerHTML=`<canvas id="pdf-canvas"></canvas>`;
     const canvas=stage.querySelector("canvas");
