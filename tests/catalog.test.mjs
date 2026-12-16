@@ -21,6 +21,7 @@ test("the complete Drive snapshot maps to unique catalog books", () => {
   assert.equal(catalog.length, driveFiles.length);
   assert.equal(new Set(catalog.map((book) => book.id)).size, catalog.length);
   assert.ok(catalog.every((book) => book.fileStatus === "source-listed" && book.fileId));
+  assert.ok(catalog.every((book) => book.subject !== "غير مصنف"));
   assert.ok(catalog.every((book) => book.gradeNumber > 0));
   for (const book of catalog) {
     assert.equal(
