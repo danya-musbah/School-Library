@@ -15,16 +15,22 @@ const source = JSON.parse(await readFile(new URL("../drive-files.json", import.m
 
 test("the complete Drive snapshot maps to unique catalog books", () => {
   const driveFiles = validateDriveFiles(source);
-  const catalog = reconcileDriveBooks(validateBooks(books), driveFiles);
+  const validatedBooks = validateBooks(books);
+  const catalog = reconcileDriveBooks(validatedBooks, driveFiles);
+  const sourceListed = catalog.filter((book) => book.fileStatus === "source-listed");
+  const catalogOnly = catalog.filter((book) => book.metadataStatus === "catalog-only");
+  const sourceIds = new Set(driveFiles.map((file) => file.fileId));
+  const unmatchedBooks = validatedBooks.filter((book) => !sourceIds.has(book.fileId));
 
   assert.equal(driveFiles.length, 126);
   assert.equal(new Set(driveFiles.map((file) => file.fileId)).size, driveFiles.length);
-  assert.equal(catalog.length, driveFiles.length);
+  assert.equal(catalog.length, driveFiles.length + unmatchedBooks.length);
+  assert.equal(catalogOnly.length, unmatchedBooks.length);
   assert.equal(new Set(catalog.map((book) => book.id)).size, catalog.length);
-  assert.ok(catalog.every((book) => book.fileStatus === "source-listed" && book.fileId));
-  assert.ok(catalog.every((book) => book.subject !== "غير مصنف"));
-  assert.ok(catalog.every((book) => book.gradeNumber > 0));
-  for (const book of catalog) {
+  assert.ok(sourceListed.every((book) => book.fileId && book.subject !== "غير مصنف"));
+  assert.ok(sourceListed.every((book) => book.gradeNumber > 0));
+  assert.deepEqual(catalogOnly.map((book) => book.id).sort(), unmatchedBooks.map((book) => book.id).sort());
+  for (const book of sourceListed) {
     assert.equal(
       book.gradeNumber,
       gradeNames.findIndex((grade) => normalize(grade) === normalize(book.grade)) + 1

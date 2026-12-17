@@ -211,7 +211,7 @@ function buildHeroScene() {
     const board2=document.createElementNS(NS,"rect");board2.setAttribute("x","150");board2.setAttribute("y",y+11);board2.setAttribute("width","700");board2.setAttribute("height","5");board2.setAttribute("fill","var(--wood2)");
     scene.append(board,board2);
   });
-  [["#d9769a",283],["#e8a23a",270],["#e8a9a0",257]].forEach(([fill,y])=>{
+  [["#72b9d8",283],["#18a2d9",270],["#9bcfe5",257]].forEach(([fill,y])=>{
     const NS="http://www.w3.org/2000/svg";const rect=document.createElementNS(NS,"rect");
     rect.setAttribute("x","640");rect.setAttribute("y",y);rect.setAttribute("width","84");rect.setAttribute("height","12");rect.setAttribute("rx","1.5");rect.setAttribute("fill",fill);scene.append(rect);
   });
@@ -441,7 +441,7 @@ function applyCatalogFilters() {
         <a class="catalog-grid-cover ${book.cover?"has-cover":""}" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
           ${coverMarkup(book)}
         </a>
-        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(book.grade)} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p><span class="availability ${state.failedBooks.has(book.id)||book.fileStatus!=="source-listed"?"unavailable":""}">${state.failedBooks.has(book.id)?"تعذّر فتح الكتاب سابقاً":book.fileStatus==="source-listed"?"ملف PDF مسجل بالمصدر":"مصدر الكتاب غير مؤكد"}</span><div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(book.grade)} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p><span class="availability ${state.failedBooks.has(book.id)||book.fileStatus!=="source-listed"?"unavailable":""}">${state.failedBooks.has(book.id)?"تعذّر فتح الكتاب سابقاً":book.fileStatus==="source-listed"?"ملف PDF متاح":book.fileStatus==="public"?"ملف PDF متاح للعامة":book.fileStatus==="requires-login"?"يتطلب صلاحية Google Drive":"مصدر الكتاب غير مؤكد"}</span><div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
       </article>`;
     }).join("");
     bindCoverErrors(caseEl);

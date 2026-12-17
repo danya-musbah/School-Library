@@ -1,4 +1,4 @@
-const CACHE_NAME = "pioneers-library-v9";
+const CACHE_NAME = "pioneers-library-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -8,10 +8,7 @@ const CORE_ASSETS = [
   "./css/style.css",
   "./js/app.js",
   "./js/library.js",
-  "./js/cover-cache.js",
   "./assets/logo.png",
-  "./assets/vendor/pdfjs/pdf.min.mjs",
-  "./assets/vendor/pdfjs/pdf.worker.min.mjs"
 ];
 
 self.addEventListener("install", (event) => {

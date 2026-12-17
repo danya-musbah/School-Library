@@ -81,7 +81,7 @@ export function reconcileDriveBooks(books, driveFiles) {
     byKey.get(key).push(book);
   });
   const usedBookIds = new Set();
-  return driveFiles.map((file) => {
+  const reconciled = driveFiles.map((file) => {
     const title = file.name.replace(/\.pdf$/i, "");
     const key = `${normalize(file.grade)}|${normalize(title)}`;
     const book = byKey.get(key)?.find((candidate) => !usedBookIds.has(candidate.id));
@@ -105,6 +105,17 @@ export function reconcileDriveBooks(books, driveFiles) {
       sourceName: file.name
     };
   });
+  return [
+    ...reconciled,
+    ...books.filter((book) => !usedBookIds.has(book.id)).map((book) => ({
+      ...book,
+      gradeNumber:book.gradeNumber || gradeNames.findIndex((gradeName) => normalize(gradeName) === normalize(book.grade)) + 1,
+      fileSource:book.fileSource || "drive",
+      fileStatus:book.fileStatus || "source-unverified",
+      metadataStatus:"catalog-only",
+      sourceName:book.sourceName || `${book.title}.pdf`
+    }))
+  ];
 }
 
 export function coverMarkup(book) {

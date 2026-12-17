@@ -114,9 +114,9 @@ h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwar
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 
 /* reader page */
-.rp{--pbg:#fbf5e6;--ptx:#2d2118;--pac:#8c1f2b;--fs:19px;min-height:100vh;background:var(--pbg);color:var(--ptx);padding-bottom:140px;transition:background .5s,color .5s}
-.rp[data-mode=sepia]{--pbg:#efdfbf;--ptx:#3a2a18;--pac:#9b3a1a}
-.rp[data-mode=night]{--pbg:#14181a;--ptx:#d8d3c4;--pac:#e0b050}
+.rp{--pbg:#f3f7fa;--ptx:#193247;--pac:#055ba6;--fs:19px;min-height:100vh;background:var(--pbg);color:var(--ptx);padding-bottom:140px;transition:background .5s,color .5s}
+.rp[data-mode=sepia]{--pbg:#eaf3f8;--ptx:#193247;--pac:#0568a6}
+.rp[data-mode=night]{--pbg:#141f29;--ptx:#dce7ef;--pac:#55c2eb}
 .rbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 10px) 5% 10px;background:color-mix(in srgb,var(--pbg) 88%,transparent);backdrop-filter:blur(10px)}
 .rbar a{color:var(--pac);text-decoration:none;font-weight:600;white-space:nowrap}
 .rbar b{font:500 18px "Reem Kufi",sans-serif;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -130,7 +130,7 @@ h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwar
 .rp article h3{font:500 1.5em "Reem Kufi",sans-serif;color:var(--pac);margin:2.2em 0 .6em;text-align:center}
 .rp article p{margin:0 0 1em;text-align:justify}
 .rp article .drop::first-letter{float:right;font:500 3.4em/.85 "Reem Kufi",sans-serif;color:var(--pac);margin-inline-start:.12em}
-.tool{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;translate:-50% 0;z-index:6;display:flex;gap:2px;padding:7px;border-radius:50px;background:rgba(30,24,20,.92);backdrop-filter:blur(10px);color:#f6e7c1;box-shadow:0 14px 30px rgba(0,0,0,.4);max-width:96vw}
+.tool{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;translate:-50% 0;z-index:6;display:flex;gap:2px;padding:7px;border-radius:50px;background:rgba(16,43,66,.96);backdrop-filter:blur(10px);color:#eaf4fb;box-shadow:0 14px 30px rgba(0,0,0,.25);max-width:96vw}
 .tool button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:44px;padding:0 12px;border:0;border-radius:30px;background:transparent;color:inherit;font:600 14px "Cairo",sans-serif;cursor:pointer;transition:background .2s,transform .2s}
 .tool button:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
 .tool button span{font-size:19px;transition:transform .3s}.tool button em{font-style:normal}
@@ -171,7 +171,7 @@ header .header-actions + .hcta{margin-inline-start:0}
 .catalog-grid-info h3{margin:0 0 6px;font-size:16px;line-height:1.5}.catalog-grid-info h3 a{color:var(--text);text-decoration:none}
 .catalog-grid-info p{margin:0 0 8px;color:var(--teal);font-size:13px}
 .availability{display:inline-block;font-size:12px;border-radius:20px;padding:3px 9px;background:rgba(29,107,115,.1)}
-.availability.unavailable{background:rgba(201,122,18,.12);color:#8a5d34}
+.availability.unavailable{background:rgba(88,111,128,.12);color:var(--text)}
 .catalog-grid .card-actions{display:flex;margin-top:10px}
 .view-toggle[aria-pressed="true"]{background:var(--teal)}
 @media(max-width:860px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions{margin-inline-start:0}}

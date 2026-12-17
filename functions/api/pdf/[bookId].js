@@ -99,8 +99,11 @@ export async function onRequestGet({ request, params }) {
       return jsonError("بيانات فهرس الكتب غير صالحة.", 500);
     }
     const book = Array.isArray(catalog)
-      ? catalog.find((item) => item?.id === bookId && item.fileStatus === "source-listed")
+      ? catalog.find((item) => item?.id === bookId && ["source-listed","public","requires-login"].includes(item.fileStatus))
       : null;
+    if (book?.fileStatus === "requires-login") {
+      return jsonError("يتطلب ملف الكتاب تسجيل الدخول إلى Google Drive ولا يمكن عرضه للزوار حالياً.", 403);
+    }
     if (!book || !/^[A-Za-z0-9_-]{20,}$/.test(book.fileId || "")) {
       console.error("The requested book has no valid listed PDF source.", {
         bookId,
