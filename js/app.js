@@ -574,7 +574,9 @@ async function initPDFJS(url,stage,book) {
     });
     const message=typeof error?.userMessage==="string"
       ? error.userMessage
-      : "تعذّر تحميل هذا الكتاب حالياً. بقي ظاهراً في المكتبة ويمكنك إعادة المحاولة.";
+      : error?.status===403||/server response \(403\)/i.test(String(error?.message))
+        ? "يتطلب هذا الملف صلاحية مشاهدة في Google Drive. بقي الكتاب ظاهراً في الفهرس."
+        : "تعذّر تحميل هذا الكتاب حالياً. بقي ظاهراً في المكتبة ويمكنك إعادة المحاولة.";
     status.dataset.loading="false";
     status.textContent="تعذّر تحميل الكتاب.";
     stage.innerHTML=`<div class="error-state"><strong>تعذّر فتح ملف PDF</strong><p>${escapeHTML(message)}</p><p>لم يُحذف الكتاب من الفهرس.</p><button class="button" id="reader-retry" type="button">إعادة المحاولة</button> <a class="button secondary" href="#/catalog">العودة إلى المكتبة</a></div>`;
