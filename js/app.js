@@ -178,10 +178,6 @@ function getHashRoute() {
   return { name:parts[0] && parts[0] !== "/" ? parts[0] : "home", id:parts[1] ? decodeURIComponent(parts[1]) : "" };
 }
 
-function skeletons(count=8) {
-  return `<div class="book-grid">${Array.from({length:count},() => `<div class="book-card"><div class="cover"><span class="cover-fallback">جارٍ التحميل</span></div><div class="book-card-body"><h3>جارٍ تحميل الكتاب</h3></div></div>`).join("")}</div>`;
-}
-
 function subjects() {
   return [...new Set(state.books.map((book) => book.subject).filter(Boolean))].sort((a,b) => a.localeCompare(b,"ar"));
 }
@@ -513,7 +509,7 @@ async function renderReader(id) {
         </div>
       </header>
       <div class="reader-progress" aria-hidden="true"><span id="reader-progress"></span></div>
-      <p class="reader-status" id="reader-status" role="status" aria-live="polite">جارٍ الاتصال بمصدر الكتاب…</p>
+      <p class="reader-status" id="reader-status" data-loading="true" role="status" aria-live="polite">جارٍ الاتصال بمصدر الكتاب…</p>
       <div class="pdf-stage" id="pdf-stage" tabindex="0" aria-label="صفحة الكتاب. استخدم الأسهم أو عجلة الفأرة للتنقل."></div>
       <nav class="page-toolbar" aria-label="التنقل بين الصفحات">
         <button class="reader-button" id="prev-page" type="button" aria-label="الصفحة السابقة" title="الصفحة السابقة">‹</button>
@@ -523,7 +519,6 @@ async function renderReader(id) {
       </nav>
     </div>`;
   const stage=document.querySelector("#pdf-stage");
-  await initPDFJS(pdfURL(book.id),stage,book);
   document.querySelector("#fullscreen")?.addEventListener("click",async()=>{
     try {
       if(document.fullscreenElement) await document.exitFullscreen();
@@ -533,6 +528,7 @@ async function renderReader(id) {
       toast("تعذّر تفعيل وضع ملء الشاشة.", "error");
     }
   });
+  await initPDFJS(pdfURL(book.id),stage,book);
 }
 
 async function initPDFJS(url,stage,book) {
@@ -579,6 +575,7 @@ async function initPDFJS(url,stage,book) {
     const message=typeof error?.userMessage==="string"
       ? error.userMessage
       : "تعذّر تحميل هذا الكتاب حالياً. بقي ظاهراً في المكتبة ويمكنك إعادة المحاولة.";
+    status.dataset.loading="false";
     status.textContent="تعذّر تحميل الكتاب.";
     stage.innerHTML=`<div class="error-state"><strong>تعذّر فتح ملف PDF</strong><p>${escapeHTML(message)}</p><p>لم يُحذف الكتاب من الفهرس.</p><button class="button" id="reader-retry" type="button">إعادة المحاولة</button> <a class="button secondary" href="#/catalog">العودة إلى المكتبة</a></div>`;
     stage.querySelector("#reader-retry")?.addEventListener("click",()=>{
@@ -615,6 +612,8 @@ async function initPDFJS(url,stage,book) {
       if(!stage.isConnected) return;
       const version=++renderVersion;
       renderTask?.cancel();
+      status.dataset.loading="true";
+      status.textContent="جارٍ عرض الصفحة…";
       const page=await pdf.getPage(pageNumber);
       if(version!==renderVersion||!stage.isConnected) return;
       const viewport=page.getViewport({scale:1});
@@ -638,6 +637,7 @@ async function initPDFJS(url,stage,book) {
       }
       if(!stage.isConnected||version!==renderVersion) return;
       state.failedBooks.delete(book.id);
+      status.dataset.loading="false";
       status.textContent=`صفحة ${pageNumber} من ${pdf.numPages}`;
       updateControls();
     }
@@ -710,13 +710,20 @@ async function route() {
   window.scrollTo({top:0,behavior:"instant"});
 }
 
-async function init() {
-  main.innerHTML=`<div class="container" style="padding:3rem 0">${skeletons()}</div>`;
-  try { state.books=await loadBooks(); await route(); }
-  catch(error) {
+async function loadCatalogAndRoute() {
+  main.innerHTML=`<section class="loading-state" role="status" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span><strong>جارٍ تجهيز رفوف المكتبة</strong><span>نحمّل فهرس الكتب وبيانات مصدرها.</span></section>`;
+  try {
+    state.books=await loadBooks();
+    await route();
+  } catch(error) {
     console.error("Library initialization failed.", error);
-    main.innerHTML=`<div class="container" style="padding:3rem 0"><div class="error-state"><strong>تعذّر تحميل المكتبة</strong><p>تعذّر جلب بيانات الكتب ومصدرها. تحقق من الاتصال ثم أعد المحاولة.</p></div></div>`;
+    main.innerHTML=`<div class="container" style="padding:3rem 0"><div class="error-state"><strong>تعذّر تحميل المكتبة</strong><p>تعذّر جلب بيانات الكتب ومصدرها. تحقق من الاتصال ثم أعد المحاولة.</p><button class="button" id="retry-catalog" type="button">إعادة المحاولة</button></div></div>`;
+    main.querySelector("#retry-catalog")?.addEventListener("click",loadCatalogAndRoute);
   }
+}
+
+async function init() {
+  await loadCatalogAndRoute();
 
   const savedTheme=localStorage.getItem("theme");
   if(savedTheme==="dark") document.documentElement.dataset.theme="dark";

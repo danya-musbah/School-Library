@@ -135,7 +135,7 @@ h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwar
 .tool button:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
 .tool button span{font-size:19px;transition:transform .3s}.tool button em{font-style:normal}
 .tool button.on{color:#18a2d9}.tool button.on span{transform:scale(1.15)}.tool button[data-a=save].on{color:#65b8e4}
-.hh{position:absolute;bottom:100%;left:50%;font-size:18px;color:#ff6b81;pointer-events:none;animation:hh 1.1s ease-out forwards}
+.hh{position:absolute;bottom:100%;left:50%;font-size:18px;color:#18a2d9;pointer-events:none;animation:hh 1.1s ease-out forwards}
 @keyframes hh{to{transform:translate(var(--dx),-90px) scale(1.4);opacity:0}}
 .toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);left:50%;translate:-50% 0;z-index:7;background:#e8f3fa;color:#193247;padding:9px 22px;border-radius:30px;font-size:14px;font-weight:600;opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
@@ -239,7 +239,7 @@ footer{overflow:hidden;background:#102b42;color:#eaf4fb}
 .info-item{border-radius:9px;background:color-mix(in srgb,var(--teal) 4%,var(--bg))}
 .association-panel{border-color:var(--line);background:color-mix(in srgb,var(--teal) 4%,var(--bg))}
 .reader-shell{--pbg:#edf3f7;--ptx:#193247;--pac:#055ba6;min-height:100vh;min-height:100svh;padding:0 0 16px;background:var(--pbg);color:var(--ptx)}
-.reader-toolbar{position:sticky;top:0;z-index:5;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(16px,3vw) 8px;background:color-mix(in srgb,var(--pbg) 95%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.reader-toolbar{position:sticky;top:0;inset-inline:auto;z-index:5;width:100%;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(16px,3vw) 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:color-mix(in srgb,var(--pbg) 95%,transparent);backdrop-filter:blur(12px)}
 .reader-close{color:var(--teal);text-decoration:none;font-weight:600;white-space:nowrap}
 .reader-close:first-letter{font-size:22px}
 .reader-title{overflow:hidden;margin:0;color:var(--ptx);font:600 clamp(15px,2vw,20px)/1.4 "Cairo","Segoe UI",sans-serif;white-space:nowrap;text-overflow:ellipsis}
@@ -260,6 +260,11 @@ footer{overflow:hidden;background:#102b42;color:#eaf4fb}
 .reader-shell:fullscreen .pdf-stage{height:calc(100vh - 172px);border-radius:0}
 .toast-region .toast{border-radius:9px;background:#055ba6;color:#fff}
 .toast-region .toast.error{background:#9e2a2a}
+.loading-state{min-height:58svh;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;color:var(--text);text-align:center}
+.loading-state>span:last-child{font-size:14px;opacity:.72}
+.loading-spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+.reader-status[data-loading="true"]::before{content:"";display:inline-block;width:11px;height:11px;margin-inline-end:8px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;vertical-align:-1px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 input,select{font:inherit}
 input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:1px}
 @media(max-width:760px){

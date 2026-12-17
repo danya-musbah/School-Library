@@ -75,17 +75,24 @@ export function validateDriveFiles(value) {
 
 export function reconcileDriveBooks(books, driveFiles) {
   const byKey = new Map();
+  const byFileId = new Map();
   books.forEach((book) => {
     const key = `${normalize(book.grade)}|${normalize(book.title)}`;
     if (!byKey.has(key)) byKey.set(key, []);
     byKey.get(key).push(book);
+    if (book.fileId) {
+      if (!byFileId.has(book.fileId)) byFileId.set(book.fileId, []);
+      byFileId.get(book.fileId).push(book);
+    }
   });
   const usedBookIds = new Set();
   const reconciled = driveFiles.map((file) => {
     const title = file.name.replace(/\.pdf$/i, "");
     const key = `${normalize(file.grade)}|${normalize(title)}`;
-    const book = byKey.get(key)?.find((candidate) => !usedBookIds.has(candidate.id));
-    if (book) usedBookIds.add(book.id);
+    const recordsForFile = byFileId.get(file.fileId) || [];
+    const book = byKey.get(key)?.find((candidate) => !usedBookIds.has(candidate.id))
+      || recordsForFile.find((candidate) => !usedBookIds.has(candidate.id));
+    if (book) recordsForFile.forEach((candidate) => usedBookIds.add(candidate.id));
     const grade = book?.grade || file.grade;
     return {
       ...book,
@@ -97,7 +104,7 @@ export function reconcileDriveBooks(books, driveFiles) {
       term: book?.term || "غير محدد",
       type: book?.type || "غير محدد",
       format: book?.format || "pdf",
-      cover: book?.cover || null,
+      cover: book?.cover || recordsForFile.find((candidate) => candidate.cover)?.cover || null,
       fileId: file.fileId,
       fileSource: "drive",
       fileStatus: "source-listed",
