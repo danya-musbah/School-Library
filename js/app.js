@@ -1,12 +1,7 @@
 import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, coverMarkup } from "./library.js";
-import { getCachedCover, storeCachedCover } from "./cover-cache.js";
 
 const main = document.querySelector("#main");
 const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Set() };
-const coverTasks = new Map();
-const coverQueue = [];
-let activeCoverJobs = 0;
-let coverObserver;
 let pdfjsPromise;
 
 function toast(message, type="") {
@@ -158,160 +153,19 @@ function getPDFJS() {
   return pdfjsPromise;
 }
 
-async function renderCoverFromPDF(book) {
-  const pdfjs = await getPDFJS();
-  const loadingTask = pdfjs.getDocument({
-    url:pdfURL(book.id),
-    rangeChunkSize:65536,
-    disableStream:true,
-    disableAutoFetch:true
-  });
-  let pdf;
-  let dataURL;
-  try {
-    pdf = await loadingTask.promise;
-    const page = await pdf.getPage(1);
-    const pageViewport = page.getViewport({ scale:1 });
-    const scale = Math.min(1, 320 / pageViewport.width, 440 / pageViewport.height);
-    const viewport = page.getViewport({ scale });
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.ceil(viewport.width);
-    canvas.height = Math.ceil(viewport.height);
-    const context = canvas.getContext("2d", { alpha:false });
-    if (!context) throw new Error("Canvas 2D context is unavailable.");
-    context.fillStyle = "#fff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    await page.render({ canvasContext:context, viewport }).promise;
-    dataURL = canvas.toDataURL("image/webp", 0.78);
-    if (!dataURL.startsWith("data:image/webp")) dataURL = canvas.toDataURL("image/jpeg", 0.78);
-  } finally {
-    try {
-      await (pdf ? pdf.destroy() : loadingTask.destroy());
-    } catch (error) {
-      console.warn("Could not release the PDF.js cover-render task.", { bookId:book.id, error });
-    }
-  }
-  return dataURL;
-}
-
-async function getOrCreateCover(book, key) {
-  try {
-    const cached = await getCachedCover(key);
-    if (cached) return cached;
-  } catch (error) {
-    console.warn("Could not read the generated-cover cache.", { bookId:book.id, error });
-  }
-
-  const dataURL = await renderCoverFromPDF(book);
-  try {
-    await storeCachedCover(key, dataURL);
-  } catch (error) {
-    console.warn("Could not save the generated-cover cache.", { bookId:book.id, error });
-  }
-  return dataURL;
-}
-
-function pumpCoverQueue() {
-  while (activeCoverJobs < 2 && coverQueue.length) {
-    const job = coverQueue.shift();
-    activeCoverJobs++;
-    getOrCreateCover(job.book, job.key).then(job.resolve, job.reject).finally(() => {
-      activeCoverJobs--;
-      pumpCoverQueue();
-    });
-  }
-}
-
-function displayGeneratedCover(target, book, dataURL) {
-  if (!target.isConnected) return;
-  const image = document.createElement("img");
-  image.loading = "lazy";
-  image.decoding = "async";
-  image.dataset.coverBookId = book.id;
-  image.dataset.coverGenerated = "true";
-  image.alt = `غلاف ${book.title}`;
-  image.src = dataURL;
-  image.addEventListener("error", () => {
-    const fallback = document.createElement("template");
-    fallback.innerHTML = coverMarkup({ ...book, cover:null });
-    const node = fallback.content.firstElementChild;
-    if (node) {
-      node.dataset.coverRetry = "false";
-      image.replaceWith(node);
-    }
-  }, { once:true });
-  target.replaceWith(image);
-  image.parentElement?.classList.add("has-cover");
-}
-
-function scheduleCoverExtraction(book, target) {
-  if (!book.fileId || !["source-listed","source-unverified"].includes(book.fileStatus)) return;
-  const key = `${book.id}:${book.fileId}`;
-  let task = coverTasks.get(key);
-  if (!task) {
-    task = new Promise((resolve, reject) => {
-      coverQueue.push({ book, key, resolve, reject });
-      pumpCoverQueue();
-    });
-    coverTasks.set(key, task);
-  }
-  task.then((dataURL) => displayGeneratedCover(target, book, dataURL)).catch((error) => {
-    console.warn("Could not extract the first-page cover; keeping the text fallback.", {
-      bookId:book.id,
-      fileId:book.fileId,
-      error
-    });
-  });
-}
-
-function observeBookCover(element) {
-  if (!element.dataset.coverBookId || element.dataset.coverRetry === "false") return;
-  const book = bookById(element.dataset.coverBookId);
-  if (!book || (book.cover && element.dataset.coverOriginalFailed !== "true")) return;
-  if (!("IntersectionObserver" in window)) {
-    const bounds = element.getBoundingClientRect();
-    if (bounds.bottom >= 0 && bounds.top <= innerHeight) scheduleCoverExtraction(book, element);
-    return;
-  }
-  if (!coverObserver) {
-    coverObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        coverObserver.unobserve(entry.target);
-        const visibleBook = bookById(entry.target.dataset.coverBookId);
-        if (visibleBook) scheduleCoverExtraction(visibleBook, entry.target);
-      });
-    }, { rootMargin:"160px 0px" });
-  }
-  coverObserver.observe(element);
-}
-
 function bindCoverErrors(root) {
   root.querySelectorAll("img[data-cover-book-id]").forEach((image) => {
     image.addEventListener("error", () => {
       const book = bookById(image.dataset.coverBookId);
       if (!book) return;
-      if (image.dataset.coverGenerated === "true") {
-        const fallback = document.createElement("template");
-        fallback.innerHTML = coverMarkup({ ...book, cover:null });
-        const node = fallback.content.firstElementChild;
-        if (node) {
-          node.dataset.coverRetry = "false";
-          image.replaceWith(node);
-        }
-        return;
-      }
       const fallback = document.createElement("template");
       fallback.innerHTML = coverMarkup({ ...book, cover:null });
       const node = fallback.content.firstElementChild;
       if (!node) return;
-      node.dataset.coverOriginalFailed = "true";
       image.parentElement?.classList.remove("has-cover");
       image.replaceWith(node);
-      observeBookCover(node);
     }, { once:true });
   });
-  root.querySelectorAll(".cover-fallback[data-cover-book-id]").forEach(observeBookCover);
 }
 
 function bookById(id) {
@@ -336,7 +190,7 @@ function buildHeroScene() {
   const scene=document.querySelector("#scene");
   if(!scene) return;
   const NS="http://www.w3.org/2000/svg";
-  const pal=["#e9a23b","#3d9a96","#d9769a","#c8452f","#7c2c52","#2f7f88","#d4771f","#5b7fc7","#6a2e4a","#5bb3a8","#8a6bbf","#a8842f"];
+  const pal=["#055ba6","#0568a6","#18a2d9","#397cc0","#72b9d8","#274f78","#4b94bd","#306a9c"];
   let seed=7;
   const random=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
   let seedIndex=0;
@@ -633,6 +487,7 @@ async function renderDetails(id) {
         </div>
         <div class="detail-actions">
           <a class="button" href="#/read/${encodeURIComponent(book.id)}">قراءة داخل المكتبة</a>
+          <a class="button secondary" href="${escapeHTML(pdfURL(book.id))}" download="${escapeHTML(book.title)}.pdf">تنزيل PDF</a>
           <button class="button secondary" id="detail-share" type="button">مشاركة</button>
         </div>
       </section>
@@ -645,21 +500,39 @@ async function renderReader(id) {
   const book=bookById(id);
   if (!book) { renderNotFound("تعذر العثور على الكتاب"); return; }
   main.innerHTML=`
-    <div class="container reader-shell">
-      <div class="reader-header"><a class="reader-back" href="#/catalog">العودة إلى المكتبة</a><h1 class="reader-title">${escapeHTML(book.title)}</h1><div class="reader-controls">
-        <button class="button secondary" id="zoom-out" type="button">تصغير</button>
-        <button class="button secondary" id="zoom-in" type="button">تكبير</button>
-        <button class="button secondary" id="prev-page" type="button">السابقة</button>
-        <label class="page-control">الصفحة <input id="page-number" type="number" min="1" value="1" dir="ltr" aria-label="رقم الصفحة"> <span id="page-total" dir="ltr"></span></label>
-        <button class="button secondary" id="next-page" type="button">التالية</button>
-        <button class="button secondary" id="fullscreen" type="button">ملء الشاشة</button>
-      </div></div>
-      <div class="reader-status" id="reader-status" role="status" aria-live="polite">جارٍ الاتصال بمصدر الكتاب…</div>
-      <div class="pdf-stage" id="pdf-stage"></div>
+    <section class="reader-shell" aria-label="قارئ الكتاب">
+      <header class="reader-toolbar">
+        <a class="reader-close" href="#/book/${encodeURIComponent(book.id)}" aria-label="إغلاق القارئ" title="إغلاق القارئ">× <span>إغلاق</span></a>
+        <h1 class="reader-title">${escapeHTML(book.title)}</h1>
+        <div class="reader-tools">
+          <button class="reader-button" id="fit-width" type="button" title="ملاءمة العرض" aria-label="ملاءمة العرض">↔</button>
+          <button class="reader-button" id="fit-page" type="button" title="ملاءمة الصفحة" aria-label="ملاءمة الصفحة">□</button>
+          <button class="reader-button" id="zoom-out" type="button" title="تصغير" aria-label="تصغير">−</button>
+          <button class="reader-button" id="zoom-in" type="button" title="تكبير" aria-label="تكبير">+</button>
+          <button class="reader-button" id="fullscreen" type="button" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button>
+        </div>
+      </header>
+      <div class="reader-progress" aria-hidden="true"><span id="reader-progress"></span></div>
+      <p class="reader-status" id="reader-status" role="status" aria-live="polite">جارٍ الاتصال بمصدر الكتاب…</p>
+      <div class="pdf-stage" id="pdf-stage" tabindex="0" aria-label="صفحة الكتاب. استخدم الأسهم أو عجلة الفأرة للتنقل."></div>
+      <nav class="page-toolbar" aria-label="التنقل بين الصفحات">
+        <button class="reader-button" id="prev-page" type="button" aria-label="الصفحة السابقة" title="الصفحة السابقة">‹</button>
+        <label class="page-number-label">صفحة <input id="page-number" type="number" min="1" value="1" dir="ltr" aria-label="رقم الصفحة للانتقال المباشر"> <span id="page-total" dir="ltr"></span></label>
+        <button class="reader-button" id="next-page" type="button" aria-label="الصفحة التالية" title="الصفحة التالية">›</button>
+        <input id="page-slider" class="page-slider" type="range" min="1" max="1" value="1" aria-label="مؤشر تقدم القراءة">
+      </nav>
     </div>`;
   const stage=document.querySelector("#pdf-stage");
   await initPDFJS(pdfURL(book.id),stage,book);
-  document.querySelector("#fullscreen").addEventListener("click",()=>{const target=stage; if(target.requestFullscreen) target.requestFullscreen();});
+  document.querySelector("#fullscreen")?.addEventListener("click",async()=>{
+    try {
+      if(document.fullscreenElement) await document.exitFullscreen();
+      else await document.querySelector(".reader-shell")?.requestFullscreen();
+    } catch(error) {
+      console.error("Could not change reader fullscreen mode.",error);
+      toast("تعذّر تفعيل وضع ملء الشاشة.", "error");
+    }
+  });
 }
 
 async function initPDFJS(url,stage,book) {
@@ -668,15 +541,29 @@ async function initPDFJS(url,stage,book) {
   let pdf;
   let renderTask;
   let resizeTimer;
+  let renderTimer;
   let pageNumber=1;
   let scale=1;
+  let fitMode="page";
+  let renderVersion=0;
+  let lastWheelTime=0;
+  let pointerStart=null;
   let resizeHandler;
+  let keyHandler=()=>{};
+  let wheelHandler=()=>{};
+  let pointerDown=()=>{};
+  let pointerUp=()=>{};
   const cleanup=()=>{
     clearTimeout(resizeTimer);
+    clearTimeout(renderTimer);
     if(resizeHandler) window.removeEventListener("resize",resizeHandler);
+    window.removeEventListener("keydown",keyHandler);
+    stage.removeEventListener("wheel",wheelHandler);
+    stage.removeEventListener("pointerdown",pointerDown);
+    stage.removeEventListener("pointerup",pointerUp);
     renderTask?.cancel();
-    loadingTask?.destroy();
-    pdf?.destroy();
+    loadingTask?.destroy().catch((error)=>console.warn("Could not stop the PDF loading task.",error));
+    pdf?.destroy().catch((error)=>console.warn("Could not close the PDF document.",error));
   };
   state.readerCleanup=cleanup;
   const setStatusError=(error)=>{
@@ -693,60 +580,55 @@ async function initPDFJS(url,stage,book) {
       ? error.userMessage
       : "تعذّر تحميل هذا الكتاب حالياً. بقي ظاهراً في المكتبة ويمكنك إعادة المحاولة.";
     status.textContent="تعذّر تحميل الكتاب.";
-    stage.innerHTML=`<div class="error-state"><strong>تعذّر فتح ملف PDF</strong><p>${escapeHTML(message)}</p><p>لم يُحذف الكتاب من الفهرس.</p><a class="button" href="#/catalog">العودة إلى المكتبة</a></div>`;
+    stage.innerHTML=`<div class="error-state"><strong>تعذّر فتح ملف PDF</strong><p>${escapeHTML(message)}</p><p>لم يُحذف الكتاب من الفهرس.</p><button class="button" id="reader-retry" type="button">إعادة المحاولة</button> <a class="button secondary" href="#/catalog">العودة إلى المكتبة</a></div>`;
+    stage.querySelector("#reader-retry")?.addEventListener("click",()=>{
+      cleanup();
+      stage.innerHTML="";
+      status.textContent="جارٍ إعادة الاتصال بمصدر الكتاب…";
+      initPDFJS(url,stage,book);
+    });
   };
   try {
     const pdfjs=await getPDFJS();
-    const probe=await fetch(url,{headers:{Range:"bytes=0-4"}});
-    if(!probe.ok){
-      let payload=null;
-      try { payload=await probe.json(); } catch(parseError) {
-        console.error("The PDF proxy returned a non-JSON error response.", parseError);
-      }
-      const detail=typeof payload?.error==="string"?payload.error:"";
-      const error=new Error(`PDF proxy HTTP ${probe.status}${detail?`: ${detail}`:""}`);
-      error.httpStatus=probe.status;
-      error.userMessage=detail||"تعذّر الوصول إلى مصدر هذا الكتاب حالياً. أعد المحاولة لاحقاً.";
-      throw error;
-    }
-    const probeType=probe.headers.get("content-type")?.toLowerCase()||"";
-    if(!probeType.includes("application/pdf")&&!probeType.includes("application/octet-stream")){
-      await probe.body?.cancel();
-      const error=new Error(`Unexpected PDF response content type: ${probeType||"(empty)"}`);
-      error.userMessage="لم يُرجع المصدر ملف PDF صالحاً. بقي الكتاب في الفهرس ويمكن إعادة المحاولة.";
-      throw error;
-    }
-    const reader=probe.body?.getReader();
-    if(!reader) throw new Error("The PDF response body is not readable.");
-    const firstChunk=await reader.read();
-    await reader.cancel();
-    if(!firstChunk.value||new TextDecoder().decode(firstChunk.value.subarray(0,5))!=="%PDF-"){
-      const error=new Error("The PDF response did not contain the %PDF- signature.");
-      error.userMessage="الملف المتاح ليس PDF صالحاً. بقي الكتاب ظاهراً في المكتبة.";
-      throw error;
-    }
+    status.textContent="جارٍ تحميل فهرس صفحات الكتاب…";
     loadingTask=pdfjs.getDocument({url,rangeChunkSize:65536,disableStream:true,disableAutoFetch:true});
     pdf=await loadingTask.promise;
-    stage.innerHTML=`<canvas id="pdf-canvas"></canvas>`;
+    stage.innerHTML=`<canvas id="pdf-canvas" aria-label="صفحة PDF"></canvas>`;
     const canvas=stage.querySelector("canvas");
-    document.querySelector("#page-total").textContent=`/ ${pdf.numPages}`;
+    const total=document.querySelector("#page-total");
     const pageInput=document.querySelector("#page-number");
+    const pageSlider=document.querySelector("#page-slider");
+    const progress=document.querySelector("#reader-progress");
     const previous=document.querySelector("#prev-page");
     const next=document.querySelector("#next-page");
+    pageInput.max=String(pdf.numPages);
+    pageSlider.max=String(pdf.numPages);
+    total.textContent=`/ ${pdf.numPages}`;
     const updateControls=()=>{
       previous.disabled=pageNumber<=1;
       next.disabled=pageNumber>=pdf.numPages;
       pageInput.value=String(pageNumber);
+      pageSlider.value=String(pageNumber);
+      progress.style.width=`${pageNumber/pdf.numPages*100}%`;
     };
     async function renderPage() {
       if(!stage.isConnected) return;
+      const version=++renderVersion;
       renderTask?.cancel();
       const page=await pdf.getPage(pageNumber);
+      if(version!==renderVersion||!stage.isConnected) return;
       const viewport=page.getViewport({scale:1});
-      const fit=Math.min((stage.clientWidth-32)/viewport.width,(stage.clientHeight-32)/viewport.height);
+      const widthFit=(stage.clientWidth-40)/viewport.width;
+      const pageFit=Math.min(widthFit,(stage.clientHeight-40)/viewport.height);
+      const fit=fitMode==="width"?widthFit:pageFit;
       const renderViewport=page.getViewport({scale:Math.max(.1,fit)*scale});
-      canvas.width=renderViewport.width; canvas.height=renderViewport.height;
-      const currentTask=page.render({canvasContext:canvas.getContext("2d"),viewport:renderViewport});
+      const outputScale=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.ceil(renderViewport.width*outputScale);
+      canvas.height=Math.ceil(renderViewport.height*outputScale);
+      canvas.style.width=`${Math.ceil(renderViewport.width)}px`;
+      canvas.style.height=`${Math.ceil(renderViewport.height)}px`;
+      const context=canvas.getContext("2d",{alpha:false});
+      const currentTask=page.render({canvasContext:context,viewport:renderViewport,transform:outputScale===1?null:[outputScale,0,0,outputScale,0,0]});
       renderTask=currentTask;
       try {
         await currentTask.promise;
@@ -754,17 +636,53 @@ async function initPDFJS(url,stage,book) {
         if(error.name==="RenderingCancelledException") return;
         throw error;
       }
-      if(!stage.isConnected) return;
+      if(!stage.isConnected||version!==renderVersion) return;
       state.failedBooks.delete(book.id);
       status.textContent=`صفحة ${pageNumber} من ${pdf.numPages}`;
       updateControls();
     }
     const rerender=()=>renderPage().catch(setStatusError);
-    previous.onclick=()=>{if(pageNumber>1){pageNumber--;rerender();}};
-    next.onclick=()=>{if(pageNumber<pdf.numPages){pageNumber++;rerender();}};
-    pageInput.onchange=()=>{pageNumber=Math.max(1,Math.min(pdf.numPages,Number(pageInput.value)||1));rerender();};
-    document.querySelector("#zoom-in").onclick=()=>{scale=Math.min(3,scale+.2);rerender();};
-    document.querySelector("#zoom-out").onclick=()=>{scale=Math.max(.5,scale-.2);rerender();};
+    const scheduleRender=()=>{clearTimeout(renderTimer);renderTimer=setTimeout(rerender,70);};
+    const goToPage=(value)=>{
+      pageNumber=Math.max(1,Math.min(pdf.numPages,Math.round(Number(value)||1)));
+      updateControls();
+      scheduleRender();
+    };
+    previous.onclick=()=>goToPage(pageNumber-1);
+    next.onclick=()=>goToPage(pageNumber+1);
+    pageInput.onchange=()=>goToPage(pageInput.value);
+    pageInput.onkeydown=(event)=>{if(event.key==="Enter"){event.preventDefault();pageInput.blur();goToPage(pageInput.value);}};
+    pageSlider.oninput=()=>goToPage(pageSlider.value);
+    document.querySelector("#zoom-in").onclick=()=>{fitMode="page";scale=Math.min(3,scale+.2);scheduleRender();};
+    document.querySelector("#zoom-out").onclick=()=>{fitMode="page";scale=Math.max(.5,scale-.2);scheduleRender();};
+    document.querySelector("#fit-width").onclick=()=>{fitMode="width";scale=1;scheduleRender();};
+    document.querySelector("#fit-page").onclick=()=>{fitMode="page";scale=1;scheduleRender();};
+    keyHandler=(event)=>{
+      if(event.altKey||event.ctrlKey||event.metaKey||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(event.target.tagName)) return;
+      if(event.key==="ArrowLeft"||event.key==="PageDown"){event.preventDefault();goToPage(pageNumber+1);}
+      else if(event.key==="ArrowRight"||event.key==="PageUp"){event.preventDefault();goToPage(pageNumber-1);}
+    };
+    wheelHandler=(event)=>{
+      if(event.ctrlKey||Math.abs(event.deltaY)<30) return;
+      const now=Date.now();
+      if(now-lastWheelTime<450) return;
+      lastWheelTime=now;
+      event.preventDefault();
+      goToPage(pageNumber+(event.deltaY>0?1:-1));
+    };
+    pointerDown=(event)=>{pointerStart={x:event.clientX,y:event.clientY};};
+    pointerUp=(event)=>{
+      if(!pointerStart) return;
+      const dx=event.clientX-pointerStart.x;
+      const dy=event.clientY-pointerStart.y;
+      pointerStart=null;
+      if(Math.max(Math.abs(dx),Math.abs(dy))<55) return;
+      goToPage(pageNumber+(Math.abs(dy)>Math.abs(dx)?(dy<0?1:-1):(dx<0?1:-1)));
+    };
+    window.addEventListener("keydown",keyHandler);
+    stage.addEventListener("wheel",wheelHandler,{passive:false});
+    stage.addEventListener("pointerdown",pointerDown);
+    stage.addEventListener("pointerup",pointerUp);
     resizeHandler=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(rerender,150);};
     window.addEventListener("resize",resizeHandler);
     updateControls();
@@ -776,31 +694,6 @@ async function initPDFJS(url,stage,book) {
 
 function renderNotFound(message="الصفحة غير موجودة") {
   main.innerHTML=`<div class="container" style="padding:5rem 0"><div class="error-state"><strong>${escapeHTML(message)}</strong><p>تأكد من الرابط أو ارجع إلى الرئيسية.</p><a class="button" href="#/">العودة للرئيسية</a></div></div>`;
-}
-
-function buildFooterFloor() {
-  const floor=document.querySelector("#fl");
-  if(!floor) return;
-  [40,46,54,64,76].forEach((height,ri)=>{
-    const row=document.createElement("div");
-    row.className="fr";
-    row.style.cssText=`flex:${height} 1 0;--ri:${ri};--d:${ri%2?"70px":"-70px"};margin-inline-start:${-Math.random()*220|0}px`;
-    for(let x=0;x<2600;){
-      const width=(200+Math.random()*240)*(1+ri*.1);
-      const plank=document.createElement("i");
-      plank.className="pk";
-      plank.style.cssText=`--w:${width}px;--h:${22+Math.random()*10|0};--l:${24+Math.random()*13|0}%;--g:${4+Math.random()*5|0}px;--kx:${Math.random()>.7?(15+Math.random()*70|0)+"%":"-99%"}`;
-      row.append(plank);
-      x+=width;
-    }
-    floor.append(row);
-  });
-  const footer=document.querySelector("footer");
-  if(!("IntersectionObserver" in window)){footer?.classList.add("in");return;}
-  const observer=new IntersectionObserver((entries)=>{
-    if(entries[0].isIntersecting){footer.classList.add("in");observer.disconnect();}
-  },{threshold:.2});
-  if(footer) observer.observe(footer);
 }
 
 async function route() {
@@ -819,7 +712,6 @@ async function route() {
 
 async function init() {
   main.innerHTML=`<div class="container" style="padding:3rem 0">${skeletons()}</div>`;
-  buildFooterFloor();
   try { state.books=await loadBooks(); await route(); }
   catch(error) {
     console.error("Library initialization failed.", error);

@@ -64,6 +64,42 @@ test("Google Drive permission and rate-limit statuses remain distinguishable", a
   }
 });
 
+test("repeated page-range requests reuse the validated catalog metadata", async () => {
+  let catalogRequests = 0;
+  let upstreamRequests = 0;
+  const response = await withFetch(async (input, init) => {
+    const url = new URL(input);
+    if (url.pathname === "/books.json") {
+      catalogRequests++;
+      return new Response(JSON.stringify(catalog), { headers:{ "Content-Type":"application/json" } });
+    }
+    upstreamRequests++;
+    assert.equal(new Headers(init.headers).get("Range"), `bytes=0-${upstreamRequests+4}`);
+    return new Response(new Uint8Array([37,80,68,70,45]), {
+      status:206,
+      headers:{
+        "Content-Type":"application/pdf",
+        "Content-Range":`bytes 0-${upstreamRequests+4}/100`,
+        "Accept-Ranges":"bytes"
+      }
+    });
+  }, async () => {
+    const origin = "https://metadata-cache-test.example";
+    for (const range of ["bytes=0-5", "bytes=0-6"]) {
+      const result = await onRequestGet({
+        request:new Request(`${origin}/api/pdf/${listedBook.id}`, { headers:{ Range:range } }),
+        params:{ bookId:listedBook.id }
+      });
+      assert.equal(result.status, 206);
+      await result.arrayBuffer();
+    }
+  });
+
+  assert.equal(response, undefined);
+  assert.equal(catalogRequests, 1);
+  assert.equal(upstreamRequests, 2);
+});
+
 test("unknown book IDs return a localized 404 without contacting Drive", async () => {
   let upstreamCount = 0;
   const response = await withFetch(async (input) => {
