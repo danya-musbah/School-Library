@@ -3,7 +3,7 @@ import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, nor
 const main = document.querySelector("#main");
 const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map() };
 let pdfjsPromise;
-const PDF_RANGE_CHUNK_SIZE = 65536;
+const PDF_RANGE_CHUNK_SIZE = 524288;
 
 function toast(message, type="") {
   const region = document.querySelector("#toast-region");
@@ -649,7 +649,7 @@ async function initPDFJS(url,stage,book) {
             ? "فرض Google Drive حداً مؤقتاً للطلبات. أعد المحاولة بعد قليل."
             : error?.name==="TypeError"
               ? "تعذّر الاتصال بمصدر الكتاب. تحقق من الإنترنت ثم أعد المحاولة."
-              : error?.message?.includes("نطاق")
+              : /[\u0600-\u06FF]/.test(String(error?.message||""))
                 ? error.message
                 : "تعذّر تحميل ملف PDF من Google Drive. بقي الكتاب ظاهراً في الفهرس.";
     state.failedBooks.set(book.id,message);
@@ -690,6 +690,7 @@ async function initPDFJS(url,stage,book) {
       initialRange.bytes,
       initialRange.bytes.length===initialRange.length
     );
+    let receivedBytes=initialRange.bytes.length;
     rangeTransport.requestDataRange=(begin,end)=>{
       const controller=new AbortController();
       rangeControllers.add(controller);
@@ -697,7 +698,8 @@ async function initPDFJS(url,stage,book) {
         .then(({bytes})=>{
           if(!controller.signal.aborted){
             rangeTransport.onDataRange(begin,bytes);
-            rangeTransport.onDataProgress(bytes.length,initialRange.length);
+            receivedBytes+=bytes.length;
+            rangeTransport.onDataProgress(Math.min(receivedBytes,initialRange.length),initialRange.length);
           }
         })
         .catch((error)=>{

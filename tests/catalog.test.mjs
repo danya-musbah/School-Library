@@ -83,7 +83,7 @@ test("duplicate file IDs prefer the original catalog record with its cover and s
   const file = source.files.find((candidate) => candidate.fileId === "1D6Xo1E1AQIInjIvtfE9ok7rq_8yu824A");
   const records = books.filter((book) => book.fileId === file.fileId);
   const original = records.find((book) => book.cover);
-  const catalog = reconcileDriveBooks(validateBooks(books), [file]);
+  const catalog = reconcileDriveBooks(validateBooks(records), [file]);
 
   assert.ok(original);
   assert.equal(catalog.length, 1);

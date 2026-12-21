@@ -160,7 +160,7 @@ export async function onRequestGet({ request, params }) {
   }
 
   const isDownload = new URL(request.url).searchParams.get("download") === "1";
-  const safeFilename = `${String(downloadName).replace(/[^\x20-\x7E]|["\\;]/g, "_")}.pdf`;
+  const safeFilename = `${String(downloadName).replace(/[^\x20-\x7E]|["\\;/:]/g, "_")}.pdf`;
   const encodedFilename = encodeURIComponent(`${downloadName}.pdf`);
   const responseHeaders = new Headers({
     "Content-Type":"application/pdf",
