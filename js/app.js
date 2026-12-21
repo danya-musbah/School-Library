@@ -1,8 +1,9 @@
 import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, coverMarkup } from "./library.js";
 
 const main = document.querySelector("#main");
-const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Set() };
+const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map() };
 let pdfjsPromise;
+const PDF_RANGE_CHUNK_SIZE = 65536;
 
 function toast(message, type="") {
   const region = document.querySelector("#toast-region");
@@ -138,6 +139,68 @@ async function loadBooks() {
 
 function pdfURL(bookId) {
   return new URL(`../api/pdf/${encodeURIComponent(bookId)}`, import.meta.url).href;
+}
+
+async function pdfResponseError(response) {
+  let message = "";
+  if ((response.headers.get("Content-Type") || "").includes("application/json")) {
+    const body = await response.json();
+    if (typeof body?.error === "string") message = body.error;
+  }
+  const error = new Error(message || `PDF source returned HTTP ${response.status}.`);
+  error.status = response.status;
+  return error;
+}
+
+async function fetchPDFRange(url, begin, end, signal, expectedLength = null) {
+  const response = await fetch(url, {
+    headers:{ Range:`bytes=${begin}-${end - 1}` },
+    signal
+  });
+  if (!response.ok) throw await pdfResponseError(response);
+  if (response.status !== 206) {
+    throw new Error("لم يُرجع مصدر الكتاب نطاق PDF جزئياً؛ أُوقف التحميل لتجنّب تنزيل الملف كاملاً.");
+  }
+  const contentType = (response.headers.get("Content-Type") || "").toLowerCase();
+  if (!contentType.includes("application/pdf") && !contentType.includes("application/octet-stream")) {
+    throw new Error("أعاد مصدر الكتاب محتوى غير PDF.");
+  }
+  const contentRange = response.headers.get("Content-Range") || "";
+  const match = contentRange.match(/^bytes (\d+)-(\d+)\/(\d+)$/i);
+  if (!match || Number(match[1]) !== begin) {
+    throw new Error("أعاد مصدر الكتاب نطاق بيانات غير صالح.");
+  }
+  const rangeEnd = Number(match[2]);
+  const length = Number(match[3]);
+  if (!Number.isSafeInteger(length) || length <= rangeEnd
+    || (expectedLength !== null && length !== expectedLength)) {
+    throw new Error("حجم ملف PDF أو نطاق بياناته غير صالح.");
+  }
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes.length !== rangeEnd - begin + 1) {
+    throw new Error("انقطع تحميل جزء من ملف PDF قبل اكتماله.");
+  }
+  return { bytes, length };
+}
+
+function drivePreviewURL(book) {
+  return /^[A-Za-z0-9_-]{20,}$/.test(book.fileId || "")
+    ? `https://drive.google.com/file/d/${encodeURIComponent(book.fileId)}/preview`
+    : "";
+}
+
+function availabilityMarkup(book) {
+  const failure = state.failedBooks.get(book.id);
+  const status = failure
+    ? `تعذّر فتح الكتاب: ${failure}`
+    : book.fileStatus === "requires-login"
+      ? "تعذّر الوصول في فحص سابق؛ تحقّق من المشاركة عند الفتح"
+      : book.fileStatus === "public"
+        ? "متاح وفق آخر فحص لمصدر Google Drive"
+        : book.fileStatus === "source-listed"
+          ? "مدرج في Google Drive؛ لم يُفحص الاتصال بعد"
+          : "مصدر الكتاب غير مؤكد";
+  return `<span class="availability ${failure || book.fileStatus === "requires-login" ? "unavailable" : ""}">${escapeHTML(status)}</span>`;
 }
 
 function getPDFJS() {
@@ -437,7 +500,7 @@ function applyCatalogFilters() {
         <a class="catalog-grid-cover ${book.cover?"has-cover":""}" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
           ${coverMarkup(book)}
         </a>
-        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(book.grade)} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p><span class="availability ${state.failedBooks.has(book.id)||book.fileStatus!=="source-listed"?"unavailable":""}">${state.failedBooks.has(book.id)?"تعذّر فتح الكتاب سابقاً":book.fileStatus==="source-listed"?"ملف PDF متاح":book.fileStatus==="public"?"ملف PDF متاح للعامة":book.fileStatus==="requires-login"?"يتطلب صلاحية Google Drive":"مصدر الكتاب غير مؤكد"}</span><div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(book.grade)} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
       </article>`;
     }).join("");
     bindCoverErrors(caseEl);
@@ -470,11 +533,13 @@ async function shareBook(book) {
 async function renderDetails(id) {
   const book=bookById(id);
   if (!book) { renderNotFound("تعذر العثور على الكتاب"); return; }
+  const previewURL=drivePreviewURL(book);
   main.innerHTML=`
     <div class="container detail-layout">
       <div class="detail-cover ${book.cover?"has-cover":""}">${coverMarkup(book)}</div>
       <section class="detail-info">
         <p class="eyebrow">${escapeHTML(book.subject)}</p><h1>${escapeHTML(book.title)}</h1>
+        ${availabilityMarkup(book)}
         <div class="info-grid">
           <div class="info-item"><span>الصف</span><strong>${escapeHTML(book.grade)}</strong></div>
           <div class="info-item"><span>الفصل</span><strong>${escapeHTML(book.term)}</strong></div>
@@ -483,7 +548,8 @@ async function renderDetails(id) {
         </div>
         <div class="detail-actions">
           <a class="button" href="#/read/${encodeURIComponent(book.id)}">قراءة داخل المكتبة</a>
-          <a class="button secondary" href="${escapeHTML(pdfURL(book.id))}" download="${escapeHTML(book.title)}.pdf">تنزيل PDF</a>
+          <a class="button secondary" href="${escapeHTML(`${pdfURL(book.id)}?download=1`)}">تنزيل PDF</a>
+          ${previewURL?`<a class="button secondary" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer">معاينة Google Drive</a>`:""}
           <button class="button secondary" id="detail-share" type="button">مشاركة</button>
         </div>
       </section>
@@ -535,9 +601,11 @@ async function initPDFJS(url,stage,book) {
   const status=document.querySelector("#reader-status");
   let loadingTask;
   let pdf;
+  let rangeTransport;
   let renderTask;
   let resizeTimer;
   let renderTimer;
+  const rangeControllers=new Set();
   let pageNumber=1;
   let scale=1;
   let fitMode="page";
@@ -549,6 +617,7 @@ async function initPDFJS(url,stage,book) {
   let wheelHandler=()=>{};
   let pointerDown=()=>{};
   let pointerUp=()=>{};
+  let failureShown=false;
   const cleanup=()=>{
     clearTimeout(resizeTimer);
     clearTimeout(renderTimer);
@@ -558,25 +627,39 @@ async function initPDFJS(url,stage,book) {
     stage.removeEventListener("pointerdown",pointerDown);
     stage.removeEventListener("pointerup",pointerUp);
     renderTask?.cancel();
+    rangeTransport?.abort();
+    rangeControllers.forEach((controller)=>controller.abort());
+    rangeControllers.clear();
     loadingTask?.destroy().catch((error)=>console.warn("Could not stop the PDF loading task.",error));
     pdf?.destroy().catch((error)=>console.warn("Could not close the PDF document.",error));
   };
   state.readerCleanup=cleanup;
   const setStatusError=(error)=>{
-    if(!stage.isConnected) return;
-    state.failedBooks.add(book.id);
+    if(!stage.isConnected||failureShown) return;
+    failureShown=true;
+    const httpStatus=Number(error?.status||error?.httpStatus);
+    const message=typeof error?.userMessage==="string"
+      ? error.userMessage
+      : httpStatus===403
+        ? "رفض Google Drive إتاحة هذا الملف. راجع إعداد المشاركة للعرض العام."
+        : httpStatus===404
+          ? "لم يعثر Google Drive على الملف المرتبط بهذا الكتاب."
+          : httpStatus===429||httpStatus===503
+            ? "فرض Google Drive حداً مؤقتاً للطلبات. أعد المحاولة بعد قليل."
+            : error?.name==="TypeError"
+              ? "تعذّر الاتصال بمصدر الكتاب. تحقق من الإنترنت ثم أعد المحاولة."
+              : error?.message?.includes("نطاق")
+                ? error.message
+                : "تعذّر تحميل ملف PDF من Google Drive. بقي الكتاب ظاهراً في الفهرس.";
+    state.failedBooks.set(book.id,message);
     console.error("PDF reader failed.", {
       bookId:book.id,
       fileId:book.fileId,
       sourceName:book.sourceName,
-      httpStatus:error?.httpStatus,
+      httpStatus,
       error
     });
-    const message=typeof error?.userMessage==="string"
-      ? error.userMessage
-      : error?.status===403||/server response \(403\)/i.test(String(error?.message))
-        ? "يتطلب هذا الملف صلاحية مشاهدة في Google Drive. بقي الكتاب ظاهراً في الفهرس."
-        : "تعذّر تحميل هذا الكتاب حالياً. بقي ظاهراً في المكتبة ويمكنك إعادة المحاولة.";
+    cleanup();
     status.dataset.loading="false";
     status.textContent="تعذّر تحميل الكتاب.";
     stage.innerHTML=`<div class="error-state"><strong>تعذّر فتح ملف PDF</strong><p>${escapeHTML(message)}</p><p>لم يُحذف الكتاب من الفهرس.</p><button class="button" id="reader-retry" type="button">إعادة المحاولة</button> <a class="button secondary" href="#/catalog">العودة إلى المكتبة</a></div>`;
@@ -589,8 +672,44 @@ async function initPDFJS(url,stage,book) {
   };
   try {
     const pdfjs=await getPDFJS();
-    status.textContent="جارٍ تحميل فهرس صفحات الكتاب…";
-    loadingTask=pdfjs.getDocument({url,rangeChunkSize:65536,disableStream:true,disableAutoFetch:true});
+    status.textContent="جارٍ التحقق من ملف Google Drive…";
+    const initialController=new AbortController();
+    rangeControllers.add(initialController);
+    let initialRange;
+    try {
+      initialRange=await fetchPDFRange(url,0,PDF_RANGE_CHUNK_SIZE,initialController.signal);
+    } finally {
+      rangeControllers.delete(initialController);
+    }
+    if (!new TextDecoder().decode(initialRange.bytes.subarray(0,1024)).includes("%PDF-")) {
+      throw new Error("لم يبدأ ملف Google Drive بتوقيع PDF صالح.");
+    }
+    rangeTransport=new pdfjs.PDFDataRangeTransport(
+      initialRange.length,
+      initialRange.bytes,
+      initialRange.bytes.length===initialRange.length
+    );
+    rangeTransport.requestDataRange=(begin,end)=>{
+      const controller=new AbortController();
+      rangeControllers.add(controller);
+      fetchPDFRange(url,begin,end,controller.signal,initialRange.length)
+        .then(({bytes})=>{
+          if(!controller.signal.aborted){
+            rangeTransport.onDataRange(begin,bytes);
+            rangeTransport.onDataProgress(bytes.length,initialRange.length);
+          }
+        })
+        .catch((error)=>{
+          if(!controller.signal.aborted) setStatusError(error);
+        })
+        .finally(()=>rangeControllers.delete(controller));
+    };
+    status.textContent="جارٍ تحميل بيانات صفحات الكتاب عند الطلب…";
+    loadingTask=pdfjs.getDocument({
+      range:rangeTransport,
+      rangeChunkSize:PDF_RANGE_CHUNK_SIZE,
+      disableAutoFetch:true
+    });
     pdf=await loadingTask.promise;
     stage.innerHTML=`<canvas id="pdf-canvas" aria-label="صفحة PDF"></canvas>`;
     const canvas=stage.querySelector("canvas");
@@ -728,12 +847,18 @@ async function init() {
   await loadCatalogAndRoute();
 
   const savedTheme=localStorage.getItem("theme");
-  if(savedTheme==="dark") document.documentElement.dataset.theme="dark";
-  document.querySelector("#theme-toggle")?.addEventListener("click",()=>{
-    const dark=document.documentElement.dataset.theme==="dark";
-    if(dark) delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme="dark";
+  if(savedTheme==="dark"||savedTheme==="light") document.documentElement.dataset.theme=savedTheme;
+  const themeToggle=document.querySelector("#theme-toggle");
+  const updateThemeLabel=()=>{
+    if(themeToggle) themeToggle.textContent=document.documentElement.dataset.theme==="dark"?"الوضع النهاري":"الوضع الليلي";
+  };
+  updateThemeLabel();
+  themeToggle?.addEventListener("click",()=>{
+    const theme=document.documentElement.dataset.theme;
+    const dark=theme==="dark"||(theme!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme=dark?"light":"dark";
     localStorage.setItem("theme",dark?"light":"dark");
+    updateThemeLabel();
   });
 
   let installPrompt=null;

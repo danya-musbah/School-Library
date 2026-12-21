@@ -49,6 +49,7 @@ export async function onRequestGet({ request, params }) {
   }
 
   let fileId;
+  let downloadName = bookId;
   const syntheticId = bookId.match(/^drive-([A-Za-z0-9_-]{20,})$/);
   if (syntheticId) {
     let inventoryResponse;
@@ -69,12 +70,15 @@ export async function onRequestGet({ request, params }) {
       console.error("The Drive allowlist JSON is invalid.", { bookId, error });
       return jsonError("بيانات جرد Google Drive غير صالحة.", 500);
     }
-    if (!Array.isArray(inventory?.files)
-      || !inventory.files.some((file) => file?.fileId === syntheticId[1])) {
+    const listedFile = Array.isArray(inventory?.files)
+      ? inventory.files.find((file) => file?.fileId === syntheticId[1])
+      : null;
+    if (!listedFile) {
       console.error("The synthetic book ID is not in the Drive allowlist.", { bookId });
       return jsonError("هذا الكتاب غير موجود في جرد ملفات PDF المنشور.", 404);
     }
     fileId = syntheticId[1];
+    downloadName = String(listedFile.name || bookId).replace(/\.pdf$/i, "");
   } else {
     let catalogResponse;
     try {
@@ -101,9 +105,6 @@ export async function onRequestGet({ request, params }) {
     const book = Array.isArray(catalog)
       ? catalog.find((item) => item?.id === bookId && ["source-listed","public","requires-login"].includes(item.fileStatus))
       : null;
-    if (book?.fileStatus === "requires-login") {
-      return jsonError("يتطلب ملف الكتاب تسجيل الدخول إلى Google Drive ولا يمكن عرضه للزوار حالياً.", 403);
-    }
     if (!book || !/^[A-Za-z0-9_-]{20,}$/.test(book.fileId || "")) {
       console.error("The requested book has no valid listed PDF source.", {
         bookId,
@@ -113,6 +114,7 @@ export async function onRequestGet({ request, params }) {
       return jsonError("هذا الكتاب غير موجود في جرد ملفات PDF المنشور.", 404);
     }
     fileId = book.fileId;
+    downloadName = book.title || bookId;
   }
 
   const upstreamURL = new URL("https://drive.usercontent.google.com/download");
@@ -157,9 +159,14 @@ export async function onRequestGet({ request, params }) {
     return jsonError("أعاد Google Drive محتوى غير PDF لهذا الكتاب.", 502);
   }
 
+  const isDownload = new URL(request.url).searchParams.get("download") === "1";
+  const safeFilename = `${String(downloadName).replace(/[^\x20-\x7E]|["\\;]/g, "_")}.pdf`;
+  const encodedFilename = encodeURIComponent(`${downloadName}.pdf`);
   const responseHeaders = new Headers({
     "Content-Type":"application/pdf",
-    "Content-Disposition":"inline",
+    "Content-Disposition":isDownload
+      ? `attachment; filename="${safeFilename}"; filename*=UTF-8''${encodedFilename}`
+      : "inline",
     "Cache-Control":"public, max-age=3600",
     "X-Content-Type-Options":"nosniff"
   });
@@ -167,6 +174,7 @@ export async function onRequestGet({ request, params }) {
     const value = upstream.headers.get(header);
     if (value) responseHeaders.set(header, value);
   }
+  if (responseHeaders.has("Content-Length")) responseHeaders.set("Accept-Ranges", "bytes");
   return new Response(upstream.body, {
     status:upstream.status,
     statusText:upstream.statusText,

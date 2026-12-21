@@ -13,7 +13,7 @@ export function canonicalDriveFileId(book) {
   for(const candidate of candidates){
     if(typeof candidate==="string"){
       const text=candidate.trim();
-      if(/^[A-Za-z0-9_-]+$/.test(text)) return text;
+      if(/^[A-Za-z0-9_-]{20,}$/.test(text)) return text;
       const parsed=parseGoogleDriveFileId(text);
       if(parsed) return parsed;
     }
@@ -25,9 +25,10 @@ export function parseGoogleDriveFileId(value) {
   const text=String(value || "").trim();
   if (/^[A-Za-z0-9_-]{20,}$/.test(text)) return text;
   const patterns=[
-    /\/file\/d\/([A-Za-z0-9_-]+)/,
-    /[?&]id=([A-Za-z0-9_-]+)/,
-    /\/d\/([A-Za-z0-9_-]+)/
+    /\/file\/d\/([A-Za-z0-9_-]{20,})/,
+    /\/(?:document|spreadsheets|presentation)\/d\/([A-Za-z0-9_-]{20,})/,
+    /[?&]id=([A-Za-z0-9_-]{20,})/,
+    /\/d\/([A-Za-z0-9_-]{20,})/
   ];
   for(const pattern of patterns){
     const match=text.match(pattern);
