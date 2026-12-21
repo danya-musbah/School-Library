@@ -1,4 +1,4 @@
-import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, coverMarkup } from "./library.js";
+import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, displayGrade, coverMarkup } from "./library.js";
 
 const main = document.querySelector("#main");
 const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map() };
@@ -249,7 +249,7 @@ function buildHeroScene() {
   const scene=document.querySelector("#scene");
   if(!scene) return;
   const NS="http://www.w3.org/2000/svg";
-  const pal=["#055ba6","#0568a6","#18a2d9","#397cc0","#72b9d8","#274f78","#4b94bd","#306a9c"];
+  const pal=["#055ba6","#0568a6","#18a2d9"];
   let seed=7;
   const random=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
   let seedIndex=0;
@@ -270,7 +270,7 @@ function buildHeroScene() {
     const board2=document.createElementNS(NS,"rect");board2.setAttribute("x","150");board2.setAttribute("y",y+11);board2.setAttribute("width","700");board2.setAttribute("height","5");board2.setAttribute("fill","var(--wood2)");
     scene.append(board,board2);
   });
-  [["#72b9d8",283],["#18a2d9",270],["#9bcfe5",257]].forEach(([fill,y])=>{
+  [["#18a2d9",283],["#0568a6",270],["#055ba6",257]].forEach(([fill,y])=>{
     const NS="http://www.w3.org/2000/svg";const rect=document.createElementNS(NS,"rect");
     rect.setAttribute("x","640");rect.setAttribute("y",y);rect.setAttribute("width","84");rect.setAttribute("height","12");rect.setAttribute("rx","1.5");rect.setAttribute("fill",fill);scene.append(rect);
   });
@@ -327,7 +327,7 @@ function buildHomeExtras(books) {
   const spot=document.querySelector("#spot");
   const featured=books.find((book)=>book.fileId) || books[0];
   if(featured && spot){
-    spot.innerHTML=`<a class="spc" href="#/book/${encodeURIComponent(featured.id)}" aria-label="${escapeHTML(featured.title)}"><span class="cv ${featured.cover?"has-cover":""}">${coverMarkup(featured)}</span></a><div><small>كتاب اليوم</small><h2>${escapeHTML(featured.title)}</h2><p>${escapeHTML(featured.grade)} · ${escapeHTML(featured.subject)} — ${escapeHTML(featured.type)} مرتب في مكتبة المدرسة الرقمية.</p><a class="btn" href="#/book/${encodeURIComponent(featured.id)}">اقرأ التفاصيل</a></div>`;
+    spot.innerHTML=`<a class="spc" href="#/book/${encodeURIComponent(featured.id)}" aria-label="${escapeHTML(featured.title)}"><span class="cv ${featured.cover?"has-cover":""}">${coverMarkup(featured)}</span></a><div><small>كتاب اليوم</small><h2>${escapeHTML(featured.title)}</h2><p>${escapeHTML(displayGrade(featured.grade))} · ${escapeHTML(featured.subject)} — ${escapeHTML(featured.type)} مرتب في مكتبة المدرسة الرقمية.</p><a class="btn" href="#/book/${encodeURIComponent(featured.id)}">اقرأ التفاصيل</a></div>`;
   }
   if(spot) bindCoverErrors(spot);
   const marquee=document.querySelector("#mq");
@@ -500,7 +500,7 @@ function applyCatalogFilters() {
         <a class="catalog-grid-cover ${book.cover?"has-cover":""}" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
           ${coverMarkup(book)}
         </a>
-        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(book.grade)} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(displayGrade(book.grade))} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
       </article>`;
     }).join("");
     bindCoverErrors(caseEl);
@@ -509,7 +509,7 @@ function applyCatalogFilters() {
   caseEl.className="case";
   const groups=new Map();
   results.forEach((book)=>{
-    const key=book.grade || "غير مصنف";
+    const key=displayGrade(book.grade);
     if(!groups.has(key)) groups.set(key,[]);
     groups.get(key).push(book);
   });
@@ -541,7 +541,7 @@ async function renderDetails(id) {
         <p class="eyebrow">${escapeHTML(book.subject)}</p><h1>${escapeHTML(book.title)}</h1>
         ${availabilityMarkup(book)}
         <div class="info-grid">
-          <div class="info-item"><span>الصف</span><strong>${escapeHTML(book.grade)}</strong></div>
+          <div class="info-item"><span>الصف أو التصنيف</span><strong>${escapeHTML(displayGrade(book.grade))}</strong></div>
           <div class="info-item"><span>الفصل</span><strong>${escapeHTML(book.term)}</strong></div>
           <div class="info-item"><span>النوع</span><strong>${escapeHTML(book.type)}</strong></div>
           <div class="info-item"><span>المصدر</span><strong>مجلد الكتب المدرسية</strong></div>

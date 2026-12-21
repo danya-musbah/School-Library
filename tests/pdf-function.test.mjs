@@ -64,6 +64,39 @@ test("Google Drive permission and rate-limit statuses remain distinguishable", a
   }
 });
 
+test("previous login-required status is rechecked against Drive and downloads use attachment headers", async () => {
+  const restrictedBook = catalog.find((book) => book.fileStatus === "requires-login");
+  assert.ok(restrictedBook);
+  let upstreamRequest;
+  const response = await withFetch(async (input, init) => {
+    const url = new URL(input);
+    if (url.pathname === "/books.json") {
+      return new Response(JSON.stringify(catalog), { headers:{ "Content-Type":"application/json" } });
+    }
+    upstreamRequest = { url, headers:new Headers(init.headers) };
+    return new Response(new Uint8Array([37,80,68,70,45]), {
+      status:206,
+      headers:{
+        "Content-Type":"application/pdf",
+        "Content-Range":"bytes 0-4/100",
+        "Content-Length":"5",
+        "Accept-Ranges":"bytes"
+      }
+    });
+  }, () => onRequestGet({
+    request:new Request(`https://library.example/api/pdf/${restrictedBook.id}?download=1`, {
+      headers:{ Range:"bytes=0-4" }
+    }),
+    params:{ bookId:restrictedBook.id }
+  }));
+
+  assert.equal(response.status, 206);
+  assert.equal(upstreamRequest.url.searchParams.get("id"), restrictedBook.fileId);
+  assert.match(response.headers.get("Content-Disposition"), /^attachment;/);
+  assert.match(response.headers.get("Content-Disposition"), /filename\*=UTF-8''/);
+  assert.equal(response.headers.get("Accept-Ranges"), "bytes");
+});
+
 test("repeated page-range requests reuse the validated catalog metadata", async () => {
   let catalogRequests = 0;
   let upstreamRequests = 0;

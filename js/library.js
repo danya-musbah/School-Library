@@ -1,5 +1,9 @@
 export const gradeNames = ["الصف الأول","الصف الثاني","الصف الثالث","الصف الرابع","الصف الخامس","الصف السادس","الصف السابع","الصف الثامن","الصف التاسع"];
 
+export function displayGrade(grade) {
+  return gradeNames.includes(grade) ? grade : "كتب عامة";
+}
+
 export function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[char]);
 }
@@ -93,7 +97,10 @@ export function reconcileDriveBooks(books, driveFiles) {
     const recordsForFile = byFileId.get(file.fileId) || [];
     const book = byKey.get(key)?.find((candidate) => !usedBookIds.has(candidate.id))
       || recordsForFile.find((candidate) => !usedBookIds.has(candidate.id));
-    if (book) recordsForFile.forEach((candidate) => usedBookIds.add(candidate.id));
+    if (book) {
+      usedBookIds.add(book.id);
+      recordsForFile.forEach((candidate) => usedBookIds.add(candidate.id));
+    }
     const grade = book?.grade || file.grade;
     return {
       ...book,
@@ -131,5 +138,5 @@ export function coverMarkup(book) {
   const bookId = escapeHTML(book.id || "");
   return book.cover
     ? `<img loading="lazy" decoding="async" data-cover-book-id="${bookId}" src="${escapeHTML(book.cover)}" alt="غلاف ${title}">`
-    : `<div class="cover-fallback" data-cover-book-id="${bookId}" role="img" aria-label="غلاف ${title}"><span class="cover-title">${title}</span><span class="cover-subject">${escapeHTML(book.subject || "المادة غير محددة")}</span><span class="cover-grade">${escapeHTML(book.grade || "الصف غير محدد")}</span></div>`;
+    : `<div class="cover-fallback" data-cover-book-id="${bookId}" role="img" aria-label="غلاف ${title}"><span class="cover-title">${title}</span><span class="cover-subject">${escapeHTML(book.subject || "المادة غير محددة")}</span><span class="cover-grade">${escapeHTML(displayGrade(book.grade))}</span></div>`;
 }

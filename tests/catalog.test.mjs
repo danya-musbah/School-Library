@@ -4,7 +4,10 @@ import { test } from "node:test";
 import {
   gradeNames,
   coverMarkup,
+  canonicalDriveFileId,
+  displayGrade,
   normalize,
+  parseGoogleDriveFileId,
   reconcileDriveBooks,
   validateBooks,
   validateDriveFiles
@@ -43,6 +46,39 @@ test("duplicate source file IDs are rejected", () => {
   assert.throws(() => validateDriveFiles({ files:[file, file] }), /غير صالح أو مكرر/);
 });
 
+test("Google Drive file IDs are extracted from common sharing and document URLs", () => {
+  const fileId = source.files[0].fileId;
+  for (const url of [
+    `https://drive.google.com/file/d/${fileId}/view?usp=sharing`,
+    `https://drive.google.com/open?id=${fileId}`,
+    `https://drive.google.com/uc?export=download&id=${fileId}`,
+    `https://docs.google.com/document/d/${fileId}/edit`
+  ]) {
+    assert.equal(parseGoogleDriveFileId(url), fileId);
+  }
+  assert.equal(canonicalDriveFileId({ fileId }), fileId);
+  assert.equal(canonicalDriveFileId({ fileId:"short-id" }), "");
+});
+
+test("a title/grade match consumes its existing catalog record even when the file ID changed", () => {
+  const file = source.files[0];
+  const staleRecord = {
+    id:"book-existing",
+    title:file.name.replace(/\.pdf$/i, ""),
+    grade:file.grade,
+    subject:"المادة",
+    term:"غير محدد",
+    type:"كتاب الطالب",
+    format:"pdf",
+    fileId:"1".repeat(25)
+  };
+  const catalog = reconcileDriveBooks([staleRecord], [file]);
+
+  assert.equal(catalog.length, 1);
+  assert.equal(catalog[0].id, staleRecord.id);
+  assert.equal(catalog[0].fileId, file.fileId);
+});
+
 test("a Drive file without a matching record remains visible with source metadata", () => {
   const file = source.files[0];
   const [book] = reconcileDriveBooks([], [file]);
@@ -59,12 +95,14 @@ test("books without original artwork receive a complete text cover", () => {
     id:"book-test",
     title:"Title <safe>",
     subject:"Science",
-    grade:"Grade 1",
+    grade:"غير مصنف",
     cover:null
   });
 
   assert.match(markup, /data-cover-book-id="book-test"/);
   assert.match(markup, /Title &lt;safe&gt;/);
   assert.match(markup, /Science/);
-  assert.match(markup, /Grade 1/);
+  assert.match(markup, /كتب عامة/);
+  assert.equal(displayGrade("غير مصنف"), "كتب عامة");
+  assert.ok(gradeNames.every((grade) => displayGrade(grade) === grade));
 });
