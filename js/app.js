@@ -611,6 +611,7 @@ async function initPDFJS(url,stage,book) {
   let fitMode="page";
   let renderVersion=0;
   let lastWheelTime=0;
+  let wheelDelta=0;
   let pointerStart=null;
   let resizeHandler;
   let keyHandler=()=>{};
@@ -784,12 +785,24 @@ async function initPDFJS(url,stage,book) {
       else if(event.key==="ArrowRight"||event.key==="PageUp"){event.preventDefault();goToPage(pageNumber-1);}
     };
     wheelHandler=(event)=>{
-      if(event.ctrlKey||Math.abs(event.deltaY)<30) return;
+      if(event.ctrlKey) return;
+      const hasVerticalOverflow=stage.scrollHeight>stage.clientHeight+1;
+      const canScrollWithinPage=hasVerticalOverflow
+        && ((event.deltaY>0&&stage.scrollTop+stage.clientHeight<stage.scrollHeight-1)
+          ||(event.deltaY<0&&stage.scrollTop>0));
+      if(canScrollWithinPage){
+        lastWheelTime=0;
+        return;
+      }
+      event.preventDefault();
+      wheelDelta+=event.deltaY;
+      if(Math.abs(wheelDelta)<60) return;
       const now=Date.now();
       if(now-lastWheelTime<450) return;
       lastWheelTime=now;
-      event.preventDefault();
-      goToPage(pageNumber+(event.deltaY>0?1:-1));
+      const direction=wheelDelta>0?1:-1;
+      wheelDelta=0;
+      goToPage(pageNumber+direction);
     };
     pointerDown=(event)=>{pointerStart={x:event.clientX,y:event.clientY};};
     pointerUp=(event)=>{

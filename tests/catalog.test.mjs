@@ -79,6 +79,18 @@ test("a title/grade match consumes its existing catalog record even when the fil
   assert.equal(catalog[0].fileId, file.fileId);
 });
 
+test("duplicate file IDs prefer the original catalog record with its cover and stable book ID", () => {
+  const file = source.files.find((candidate) => candidate.fileId === "1D6Xo1E1AQIInjIvtfE9ok7rq_8yu824A");
+  const records = books.filter((book) => book.fileId === file.fileId);
+  const original = records.find((book) => book.cover);
+  const catalog = reconcileDriveBooks(validateBooks(books), [file]);
+
+  assert.ok(original);
+  assert.equal(catalog.length, 1);
+  assert.equal(catalog[0].id, original.id);
+  assert.equal(catalog[0].cover, original.cover);
+});
+
 test("a Drive file without a matching record remains visible with source metadata", () => {
   const file = source.files[0];
   const [book] = reconcileDriveBooks([], [file]);

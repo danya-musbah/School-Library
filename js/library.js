@@ -95,8 +95,8 @@ export function reconcileDriveBooks(books, driveFiles) {
     const title = file.name.replace(/\.pdf$/i, "");
     const key = `${normalize(file.grade)}|${normalize(title)}`;
     const recordsForFile = byFileId.get(file.fileId) || [];
-    const book = byKey.get(key)?.find((candidate) => !usedBookIds.has(candidate.id))
-      || recordsForFile.find((candidate) => !usedBookIds.has(candidate.id));
+    const book = recordsForFile.find((candidate) => !usedBookIds.has(candidate.id))
+      || byKey.get(key)?.find((candidate) => !usedBookIds.has(candidate.id));
     if (book) {
       usedBookIds.add(book.id);
       recordsForFile.forEach((candidate) => usedBookIds.add(candidate.id));
