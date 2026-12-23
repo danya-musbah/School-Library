@@ -134,6 +134,20 @@ export async function onRequestGet({ request, params }) {
     console.error("Could not reach the Google Drive PDF source.", { bookId, fileId, error });
     return jsonError("تعذر الاتصال بمصدر الكتاب في Google Drive.", 502);
   }
+  if (upstream.redirected && upstream.url) {
+    let destination;
+    try {
+      destination = new URL(upstream.url);
+    } catch (error) {
+      console.error("Google Drive returned an invalid redirect URL.", { bookId, fileId, error });
+      return jsonError("أعاد Google Drive رابط تحويل غير صالح لهذا الكتاب.", 502);
+    }
+    if (destination.hostname === "accounts.google.com") {
+      await upstream.body?.cancel();
+      console.error("Google Drive requires sign-in for this PDF.", { bookId, fileId });
+      return jsonError("يتطلب هذا الملف تسجيل الدخول إلى Google. غيّر إعداد المشاركة إلى «أي شخص لديه الرابط» للقراءة العامة.", 403);
+    }
+  }
   const contentType = (upstream.headers.get("Content-Type") || "").toLowerCase();
   if (!upstream.ok) {
     await upstream.body?.cancel();

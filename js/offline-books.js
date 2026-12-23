@@ -1,0 +1,76 @@
+const DATABASE_NAME = "pioneers-library-offline-books";
+const STORE_NAME = "books";
+
+function openDatabase() {
+  if (!globalThis.indexedDB) {
+    return Promise.reject(new Error("IndexedDB is unavailable in this browser."));
+  }
+
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DATABASE_NAME, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(STORE_NAME)) {
+        request.result.createObjectStore(STORE_NAME);
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Could not open offline book storage."));
+    request.onblocked = () => reject(new Error("Offline book storage upgrade is blocked."));
+  });
+}
+
+function transact(mode, action) {
+  return openDatabase().then((database) => new Promise((resolve, reject) => {
+    const transaction = database.transaction(STORE_NAME, mode);
+    let result;
+    let settled = false;
+    const fail = (error) => {
+      if (settled) return;
+      settled = true;
+      database.close();
+      reject(error);
+    };
+
+    transaction.oncomplete = () => {
+      if (settled) return;
+      settled = true;
+      database.close();
+      resolve(result);
+    };
+    transaction.onerror = () => fail(transaction.error || new Error("Offline book storage failed."));
+    transaction.onabort = () => fail(transaction.error || new Error("Offline book storage transaction was aborted."));
+
+    try {
+      const request = action(transaction.objectStore(STORE_NAME));
+      if (request) {
+        request.onsuccess = () => { result = request.result; };
+        request.onerror = () => fail(request.error || new Error("Offline book storage request failed."));
+      }
+    } catch (error) {
+      fail(error);
+    }
+  }));
+}
+
+export function getOfflineBook(bookId) {
+  return transact("readonly", (store) => store.get(bookId));
+}
+
+export function saveOfflineBook(book, blob) {
+  if (!book?.id || !(blob instanceof Blob) || blob.size === 0) {
+    return Promise.reject(new Error("A book ID and non-empty PDF are required."));
+  }
+
+  return transact("readwrite", (store) => store.put({
+    id:book.id,
+    title:book.title,
+    fileId:book.fileId || null,
+    size:blob.size,
+    savedAt:new Date().toISOString(),
+    blob
+  }, book.id));
+}
+
+export function deleteOfflineBook(bookId) {
+  return transact("readwrite", (store) => store.delete(bookId));
+}

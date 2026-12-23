@@ -1,4 +1,5 @@
 import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, displayGrade, coverMarkup } from "./library.js";
+import { getOfflineBook, saveOfflineBook, deleteOfflineBook } from "./offline-books.js";
 
 const main = document.querySelector("#main");
 const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map() };
@@ -12,6 +13,23 @@ function toast(message, type="") {
   item.textContent = message;
   region.append(item);
   setTimeout(() => item.remove(), 4200);
+}
+
+function readLocalPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    console.warn(`Could not read local preference "${key}".`, error);
+    return null;
+  }
+}
+
+function writeLocalPreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn(`Could not save local preference "${key}".`, error);
+  }
 }
 
 function catalogWarningMarkup() {
@@ -350,15 +368,14 @@ function buildHomeExtras(books) {
       requestAnimationFrame(animate);
     });
   });
-  let goalCount=0;
-  try{goalCount=Number(localStorage.getItem("lib-goal"))||0}catch{}
+  let goalCount=Number(readLocalPreference("lib-goal"))||0;
   const renderGoal=()=>{
     document.querySelector(".ring .pr").style.strokeDashoffset=327*(1-Math.min(goalCount,12)/12);
     document.querySelector("#gn").textContent=nf(goalCount)+"/"+nf(12);
     document.querySelector("#gm").textContent=goalCount===0?"هدفك 12 كتاباً هذا العام، ابدأ بأول كتاب اليوم":goalCount<6?"بداية رائعة، واصل!":goalCount<12?"تجاوزت المنتصف، اقتربت من هدفك":"أنجزت هدفك السنوي";
   };
-  document.querySelector("#gadd").onclick=()=>{if(goalCount<12){goalCount++;localStorage.setItem("lib-goal",goalCount);renderGoal();}};
-  document.querySelector("#gres").onclick=()=>{goalCount=0;localStorage.setItem("lib-goal","0");renderGoal();};
+  document.querySelector("#gadd").onclick=()=>{if(goalCount<12){goalCount++;writeLocalPreference("lib-goal",goalCount);renderGoal();}};
+  document.querySelector("#gres").onclick=()=>{goalCount=0;writeLocalPreference("lib-goal","0");renderGoal();};
   observe(document.querySelector("#goal"),renderGoal);
   const cta=document.querySelector("#cta");
   if(cta){
@@ -534,6 +551,14 @@ async function renderDetails(id) {
   const book=bookById(id);
   if (!book) { renderNotFound("تعذر العثور على الكتاب"); return; }
   const previewURL=drivePreviewURL(book);
+  let offlineBook=null;
+  let offlineStorageError=null;
+  try {
+    offlineBook=await getOfflineBook(book.id);
+  } catch(error) {
+    offlineStorageError=error;
+    console.error("Could not check the saved offline copy.", { bookId:book.id, error });
+  }
   main.innerHTML=`
     <div class="container detail-layout">
       <div class="detail-cover ${book.cover?"has-cover":""}">${coverMarkup(book)}</div>
@@ -550,12 +575,61 @@ async function renderDetails(id) {
           <a class="button" href="#/read/${encodeURIComponent(book.id)}">قراءة داخل المكتبة</a>
           <a class="button secondary" href="${escapeHTML(`${pdfURL(book.id)}?download=1`)}">تنزيل PDF</a>
           ${previewURL?`<a class="button secondary" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer">معاينة Google Drive</a>`:""}
+          <button class="button secondary" id="offline-book" type="button" ${offlineStorageError?"disabled":""}>${offlineStorageError?"التخزين المحلي غير متاح":offlineBook?"حذف النسخة دون اتصال":"حفظ للاستخدام دون اتصال"}</button>
           <button class="button secondary" id="detail-share" type="button">مشاركة</button>
         </div>
       </section>
     </div>`;
   bindCoverErrors(main);
   main.querySelector("#detail-share").addEventListener("click",()=>shareBook(book));
+  const offlineButton=main.querySelector("#offline-book");
+  if (offlineStorageError) {
+    toast("تعذّر الوصول إلى التخزين المحلي لهذا الكتاب.", "error");
+  } else {
+    let isSaved=Boolean(offlineBook);
+    offlineButton.addEventListener("click",async()=>{
+      offlineButton.disabled=true;
+      try {
+        if (isSaved) {
+          await deleteOfflineBook(book.id);
+          isSaved=false;
+          offlineButton.textContent="حفظ للاستخدام دون اتصال";
+          toast("تم حذف النسخة المحفوظة من هذا الجهاز.");
+        } else {
+          offlineButton.textContent="جارٍ تنزيل الكتاب…";
+          const response=await fetch(pdfURL(book.id),{cache:"no-store"});
+          if (!response.ok) throw await pdfResponseError(response);
+          const contentType=(response.headers.get("Content-Type")||"").toLowerCase();
+          if (!contentType.includes("application/pdf")&&!contentType.includes("application/octet-stream")) {
+            throw new Error("أعاد مصدر الكتاب محتوى غير PDF؛ لم تُحفظ أي نسخة.");
+          }
+          const blob=await response.blob();
+          const contentLength=Number(response.headers.get("Content-Length"));
+          if (blob.size===0||(Number.isFinite(contentLength)&&contentLength>0&&blob.size!==contentLength)) {
+            throw new Error("لم يكتمل تنزيل ملف PDF؛ لم تُحفظ أي نسخة.");
+          }
+          if (!(await blob.slice(0,5).text()).startsWith("%PDF-")) {
+            throw new Error("لا يحتوي الملف المنزّل على توقيع PDF صالح؛ لم تُحفظ أي نسخة.");
+          }
+          await saveOfflineBook(book,blob);
+          isSaved=true;
+          offlineButton.textContent="حذف النسخة دون اتصال";
+          toast("تم حفظ نسخة الكتاب على هذا الجهاز.");
+        }
+      } catch(error) {
+        console.error("Could not update the offline book copy.", { bookId:book.id, error });
+        const message=error?.name==="QuotaExceededError"
+          ? "لا توجد مساحة تخزين كافية لحفظ هذا الكتاب على الجهاز."
+          : /[\u0600-\u06FF]/.test(String(error?.message||""))
+            ? error.message
+            : "تعذّر حفظ نسخة الكتاب دون اتصال. تحقق من المساحة والاتصال ثم أعد المحاولة.";
+        toast(message,"error");
+        offlineButton.textContent=isSaved?"حذف النسخة دون اتصال":"حفظ للاستخدام دون اتصال";
+      } finally {
+        offlineButton.disabled=false;
+      }
+    });
+  }
 }
 
 async function renderReader(id) {
@@ -594,10 +668,17 @@ async function renderReader(id) {
       toast("تعذّر تفعيل وضع ملء الشاشة.", "error");
     }
   });
-  await initPDFJS(pdfURL(book.id),stage,book);
+  let offlineBook=null;
+  try {
+    offlineBook=await getOfflineBook(book.id);
+  } catch(error) {
+    console.error("Could not check for a saved PDF before opening the reader.", { bookId:book.id, error });
+    toast("تعذّر التحقق من النسخة المحلية؛ ستتم محاولة القراءة عبر الإنترنت.", "error");
+  }
+  await initPDFJS(pdfURL(book.id),stage,book,offlineBook?.blob||null);
 }
 
-async function initPDFJS(url,stage,book) {
+async function initPDFJS(url,stage,book,offlineBlob=null) {
   const status=document.querySelector("#reader-status");
   let loadingTask;
   let pdf;
@@ -673,46 +754,51 @@ async function initPDFJS(url,stage,book) {
   };
   try {
     const pdfjs=await getPDFJS();
-    status.textContent="جارٍ التحقق من ملف Google Drive…";
-    const initialController=new AbortController();
-    rangeControllers.add(initialController);
-    let initialRange;
-    try {
-      initialRange=await fetchPDFRange(url,0,PDF_RANGE_CHUNK_SIZE,initialController.signal);
-    } finally {
-      rangeControllers.delete(initialController);
+    if (offlineBlob) {
+      status.textContent="جارٍ فتح النسخة المحفوظة على هذا الجهاز…";
+      loadingTask=pdfjs.getDocument({ data:new Uint8Array(await offlineBlob.arrayBuffer()) });
+    } else {
+      status.textContent="جارٍ التحقق من ملف Google Drive…";
+      const initialController=new AbortController();
+      rangeControllers.add(initialController);
+      let initialRange;
+      try {
+        initialRange=await fetchPDFRange(url,0,PDF_RANGE_CHUNK_SIZE,initialController.signal);
+      } finally {
+        rangeControllers.delete(initialController);
+      }
+      if (!new TextDecoder().decode(initialRange.bytes.subarray(0,1024)).includes("%PDF-")) {
+        throw new Error("لم يبدأ ملف Google Drive بتوقيع PDF صالح.");
+      }
+      rangeTransport=new pdfjs.PDFDataRangeTransport(
+        initialRange.length,
+        initialRange.bytes,
+        initialRange.bytes.length===initialRange.length
+      );
+      let receivedBytes=initialRange.bytes.length;
+      rangeTransport.requestDataRange=(begin,end)=>{
+        const controller=new AbortController();
+        rangeControllers.add(controller);
+        fetchPDFRange(url,begin,end,controller.signal,initialRange.length)
+          .then(({bytes})=>{
+            if(!controller.signal.aborted){
+              rangeTransport.onDataRange(begin,bytes);
+              receivedBytes+=bytes.length;
+              rangeTransport.onDataProgress(Math.min(receivedBytes,initialRange.length),initialRange.length);
+            }
+          })
+          .catch((error)=>{
+            if(!controller.signal.aborted) setStatusError(error);
+          })
+          .finally(()=>rangeControllers.delete(controller));
+      };
+      status.textContent="جارٍ تحميل بيانات صفحات الكتاب عند الطلب…";
+      loadingTask=pdfjs.getDocument({
+        range:rangeTransport,
+        rangeChunkSize:PDF_RANGE_CHUNK_SIZE,
+        disableAutoFetch:true
+      });
     }
-    if (!new TextDecoder().decode(initialRange.bytes.subarray(0,1024)).includes("%PDF-")) {
-      throw new Error("لم يبدأ ملف Google Drive بتوقيع PDF صالح.");
-    }
-    rangeTransport=new pdfjs.PDFDataRangeTransport(
-      initialRange.length,
-      initialRange.bytes,
-      initialRange.bytes.length===initialRange.length
-    );
-    let receivedBytes=initialRange.bytes.length;
-    rangeTransport.requestDataRange=(begin,end)=>{
-      const controller=new AbortController();
-      rangeControllers.add(controller);
-      fetchPDFRange(url,begin,end,controller.signal,initialRange.length)
-        .then(({bytes})=>{
-          if(!controller.signal.aborted){
-            rangeTransport.onDataRange(begin,bytes);
-            receivedBytes+=bytes.length;
-            rangeTransport.onDataProgress(Math.min(receivedBytes,initialRange.length),initialRange.length);
-          }
-        })
-        .catch((error)=>{
-          if(!controller.signal.aborted) setStatusError(error);
-        })
-        .finally(()=>rangeControllers.delete(controller));
-    };
-    status.textContent="جارٍ تحميل بيانات صفحات الكتاب عند الطلب…";
-    loadingTask=pdfjs.getDocument({
-      range:rangeTransport,
-      rangeChunkSize:PDF_RANGE_CHUNK_SIZE,
-      disableAutoFetch:true
-    });
     pdf=await loadingTask.promise;
     stage.innerHTML=`<canvas id="pdf-canvas" aria-label="صفحة PDF"></canvas>`;
     const canvas=stage.querySelector("canvas");
@@ -861,7 +947,7 @@ async function loadCatalogAndRoute() {
 async function init() {
   await loadCatalogAndRoute();
 
-  const savedTheme=localStorage.getItem("theme");
+  const savedTheme=readLocalPreference("theme");
   if(savedTheme==="dark"||savedTheme==="light") document.documentElement.dataset.theme=savedTheme;
   const themeToggle=document.querySelector("#theme-toggle");
   const updateThemeLabel=()=>{
@@ -872,7 +958,7 @@ async function init() {
     const theme=document.documentElement.dataset.theme;
     const dark=theme==="dark"||(theme!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.dataset.theme=dark?"light":"dark";
-    localStorage.setItem("theme",dark?"light":"dark");
+    writeLocalPreference("theme",dark?"light":"dark");
     updateThemeLabel();
   });
 

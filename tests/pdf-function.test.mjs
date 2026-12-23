@@ -64,6 +64,29 @@ test("Google Drive permission and rate-limit statuses remain distinguishable", a
   }
 });
 
+test("Google sign-in redirects are reported as a sharing permission error", async () => {
+  const signInResponse = new Response("<html>sign in</html>", {
+    status:200,
+    headers:{ "Content-Type":"text/html" }
+  });
+  Object.defineProperties(signInResponse, {
+    redirected:{ value:true },
+    url:{ value:"https://accounts.google.com/signin" }
+  });
+  const response = await withFetch(async (input) => {
+    if (new URL(input).pathname === "/books.json") {
+      return new Response(JSON.stringify(catalog), { headers:{ "Content-Type":"application/json" } });
+    }
+    return signInResponse;
+  }, () => onRequestGet({
+    request:request(listedBook.id),
+    params:{ bookId:listedBook.id }
+  }));
+
+  assert.equal(response.status, 403);
+  assert.match((await response.json()).error, /يتطلب هذا الملف تسجيل الدخول/);
+});
+
 test("previous login-required status is rechecked against Drive and downloads use attachment headers", async () => {
   const restrictedBook = catalog.find((book) => book.fileStatus === "requires-login");
   assert.ok(restrictedBook);
