@@ -1,4 +1,4 @@
-const CACHE_NAME = "pioneers-library-v11";
+const CACHE_NAME = "pioneers-library-v12";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -33,22 +33,21 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
   if (url.pathname.includes("/api/pdf/")) return;
-  if (url.hostname === "drive.google.com" || url.hostname === "lh3.googleusercontent.com") return;
   const networkFirst = request.mode === "navigate"
     || url.pathname.endsWith("/books.json")
     || url.pathname.endsWith("/drive-files.json");
   if (networkFirst) {
     event.respondWith(
-      fetch(request).then((response) => {
+      fetch(request).then(async (response) => {
         if (response.ok && url.origin === self.location.origin) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          await caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
         }
         return response;
       }).catch(async () => {
         const cached = await caches.match(request);
-        return cached || caches.match("./index.html");
+        return cached || (request.mode === "navigate" ? caches.match("./index.html") : Response.error());
       })
     );
     return;
@@ -56,13 +55,15 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((response) => {
+      return fetch(request).then(async (response) => {
         if (response.ok && url.origin === self.location.origin) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          await caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
         }
         return response;
-      }).catch(() => caches.match("./index.html"));
+      }).catch(async () => {
+        const cached = await caches.match(request);
+        return cached || (request.mode === "navigate" ? caches.match("./index.html") : Response.error());
+      });
     })
   );
 });

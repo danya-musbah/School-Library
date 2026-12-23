@@ -722,16 +722,16 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
     const httpStatus=Number(error?.status||error?.httpStatus);
     const message=typeof error?.userMessage==="string"
       ? error.userMessage
-      : httpStatus===403
-        ? "رفض Google Drive إتاحة هذا الملف. راجع إعداد المشاركة للعرض العام."
-        : httpStatus===404
-          ? "لم يعثر Google Drive على الملف المرتبط بهذا الكتاب."
-          : httpStatus===429||httpStatus===503
-            ? "فرض Google Drive حداً مؤقتاً للطلبات. أعد المحاولة بعد قليل."
-            : error?.name==="TypeError"
-              ? "تعذّر الاتصال بمصدر الكتاب. تحقق من الإنترنت ثم أعد المحاولة."
-              : /[\u0600-\u06FF]/.test(String(error?.message||""))
-                ? error.message
+      : /[\u0600-\u06FF]/.test(String(error?.message||""))
+        ? error.message
+        : httpStatus===403
+          ? "رفض Google Drive إتاحة هذا الملف. راجع إعداد المشاركة للعرض العام."
+          : httpStatus===404
+            ? "لم يعثر Google Drive على الملف المرتبط بهذا الكتاب."
+            : httpStatus===429||httpStatus===503
+              ? "فرض Google Drive حداً مؤقتاً للطلبات. أعد المحاولة بعد قليل."
+              : error?.name==="TypeError"
+                ? "تعذّر الاتصال بمصدر الكتاب. تحقق من الإنترنت ثم أعد المحاولة."
                 : "تعذّر تحميل ملف PDF من Google Drive. بقي الكتاب ظاهراً في الفهرس.";
     state.failedBooks.set(book.id,message);
     console.error("PDF reader failed.", {
