@@ -425,7 +425,7 @@ function renderHome() {
     <section class="sec spot rv" id="spot"></section>
     <section class="sec"><h2 class="rv">كيف تعمل المكتبة؟</h2><div class="steps">
       <div class="step rv"><h3>تصفّح الرفوف</h3><p>اختر كتاباً من رفوف مرتبة بالصف والمادة.</p></div>
-      <div class="step rv" style="transition-delay:.15s"><h3>افتح تفاصيل الكتاب</h3><p>لكل كتاب صفحة تعريف وزر لفتحه مباشرة داخل القارئ.</p></div>
+      <div class="step rv" style="transition-delay:.15s"><h3>افتح تفاصيل الكتاب</h3><p>لكل كتاب صفحة تعريف وزر يفتح معاينة Google Drive مباشرة.</p></div>
       <div class="step rv" style="transition-delay:.3s"><h3>اقرأ وشارك</h3><p>اقرأ صفحات الكتاب داخل الموقع وشارك رابط صفحته.</p></div>
     </div></section>
     <section class="mq" id="mq" aria-hidden="true"></section>
@@ -451,7 +451,7 @@ function renderCatalog() {
     ${catalogWarningMarkup()}
     <section class="lib">
       <h2>رفوف المكتبة</h2>
-      <p>اختر كتاباً من الرفوف لتشاهد بياناته وتقرأ ملف PDF داخل المكتبة.</p>
+      <p>اختر كتاباً من الرفوف لعرض بياناته وفتح معاينة Google Drive.</p>
       <div class="catalog-tools">
         <div class="field"><label for="q">البحث</label><input id="q" type="search" value="${escapeHTML(params.get("q") || "")}" placeholder="اسم الكتاب"></div>
         <div class="field"><label for="grade-filter">الصف</label><select id="grade-filter"><option value="">كل الصفوف</option>${gradeNames.map((grade,index)=>`<option value="${index+1}" ${params.get("grade")==String(index+1)?"selected":""}>${grade}</option>`).join("")}</select></div>
@@ -513,11 +513,12 @@ function applyCatalogFilters() {
   if(state.catalogView==="grid"){
     caseEl.className="catalog-grid";
     caseEl.innerHTML=results.map((book,index)=>{
+      const previewURL=drivePreviewURL(book);
       return `<article class="catalog-grid-card">
         <a class="catalog-grid-cover ${book.cover?"has-cover":""}" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
           ${coverMarkup(book)}
         </a>
-        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(displayGrade(book.grade))} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions"><a class="button" href="#/book/${encodeURIComponent(book.id)}">تفاصيل الكتاب</a></div></div>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(displayGrade(book.grade))} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions">${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><span aria-hidden="true">📖</span><span>فتح الكتاب</span></a>`:""}</div></div>
       </article>`;
     }).join("");
     bindCoverErrors(caseEl);
@@ -551,14 +552,6 @@ async function renderDetails(id) {
   const book=bookById(id);
   if (!book) { renderNotFound("تعذر العثور على الكتاب"); return; }
   const previewURL=drivePreviewURL(book);
-  let offlineBook=null;
-  let offlineStorageError=null;
-  try {
-    offlineBook=await getOfflineBook(book.id);
-  } catch(error) {
-    offlineStorageError=error;
-    console.error("Could not check the saved offline copy.", { bookId:book.id, error });
-  }
   main.innerHTML=`
     <div class="container detail-layout">
       <div class="detail-cover ${book.cover?"has-cover":""}">${coverMarkup(book)}</div>
@@ -572,64 +565,11 @@ async function renderDetails(id) {
           <div class="info-item"><span>المصدر</span><strong>مجلد الكتب المدرسية</strong></div>
         </div>
         <div class="detail-actions">
-          <a class="button" href="#/read/${encodeURIComponent(book.id)}">قراءة داخل المكتبة</a>
-          <a class="button secondary" href="${escapeHTML(`${pdfURL(book.id)}?download=1`)}">تنزيل PDF</a>
-          ${previewURL?`<a class="button secondary" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer">معاينة Google Drive</a>`:""}
-          <button class="button secondary" id="offline-book" type="button" ${offlineStorageError?"disabled":""}>${offlineStorageError?"التخزين المحلي غير متاح":offlineBook?"حذف النسخة دون اتصال":"حفظ للاستخدام دون اتصال"}</button>
-          <button class="button secondary" id="detail-share" type="button">مشاركة</button>
+          ${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><span aria-hidden="true">📖</span><span>فتح الكتاب</span></a>`:""}
         </div>
       </section>
     </div>`;
   bindCoverErrors(main);
-  main.querySelector("#detail-share").addEventListener("click",()=>shareBook(book));
-  const offlineButton=main.querySelector("#offline-book");
-  if (offlineStorageError) {
-    toast("تعذّر الوصول إلى التخزين المحلي لهذا الكتاب.", "error");
-  } else {
-    let isSaved=Boolean(offlineBook);
-    offlineButton.addEventListener("click",async()=>{
-      offlineButton.disabled=true;
-      try {
-        if (isSaved) {
-          await deleteOfflineBook(book.id);
-          isSaved=false;
-          offlineButton.textContent="حفظ للاستخدام دون اتصال";
-          toast("تم حذف النسخة المحفوظة من هذا الجهاز.");
-        } else {
-          offlineButton.textContent="جارٍ تنزيل الكتاب…";
-          const response=await fetch(pdfURL(book.id),{cache:"no-store"});
-          if (!response.ok) throw await pdfResponseError(response);
-          const contentType=(response.headers.get("Content-Type")||"").toLowerCase();
-          if (!contentType.includes("application/pdf")&&!contentType.includes("application/octet-stream")) {
-            throw new Error("أعاد مصدر الكتاب محتوى غير PDF؛ لم تُحفظ أي نسخة.");
-          }
-          const blob=await response.blob();
-          const contentLength=Number(response.headers.get("Content-Length"));
-          if (blob.size===0||(Number.isFinite(contentLength)&&contentLength>0&&blob.size!==contentLength)) {
-            throw new Error("لم يكتمل تنزيل ملف PDF؛ لم تُحفظ أي نسخة.");
-          }
-          if (!(await blob.slice(0,5).text()).startsWith("%PDF-")) {
-            throw new Error("لا يحتوي الملف المنزّل على توقيع PDF صالح؛ لم تُحفظ أي نسخة.");
-          }
-          await saveOfflineBook(book,blob);
-          isSaved=true;
-          offlineButton.textContent="حذف النسخة دون اتصال";
-          toast("تم حفظ نسخة الكتاب على هذا الجهاز.");
-        }
-      } catch(error) {
-        console.error("Could not update the offline book copy.", { bookId:book.id, error });
-        const message=error?.name==="QuotaExceededError"
-          ? "لا توجد مساحة تخزين كافية لحفظ هذا الكتاب على الجهاز."
-          : /[\u0600-\u06FF]/.test(String(error?.message||""))
-            ? error.message
-            : "تعذّر حفظ نسخة الكتاب دون اتصال. تحقق من المساحة والاتصال ثم أعد المحاولة.";
-        toast(message,"error");
-        offlineButton.textContent=isSaved?"حذف النسخة دون اتصال":"حفظ للاستخدام دون اتصال";
-      } finally {
-        offlineButton.disabled=false;
-      }
-    });
-  }
 }
 
 async function renderReader(id) {
