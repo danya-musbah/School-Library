@@ -184,7 +184,41 @@ header .header-actions + .hcta{margin-inline-start:0}
 .catalog-count{margin:-8px 0 16px;color:var(--teal);font-weight:600}
 .source-warning{margin:90px auto 0;padding:12px 18px;max-width:1100px;border:1px solid var(--color-gold);border-radius:12px;background:var(--color-gold-light);color:var(--color-text);text-align:right}
 .catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;background:transparent;border-radius:0;padding:0}
-.catalog-grid-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.catalog-grid-card{background:var(--color-white);border:1px solid var(--color-border);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(48,44,38,.08);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.catalog-grid-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--color-primary) 28%,var(--color-border));box-shadow:0 14px 30px rgba(48,44,38,.13)}
+.catalog-grid-cover{border-bottom:1px solid var(--color-border)}
+.catalog-grid-info{padding:16px}
+.catalog-grid-info h3{line-height:1.45}
+.catalog-grid-info p{color:var(--color-text-secondary)}
+.catalog-grid-info h3 a:hover{color:var(--color-primary)}
+.detail-cover{border:1px solid var(--color-border);box-shadow:0 14px 32px rgba(48,44,38,.16)}
+.info-item{background:var(--color-green-light);border:1px solid var(--color-border)}
+.field input,.field select{border:1px solid var(--color-border);transition:border-color .18s,box-shadow .18s,background .18s}
+.field input:focus,.field select:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-primary) 10%,transparent)}
+.open-book-button{box-shadow:0 6px 14px rgba(36,75,58,.16)}
+.open-book-button:active{transform:translateY(0);background:var(--color-primary-hover)}
+/* Refined library presentation */
+.lib h2,.sec h2{position:relative;color:var(--color-primary)}
+.case{border:1px solid var(--color-border);border-radius:16px;background:var(--color-green-light);box-shadow:0 10px 28px rgba(48,44,38,.08)}
+.shelf{border-radius:12px}
+.shead{min-height:44px;padding:2px 4px}
+.shead h3{display:flex;align-items:center;gap:9px;color:var(--color-text)}
+.shead h3::before{content:"";width:4px;height:24px;border-radius:4px;background:var(--color-accent);box-shadow:0 0 0 3px var(--color-purple-light)}
+.shead span{color:var(--color-text-secondary)}
+.board{background:var(--color-secondary);box-shadow:0 7px 12px rgba(101,69,47,.16)}
+.nav button{border:1px solid var(--color-border);background:var(--color-white);color:var(--color-primary);transition:background .18s,border-color .18s,color .18s,transform .18s}
+.nav button:hover{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-white);transform:translateY(-1px)}
+.book{transition:transform .28s cubic-bezier(.2,.75,.25,1),filter .28s ease,opacity .6s ease}
+.shelf.in .book:hover,.shelf.in .book:focus-visible{transform:translateY(-10px) scale(1.025);filter:drop-shadow(0 10px 12px rgba(48,44,38,.16))}
+.cv{box-shadow:inset -5px 0 8px -4px rgba(48,44,38,.28),0 10px 20px rgba(48,44,38,.16)}
+.availability{background:var(--color-purple-light);color:var(--color-accent);border:1px solid color-mix(in srgb,var(--color-accent) 18%,var(--color-border))}
+.step{background:var(--color-white);border:1px solid var(--color-border);box-shadow:0 7px 18px rgba(48,44,38,.06);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.step:hover,.step.on:hover{border-color:color-mix(in srgb,var(--color-accent) 25%,var(--color-border));box-shadow:0 12px 26px rgba(48,44,38,.10)}
+.rv{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.25,1)}
+.open-book-button{max-width:100%;box-shadow:0 7px 16px rgba(36,75,58,.16)}
+.open-book-button:hover{box-shadow:0 10px 20px rgba(36,75,58,.22)}
+.footer-nav a,.social-links a{transition:background .18s,border-color .18s,transform .18s}
+.footer-nav a:hover,.social-links a:hover{transform:translateY(-1px)}
 .catalog-grid-cover{display:grid;place-items:center;aspect-ratio:2/3;background:var(--color-white);overflow:hidden;text-decoration:none}
 .catalog-grid-cover img{width:100%;height:100%;object-fit:contain;object-position:center}
 .cover-fallback{position:relative;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:clamp(10px,4cqw,20px);color:var(--color-white);background:var(--color-primary);font-family:"Cairo",sans-serif;overflow:hidden;overflow-wrap:anywhere}
@@ -205,6 +239,17 @@ header .header-actions + .hcta{margin-inline-start:0}
 .view-toggle[aria-pressed="true"]{background:var(--teal)}
 @media(max-width:860px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions{margin-inline-start:0}}
 @media(max-width:620px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.header-actions .hcta{display:none}.header-actions{margin-inline-start:auto}.catalog-grid-info{padding:9px}.catalog-grid-info h3{font-size:13px}.catalog-grid-info p{font-size:11px}}
+@media(max-width:620px){
+  .catalog-grid-card:hover{transform:none}
+  .catalog-grid-info{padding:10px}
+  .open-book-button{width:100%;min-height:42px;padding:8px 10px;font-size:13px}
+  .case{padding:12px;border-radius:14px}
+  .shead h3::before{height:20px}
+  .nav button{min-height:36px;padding:4px 9px}
+}
+@media(hover:none){
+  .catalog-grid-card:hover,.shelf.in .book:hover,.step:hover{transform:none}
+}
 
 /* Cohesive library interface */
 header{border-radius:18px;background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 6px 22px rgba(48,44,38,.12)}
@@ -380,5 +425,15 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
   .page-toolbar{padding:6px;gap:6px}
   .page-number-label{gap:4px;font-size:12px}
   .page-number-label input{width:48px}
+}
+
+/* Final refinements keep the shelf and card interactions consistent. */
+.catalog-grid-card{box-shadow:0 8px 22px rgba(48,44,38,.08)}
+.catalog-grid-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(48,44,38,.13)}
+.case{box-shadow:0 10px 28px rgba(48,44,38,.08)}
+.shelf.in .book:hover,.shelf.in .book:focus-visible{transform:translateY(-10px) scale(1.025);filter:drop-shadow(0 10px 12px rgba(48,44,38,.16))}
+@media(hover:none),(max-width:620px){
+  .catalog-grid-card:hover{transform:none}
+  .shelf.in .book:hover,.shelf.in .book:focus-visible{transform:none}
 }
 

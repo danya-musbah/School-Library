@@ -209,15 +209,14 @@ function drivePreviewURL(book) {
 
 function availabilityMarkup(book) {
   const failure = state.failedBooks.get(book.id);
+  if (book.fileStatus === "source-listed" && !failure) return "";
   const status = failure
     ? `تعذّر فتح الكتاب: ${failure}`
     : book.fileStatus === "requires-login"
       ? "تعذّر الوصول في فحص سابق؛ تحقّق من المشاركة عند الفتح"
       : book.fileStatus === "public"
         ? "متاح وفق آخر فحص لمصدر Google Drive"
-        : book.fileStatus === "source-listed"
-          ? "مدرج في Google Drive؛ لم يُفحص الاتصال بعد"
-          : "مصدر الكتاب غير مؤكد";
+        : "مصدر الكتاب غير مؤكد";
   return `<span class="availability ${failure || book.fileStatus === "requires-login" ? "unavailable" : ""}">${escapeHTML(status)}</span>`;
 }
 
