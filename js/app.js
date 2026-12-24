@@ -267,7 +267,7 @@ function buildHeroScene() {
   const scene=document.querySelector("#scene");
   if(!scene) return;
   const NS="http://www.w3.org/2000/svg";
-  const pal=["#055ba6","#0568a6","#18a2d9"];
+  const pal=["var(--color-primary)","var(--color-secondary)","var(--color-accent)","var(--color-gold)"];
   let seed=7;
   const random=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
   let seedIndex=0;
@@ -288,7 +288,7 @@ function buildHeroScene() {
     const board2=document.createElementNS(NS,"rect");board2.setAttribute("x","150");board2.setAttribute("y",y+11);board2.setAttribute("width","700");board2.setAttribute("height","5");board2.setAttribute("fill","var(--wood2)");
     scene.append(board,board2);
   });
-  [["#18a2d9",283],["#0568a6",270],["#055ba6",257]].forEach(([fill,y])=>{
+  [["var(--color-accent)",283],["var(--color-secondary)",270],["var(--color-primary)",257]].forEach(([fill,y])=>{
     const NS="http://www.w3.org/2000/svg";const rect=document.createElementNS(NS,"rect");
     rect.setAttribute("x","640");rect.setAttribute("y",y);rect.setAttribute("width","84");rect.setAttribute("height","12");rect.setAttribute("rx","1.5");rect.setAttribute("fill",fill);scene.append(rect);
   });
