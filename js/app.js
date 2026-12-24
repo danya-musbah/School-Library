@@ -258,6 +258,14 @@ function getHashRoute() {
   return { name:parts[0] && parts[0] !== "/" ? parts[0] : "home", id:parts[1] ? decodeURIComponent(parts[1]) : "" };
 }
 
+function refreshIcons() {
+  if (window.lucide?.createIcons) {
+    window.lucide.createIcons({
+      attrs: { width:"20", height:"20", "stroke-width":"1.8" }
+    });
+  }
+}
+
 function subjects() {
   return [...new Set(state.books.map((book) => book.subject).filter(Boolean))].sort((a,b) => a.localeCompare(b,"ar"));
 }
@@ -430,7 +438,7 @@ function renderHome() {
     <section class="mq" id="mq" aria-hidden="true"></section>
     <section class="sec goal rv" id="goal">
       <div class="ring"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b id="gn"><bdi dir="ltr">0/12</bdi></b></div>
-      <div><h2>تحدّي القراءة السنوي</h2><p id="gm"></p><button class="btn" id="gadd">+ أنهيت كتاباً</button><button class="gres" id="gres">إعادة</button></div>
+      <div><h2>تحدّي القراءة السنوي</h2><p id="gm"></p><button class="btn" id="gadd"><i data-lucide="circle-plus" aria-hidden="true"></i><span>أنهيت كتاباً</span></button><button class="gres" id="gres"><i data-lucide="rotate-ccw" aria-hidden="true"></i><span>إعادة</span></button></div>
     </section>
     <section class="cta rv" id="cta"><h2>رفّك الأول ينتظرك</h2><p>ابدأ كتابك التالي الآن، واترك الباقي للصفحات.</p><a class="btn" href="#/catalog">ابدأ القراءة</a></section>`;
   buildHeroScene();
@@ -517,7 +525,7 @@ function applyCatalogFilters() {
         <a class="catalog-grid-cover ${book.cover?"has-cover":""}" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
           ${coverMarkup(book)}
         </a>
-        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(displayGrade(book.grade))} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions">${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><svg class="open-book-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5c-2.1-1.4-4.8-1.7-7.5-1.2v13c2.7-.5 5.4-.2 7.5 1.2 2.1-1.4 4.8-1.7 7.5-1.2v-13c-2.7-.5-5.4-.2-7.5 1.2Zm0 0v13"/></svg><span>فتح الكتاب</span></a>`:""}</div></div>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(displayGrade(book.grade))} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions">${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}</div></div>
       </article>`;
     }).join("");
     bindCoverErrors(caseEl);
@@ -564,7 +572,7 @@ async function renderDetails(id) {
           <div class="info-item"><span>المصدر</span><strong>مجلد الكتب المدرسية</strong></div>
         </div>
         <div class="detail-actions">
-          ${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><svg class="open-book-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5c-2.1-1.4-4.8-1.7-7.5-1.2v13c2.7-.5 5.4-.2 7.5 1.2 2.1-1.4 4.8-1.7 7.5-1.2v-13c-2.7-.5-5.4-.2-7.5 1.2Zm0 0v13"/></svg><span>فتح الكتاب</span></a>`:""}
+          ${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}
         </div>
       </section>
     </div>`;
@@ -577,23 +585,23 @@ async function renderReader(id) {
   main.innerHTML=`
     <section class="reader-shell" aria-label="قارئ الكتاب">
       <header class="reader-toolbar">
-        <a class="reader-close" href="#/book/${encodeURIComponent(book.id)}" aria-label="إغلاق القارئ" title="إغلاق القارئ">× <span>إغلاق</span></a>
+        <a class="reader-close" href="#/book/${encodeURIComponent(book.id)}" aria-label="إغلاق القارئ" title="إغلاق القارئ"><i data-lucide="x" aria-hidden="true"></i><span>إغلاق</span></a>
         <h1 class="reader-title">${escapeHTML(book.title)}</h1>
         <div class="reader-tools">
-          <button class="reader-button" id="fit-width" type="button" title="ملاءمة العرض" aria-label="ملاءمة العرض">↔</button>
-          <button class="reader-button" id="fit-page" type="button" title="ملاءمة الصفحة" aria-label="ملاءمة الصفحة">□</button>
-          <button class="reader-button" id="zoom-out" type="button" title="تصغير" aria-label="تصغير">−</button>
-          <button class="reader-button" id="zoom-in" type="button" title="تكبير" aria-label="تكبير">+</button>
-          <button class="reader-button" id="fullscreen" type="button" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button>
+          <button class="reader-button" id="fit-width" type="button" title="ملاءمة العرض" aria-label="ملاءمة العرض"><i data-lucide="move-horizontal" aria-hidden="true"></i></button>
+          <button class="reader-button" id="fit-page" type="button" title="ملاءمة الصفحة" aria-label="ملاءمة الصفحة"><i data-lucide="maximize" aria-hidden="true"></i></button>
+          <button class="reader-button" id="zoom-out" type="button" title="تصغير" aria-label="تصغير"><i data-lucide="zoom-out" aria-hidden="true"></i></button>
+          <button class="reader-button" id="zoom-in" type="button" title="تكبير" aria-label="تكبير"><i data-lucide="zoom-in" aria-hidden="true"></i></button>
+          <button class="reader-button" id="fullscreen" type="button" title="ملء الشاشة" aria-label="ملء الشاشة"><i data-lucide="maximize-2" aria-hidden="true"></i></button>
         </div>
       </header>
       <div class="reader-progress" aria-hidden="true"><span id="reader-progress"></span></div>
       <p class="reader-status" id="reader-status" data-loading="true" role="status" aria-live="polite">جارٍ الاتصال بمصدر الكتاب…</p>
       <div class="pdf-stage" id="pdf-stage" tabindex="0" aria-label="صفحة الكتاب. استخدم الأسهم أو عجلة الفأرة للتنقل."></div>
       <nav class="page-toolbar" aria-label="التنقل بين الصفحات">
-        <button class="reader-button" id="prev-page" type="button" aria-label="الصفحة السابقة" title="الصفحة السابقة">‹</button>
+        <button class="reader-button" id="prev-page" type="button" aria-label="الصفحة السابقة" title="الصفحة السابقة"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
         <label class="page-number-label">صفحة <input id="page-number" type="number" min="1" value="1" dir="ltr" aria-label="رقم الصفحة للانتقال المباشر"> <span id="page-total" dir="ltr"></span></label>
-        <button class="reader-button" id="next-page" type="button" aria-label="الصفحة التالية" title="الصفحة التالية">›</button>
+        <button class="reader-button" id="next-page" type="button" aria-label="الصفحة التالية" title="الصفحة التالية"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
         <input id="page-slider" class="page-slider" type="range" min="1" max="1" value="1" aria-label="مؤشر تقدم القراءة">
       </nav>
     </div>`;
@@ -868,6 +876,7 @@ async function route() {
   else if(route.name==="book") await renderDetails(route.id);
   else if(route.name==="read") await renderReader(route.id);
   else renderNotFound();
+  refreshIcons();
   window.scrollTo({top:0,behavior:"instant"});
 }
 

@@ -18,6 +18,7 @@ const CORE_ASSETS = [
   "./assets/icons/icon-180.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
+  "./assets/vendor/lucide/lucide.min.js",
 ];
 
 self.addEventListener("install", (event) => {
