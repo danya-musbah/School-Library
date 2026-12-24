@@ -517,7 +517,7 @@ function applyCatalogFilters() {
         <a class="catalog-grid-cover ${book.cover?"has-cover":""}" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
           ${coverMarkup(book)}
         </a>
-        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(displayGrade(book.grade))} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions">${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><span aria-hidden="true">📖</span><span>فتح الكتاب</span></a>`:""}</div></div>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(displayGrade(book.grade))} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions">${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><svg class="open-book-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5c-2.1-1.4-4.8-1.7-7.5-1.2v13c2.7-.5 5.4-.2 7.5 1.2 2.1-1.4 4.8-1.7 7.5-1.2v-13c-2.7-.5-5.4-.2-7.5 1.2Zm0 0v13"/></svg><span>فتح الكتاب</span></a>`:""}</div></div>
       </article>`;
     }).join("");
     bindCoverErrors(caseEl);
@@ -564,7 +564,7 @@ async function renderDetails(id) {
           <div class="info-item"><span>المصدر</span><strong>مجلد الكتب المدرسية</strong></div>
         </div>
         <div class="detail-actions">
-          ${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><span aria-hidden="true">📖</span><span>فتح الكتاب</span></a>`:""}
+          ${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><svg class="open-book-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5c-2.1-1.4-4.8-1.7-7.5-1.2v13c2.7-.5 5.4-.2 7.5 1.2 2.1-1.4 4.8-1.7 7.5-1.2v-13c-2.7-.5-5.4-.2-7.5 1.2Zm0 0v13"/></svg><span>فتح الكتاب</span></a>`:""}
         </div>
       </section>
     </div>`;

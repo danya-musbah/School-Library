@@ -236,6 +236,7 @@ header .header-actions + .hcta{margin-inline-start:0}
 .open-book-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:9px;background:var(--color-primary);color:var(--color-white);font:600 14px "Cairo","Segoe UI",sans-serif;text-decoration:none;transition:background .18s,transform .18s}
 .open-book-button:hover{background:var(--color-primary-hover);transform:translateY(-1px)}
 .open-book-button:focus-visible{outline:3px solid var(--color-gold);outline-offset:3px}
+.open-book-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .view-toggle[aria-pressed="true"]{background:var(--teal)}
 @media(max-width:860px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions{margin-inline-start:0}}
 @media(max-width:620px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.header-actions .hcta{display:none}.header-actions{margin-inline-start:auto}.catalog-grid-info{padding:9px}.catalog-grid-info h3{font-size:13px}.catalog-grid-info p{font-size:11px}}
@@ -263,6 +264,10 @@ header nav a{border-radius:9px}
 }
 .btn{padding:11px 22px}
 .hcta:hover,.btn:hover,.button:hover,.nav button:hover,.reader-button:hover{background:var(--color-primary-hover);color:var(--color-white);transform:translateY(-1px);box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.hcta:active,.btn:active,.button:active,.nav button:active,.reader-button:active,.open-book-button:active{transform:translateY(0)}
+.hcta:focus-visible,.btn:focus-visible,.button:focus-visible,.nav button:focus-visible,.reader-button:focus-visible,.open-book-button:focus-visible{outline:3px solid var(--color-gold);outline-offset:3px}
+.button.secondary{background:var(--color-brown-light);color:var(--color-secondary-hover)}
+.button.secondary:hover{background:var(--color-secondary);border-color:var(--color-secondary);color:var(--color-white)}
 .button.secondary{border-color:var(--line);background:var(--bg);color:var(--teal)}
 .button.secondary:hover{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,var(--bg));color:var(--teal)}
 button:disabled,.reader-button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
@@ -297,8 +302,24 @@ button:disabled,.reader-button:disabled{opacity:.42;cursor:not-allowed;transform
 .ring .pr{stroke:var(--accent)}
 .footer{margin-top:0}
 footer{overflow:hidden;background:var(--color-primary-hover);color:var(--color-white)}
-.footer-inner{width:min(1160px,92%);margin:0 auto;padding:52px 0 40px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,84px)}
+footer{
+  position:relative;
+  border-top:3px solid var(--color-gold);
+  background:
+    linear-gradient(rgba(48,44,38,.72),rgba(48,44,38,.82)),
+    repeating-linear-gradient(90deg,
+      #805C40 0 110px,
+      #65452F 110px 112px,
+      #805C40 112px 220px,
+      #A18163 220px 222px);
+  background-color:var(--color-secondary-hover);
+  color:var(--color-white);
+}
+.footer-inner{position:relative;width:min(1160px,92%);margin:0 auto;padding:52px 0 40px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,84px)}
 .footer-inner section{min-width:0}
+.footer-school{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}
+.footer-school-logo{grid-row:1/span 5;width:92px;height:92px;object-fit:contain;border:2px solid var(--color-gold);border-radius:50%;background:var(--color-white);padding:5px;box-shadow:0 8px 18px rgba(48,44,38,.22)}
+.footer-school>*:not(.footer-school-logo){grid-column:2}
 .footer-eyebrow{margin:0 0 8px;color:var(--color-gold);font-size:13px;font-weight:700;letter-spacing:.04em}
 .footer-inner h2{margin:0 0 8px;color:var(--color-white);font:600 clamp(20px,2.5vw,27px)/1.4 "Cairo","Segoe UI",sans-serif}
 .footer-inner p{margin:5px 0;color:var(--color-white)}
@@ -344,6 +365,8 @@ input,select{font:inherit}
 input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:1px}
 @media(max-width:760px){
   .footer-inner{grid-template-columns:1fr;gap:26px;padding:34px 0}
+  .footer-school{grid-template-columns:82px 1fr;column-gap:14px}
+  .footer-school-logo{width:82px;height:82px}
   .reader-toolbar{grid-template-columns:auto minmax(0,1fr);gap:8px}
   .reader-tools{grid-column:1/-1;justify-content:center}
   .reader-title{grid-column:2;grid-row:1}
@@ -435,5 +458,50 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 @media(hover:none),(max-width:620px){
   .catalog-grid-card:hover{transform:none}
   .shelf.in .book:hover,.shelf.in .book:focus-visible{transform:none}
+}
+
+.case{
+  background:
+    linear-gradient(rgba(48,44,38,.14),rgba(48,44,38,.14)),
+    repeating-linear-gradient(90deg,
+      rgba(128,92,64,.96) 0 180px,
+      rgba(101,69,47,.92) 180px 184px,
+      rgba(128,92,64,.96) 184px 360px);
+  background-color:var(--color-secondary);
+  border:1px solid var(--color-secondary-hover);
+  box-shadow:0 14px 34px rgba(48,44,38,.16);
+  padding:18px 20px 24px;
+}
+.case .shelf{position:relative;padding-bottom:10px}
+.case .board{
+  height:14px;
+  border:1px solid var(--color-secondary-hover);
+  border-bottom:5px solid var(--color-secondary-hover);
+  border-radius:2px 2px 5px 5px;
+  background:linear-gradient(180deg,#A18163 0,#805C40 55%,#65452F 56%,#65452F 100%);
+  box-shadow:0 10px 14px rgba(48,44,38,.28);
+}
+.case .row{padding-top:38px}
+.case .book::before{
+  content:"";
+  position:absolute;left:12%;right:12%;bottom:-12px;height:8px;
+  border-radius:50%;background:rgba(48,44,38,.30);filter:blur(4px);z-index:-1;
+}
+.button.secondary{
+  border-color:var(--color-border);
+  background:var(--color-brown-light);
+  color:var(--color-secondary-hover);
+}
+.button.secondary:hover{
+  border-color:var(--color-secondary-hover);
+  background:var(--color-secondary);
+  color:var(--color-white);
+}
+.hcta:active,.btn:active,.button:active,.nav button:active,.reader-button:active,.open-book-button:active{
+  transform:translateY(1px) scale(.99);
+}
+.hcta:focus-visible,.btn:focus-visible,.button:focus-visible,.nav button:focus-visible,.reader-button:focus-visible,.open-book-button:focus-visible{
+  outline:3px solid var(--color-gold);
+  outline-offset:3px;
 }
 

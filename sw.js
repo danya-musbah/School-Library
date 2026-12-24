@@ -1,4 +1,4 @@
-const CACHE_NAME = "pioneers-library-v12";
+const CACHE_NAME = "pioneers-library-v13";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,10 @@ const CORE_ASSETS = [
   "./assets/vendor/pdfjs/pdf.min.mjs",
   "./assets/vendor/pdfjs/pdf.worker.min.mjs",
   "./assets/logo.png",
+  "./assets/icons/favicon.svg",
+  "./assets/icons/favicon.ico",
+  "./assets/icons/icon-32.png",
+  "./assets/icons/icon-180.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
 ];
