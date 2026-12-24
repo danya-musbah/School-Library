@@ -11,7 +11,10 @@ original_text = subprocess.check_output(
     ["git", "show", "HEAD:books.json"], text=True, encoding="utf-8"
 )
 original = json.loads(original_text)
-original_missing = {book["id"] for book in original if not book.get("cover")}
+alternate_missing = {
+    book["id"] for book in original
+    if book.get("cover") == "assets/covers/" + book["id"] + ".webp"
+}
 
 with open("books.json", "r", encoding="utf-8") as source:
     books = json.load(source)
@@ -20,7 +23,7 @@ extracted = 0
 failed = []
 
 for book in books:
-    if book["id"] not in original_missing:
+    if book["id"] not in alternate_missing:
         continue
 
     file_id = book.get("fileId")
