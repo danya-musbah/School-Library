@@ -4,7 +4,7 @@
   "extractedCount": 127,
   "failedExtractionCount": 0,
   "unmatchedPdfCount": 4,
-  "catalogWithoutPdfCount": 9,
+  "catalogWithoutPdfCount": 3,
   "extracted": [
     {
       "id": "book-folder-594f86f3e4ff",
@@ -1195,45 +1195,9 @@
       "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
     },
     {
-      "id": "book-4b8c78ea4358",
-      "title": "اللغة الأمازيغية - الصف الأول - [libyabooks.com]",
-      "grade": "الصف الأول",
-      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
-    },
-    {
-      "id": "book-5613dc294e3a",
-      "title": "اللغة الأمازيغية - الصف الثاني - [libyabooks.com]",
-      "grade": "الصف الثاني",
-      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
-    },
-    {
-      "id": "book-3c3dd4b56422",
-      "title": "اللغة الامازيغية كتاب التلميذ - الصف الخامس - [libyabooks.com]",
-      "grade": "الصف الخامس",
-      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
-    },
-    {
-      "id": "book-81912b98dec4",
-      "title": "اللغة الامازيغية كتاب التلميذ - الصف الرابع - [libyabooks.com]",
-      "grade": "الصف الرابع",
-      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
-    },
-    {
-      "id": "book-b863ec02d6a1",
-      "title": "اللغة الامازيغية كتاب التلميذ - الصف السادس - [libyabooks.com]",
-      "grade": "الصف السادس",
-      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
-    },
-    {
-      "id": "book-982a35577e96",
-      "title": "اللغة الأمازيغية كراسة الخط - الصف الرابع - [libyabooks.com]",
-      "grade": "الصف الرابع",
-      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
-    },
-    {
       "id": "book-bd58524025f2",
       "title": "كراسة الخط العربي",
-      "grade": "غير مصنف",
+      "grade": "الصف الثامن",
       "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
     }
   ]

@@ -172,7 +172,7 @@ h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwar
   
   .hcta{display:none}header nav a{padding:6px 11px;font-size:14px}.shead span{display:none}
 }
-@media (max-width:420px){.logo span{display:none}}
+@media (max-width:420px){.logo span{display:inline}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.book,.fr,.plate{opacity:1!important;transform:none!important}.book{transform:none!important}}
 
 .header-actions{display:flex;gap:8px;margin-inline-start:auto}
@@ -590,6 +590,52 @@ header,main,footer{max-width:100%}
   box-shadow:0 0 5px rgba(214,173,72,.28);
   transform:translateX(0);
   transition:transform .12s linear;
+}
+
+@media(max-width:700px){
+  header{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"brand nav cta" "actions actions actions";
+    gap:4px 6px;
+    padding:6px 8px;
+    border-radius:16px;
+  }
+  header>.logo{grid-area:brand;min-width:0;min-height:40px;justify-content:center}
+  header>.main-nav{grid-area:nav;min-width:0;justify-content:center;gap:2px}
+  header>.main-nav a{
+    min-height:40px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:6px clamp(6px,2vw,11px);
+    font-size:13px;
+    white-space:nowrap;
+  }
+  header>.header-actions{
+    grid-area:actions;
+    width:100%;
+    margin:0;
+    justify-content:center;
+    gap:6px;
+  }
+  header>.header-actions .button,
+  header>.header-actions .hcta{
+    min-height:40px;
+    padding:6px clamp(8px,2.5vw,12px);
+    font-size:12px;
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  header>.header-actions .hcta{display:inline-flex}
+  header> .hcta{
+    grid-area:cta;
+    display:inline-flex;
+    min-height:40px;
+    padding:6px clamp(8px,2.5vw,14px);
+    font-size:13px;
+    white-space:nowrap;
+  }
 }
 .shead h3::before{background:var(--color-accent);box-shadow:0 0 0 3px var(--color-purple-light),-16px 50%/4px 4px no-repeat var(--color-yellow-gold)}
 

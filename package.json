@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "dev": "node test-server.cjs"
+  },
   "dependencies": {
     "lucide": "^0.468.0"
   }

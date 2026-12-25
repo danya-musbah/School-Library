@@ -33,4 +33,6 @@
 
 ## التحقق محلياً
 
-يتطلب اختبار الموقع المحلي خادماً يدعم JavaScript modules ووظيفة `/api/pdf/:bookId`. لا يكفي فتح `index.html` مباشرة، لأن ذلك لا ينفذ وظيفة Cloudflare التي تمرر طلبات النطاق إلى Google Drive. شغّل اختبارات البيانات والوسيط باستخدام `node --test tests/catalog.test.mjs tests/pdf-function.test.mjs`.
+شغّل `npm run dev` وافتح `http://127.0.0.1:4174/`. يوفر `test-server.cjs` خادماً محلياً يدعم JavaScript modules ووظيفة `/api/pdf/:bookId`؛ لا يكفي فتح `index.html` مباشرة، لأن ذلك لا ينفذ وظيفة Cloudflare التي تمرر طلبات النطاق إلى Google Drive.
+
+في Windows PowerShell، إذا منع Execution Policy تشغيل `npm.ps1`، استخدم `npm.cmd run dev` بدلاً من تغيير سياسة تشغيل السكربتات. شغّل اختبارات البيانات والوسيط باستخدام `node --test tests/catalog.test.mjs tests/pdf-function.test.mjs`.
