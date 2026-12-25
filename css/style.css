@@ -115,7 +115,7 @@ h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwar
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:34px 5%;background:var(--teal);color:var(--color-white);text-align:center}
 .stats b{display:block;font:500 clamp(32px,4.4vw,52px) "Reem Kufi",sans-serif;line-height:1.2}.stats span{opacity:.85;font-size:14px}
 .spot{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,70px);align-items:center}
-.spc{width:min(250px,56vw);aspect-ratio:2/3;position:relative;display:block;margin-inline:auto;animation:swing 7s ease-in-out infinite}
+.spc{width:min(250px,56vw);aspect-ratio:2/3;position:relative;display:block;margin-inline:auto;animation:none}
 @keyframes swing{0%,100%{transform:perspective(900px) rotateY(-16deg)}50%{transform:perspective(900px) rotateY(16deg) translateY(-10px)}}
 .spot small{color:var(--btn);font-weight:600}.spot h2{margin:6px 0 4px}.spot p{max-width:460px;margin:0 0 22px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
