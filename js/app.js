@@ -903,16 +903,28 @@ async function init() {
   const savedTheme=readLocalPreference("theme");
   if(savedTheme==="dark"||savedTheme==="light") document.documentElement.dataset.theme=savedTheme;
   const themeToggle=document.querySelector("#theme-toggle");
+  const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
+  const isDarkTheme=()=>document.documentElement.dataset.theme==="dark"
+    ||(document.documentElement.dataset.theme!=="light"&&systemTheme.matches);
   const updateThemeLabel=()=>{
-    if(themeToggle) themeToggle.textContent=document.documentElement.dataset.theme==="dark"?"الوضع النهاري":"الوضع الليلي";
+    if(!themeToggle) return;
+    const dark=isDarkTheme();
+    const label=dark?"التبديل إلى الوضع النهاري":"التبديل إلى الوضع الليلي";
+    themeToggle.innerHTML=`<i data-lucide="${dark?"sun":"moon"}" aria-hidden="true"></i>`;
+    themeToggle.setAttribute("aria-label",label);
+    themeToggle.title=label;
+    refreshIcons();
   };
   updateThemeLabel();
   themeToggle?.addEventListener("click",()=>{
-    const theme=document.documentElement.dataset.theme;
-    const dark=theme==="dark"||(theme!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const dark=isDarkTheme();
     document.documentElement.dataset.theme=dark?"light":"dark";
     writeLocalPreference("theme",dark?"light":"dark");
     updateThemeLabel();
+  });
+  systemTheme.addEventListener("change",()=>{
+    const preference=readLocalPreference("theme");
+    if(preference!=="dark"&&preference!=="light") updateThemeLabel();
   });
 
   let installPrompt=null;

@@ -177,7 +177,8 @@ h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwar
 
 .header-actions{display:flex;gap:8px;margin-inline-start:auto}
 .icon-button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--teal)}
-header .header-actions + .hcta{margin-inline-start:0}
+.header-actions .icon-button{width:44px;min-width:44px;height:44px;padding:0}
+header .header-actions{margin-inline-start:auto}
 .catalog-count{margin:-8px 0 16px;color:var(--teal);font-weight:600}
 .source-warning{margin:90px auto 0;padding:12px 18px;max-width:1100px;border:1px solid var(--color-gold);border-radius:12px;background:var(--color-gold-light);color:var(--color-text);text-align:right}
 .catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;background:transparent;border-radius:0;padding:0}
@@ -201,6 +202,8 @@ header .header-actions + .hcta{margin-inline-start:0}
 .shead{min-height:44px;padding:2px 4px}
 .shead h3{display:flex;align-items:center;gap:9px;color:var(--color-text)}
 .shead h3::before{content:"";width:4px;height:24px;border-radius:4px;background:var(--color-accent);box-shadow:0 0 0 3px var(--color-purple-light)}
+.shead .nav{display:flex;flex:0 0 auto;gap:6px}
+.shead .nav button{flex:1 1 0;min-width:72px;min-height:44px}
 .shead span{color:var(--color-text-secondary)}
 .board{background:var(--color-secondary);box-shadow:0 7px 12px rgba(101,69,47,.16)}
 .nav button{border:1px solid var(--color-border);background:var(--color-white);color:var(--color-primary);transition:background .18s,border-color .18s,color .18s,transform .18s}
@@ -255,7 +258,7 @@ header{border-radius:18px;background:color-mix(in srgb,var(--bg) 94%,transparent
 .logo{color:var(--teal)}
 header nav a{border-radius:9px}
 .hcta,.btn,.button,.nav button,.reader-button{
-  min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:9px 16px;border:1px solid transparent;border-radius:9px;
   background:var(--btn);color:var(--color-white);font:600 14px "Cairo","Segoe UI",sans-serif;
   text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;
@@ -350,11 +353,11 @@ footer::after{
 .association-panel{border-color:var(--line);background:color-mix(in srgb,var(--teal) 4%,var(--bg))}
 .reader-shell{--pbg:var(--bg);--ptx:var(--text);--pac:var(--teal);min-height:100vh;min-height:100svh;padding:0 0 16px;background:var(--pbg);color:var(--ptx)}
 .reader-toolbar{position:sticky;top:0;inset-inline:auto;z-index:5;width:100%;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(16px,3vw) 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:color-mix(in srgb,var(--pbg) 95%,transparent);backdrop-filter:blur(12px)}
-.reader-close{color:var(--teal);text-decoration:none;font-weight:600;white-space:nowrap}
+.reader-close{min-height:44px;display:inline-flex;align-items:center;color:var(--teal);text-decoration:none;font-weight:600;white-space:nowrap}
 .reader-close:first-letter{font-size:22px}
 .reader-title{overflow:hidden;margin:0;color:var(--ptx);font:600 clamp(15px,2vw,20px)/1.4 "Cairo","Segoe UI",sans-serif;white-space:nowrap;text-overflow:ellipsis}
 .reader-tools{display:flex;gap:5px}
-.reader-button{width:42px;min-width:42px;height:42px;padding:0;border-color:var(--line);background:var(--surface);color:var(--teal);font-size:19px}
+.reader-button{width:44px;min-width:44px;height:44px;padding:0;border-color:var(--line);background:var(--surface);color:var(--teal);font-size:19px;flex:none}
 .reader-progress{height:3px;background:var(--line)}
 .reader-progress span{display:block;width:0;height:100%;background:var(--accent);transition:width .2s}
 .reader-status{min-height:32px;margin:6px auto 0;padding:0 12px;color:var(--teal);font-size:13px;text-align:center}
@@ -390,7 +393,7 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 }
 @media(max-width:420px){
   .reader-close span{display:none}
-  .reader-button{width:38px;min-width:38px;height:38px}
+  .reader-button{width:44px;min-width:44px;height:44px}
   .page-slider{width:25vw}
   .page-toolbar{padding:6px}
   .page-number-label{gap:4px;font-size:12px}
@@ -512,7 +515,14 @@ header,main,footer{max-width:100%}
   .footer-nav a,.social-links a{max-width:100%;overflow-wrap:anywhere}
   .reader-toolbar{padding-inline:10px}
   .reader-tools{gap:3px}
-  .reader-button{width:36px;min-width:36px;height:36px}
+  .reader-button{width:44px;min-width:44px;height:44px}
+  .reader-close{min-width:44px;justify-content:center}
+  .page-toolbar{
+    width:min(calc(100% - 16px),420px);
+    max-width:calc(100% - 16px);
+    gap:clamp(4px,1.5vw,8px);
+  }
+  .page-slider{width:auto;min-width:36px;flex:1}
 }
 
 .case{
@@ -595,16 +605,17 @@ header,main,footer{max-width:100%}
 @media(max-width:700px){
   header{
     display:grid;
-    grid-template-columns:auto minmax(0,1fr) auto;
-    grid-template-areas:"brand nav cta" "actions actions actions";
-    gap:4px 6px;
-    padding:6px 8px;
+    grid-template-columns:auto max-content;
+    grid-template-areas:"brand nav" "actions actions";
+    justify-content:space-between;
+    gap:4px 10px;
+    padding:7px 10px;
     border-radius:16px;
   }
-  header>.logo{grid-area:brand;min-width:0;min-height:40px;justify-content:center}
-  header>.main-nav{grid-area:nav;min-width:0;justify-content:center;gap:2px}
+  header>.logo{grid-area:brand;min-width:0;min-height:44px;justify-content:center}
+  header>.main-nav{grid-area:nav;min-width:0;justify-content:flex-start;gap:2px}
   header>.main-nav a{
-    min-height:40px;
+    min-height:44px;
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -618,24 +629,20 @@ header,main,footer{max-width:100%}
     margin:0;
     justify-content:center;
     gap:6px;
+    flex-wrap:wrap;
   }
   header>.header-actions .button,
   header>.header-actions .hcta{
-    min-height:40px;
+    min-height:44px;
     padding:6px clamp(8px,2.5vw,12px);
     font-size:12px;
     white-space:nowrap;
     flex:0 0 auto;
   }
   header>.header-actions .hcta{display:inline-flex}
-  header> .hcta{
-    grid-area:cta;
-    display:inline-flex;
-    min-height:40px;
-    padding:6px clamp(8px,2.5vw,14px);
-    font-size:13px;
-    white-space:nowrap;
-  }
+  header>.header-actions .icon-button{width:44px;min-width:44px;height:44px;padding:0}
+  .catalog-tools>#clear-filters{grid-column:1/-1}
+  .catalog-tools>.view-toggle{width:100%;min-height:44px}
 }
 .shead h3::before{background:var(--color-accent);box-shadow:0 0 0 3px var(--color-purple-light),-16px 50%/4px 4px no-repeat var(--color-yellow-gold)}
 
