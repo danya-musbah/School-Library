@@ -1,0 +1,1240 @@
+{
+  "pdfCount": 131,
+  "matchedPdfCount": 127,
+  "extractedCount": 127,
+  "failedExtractionCount": 0,
+  "unmatchedPdfCount": 4,
+  "catalogWithoutPdfCount": 9,
+  "extracted": [
+    {
+      "id": "book-folder-594f86f3e4ff",
+      "title": "G1 Primary 1 English for Libya Activity Book",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\G1 Primary 1 English for Libya Activity Book.pdf",
+      "cover": "assets/covers/book-folder-594f86f3e4ff.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-22e6e72ccafa",
+      "title": "G1 Primary 1 English for Libya Pupils Book",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\G1 Primary 1 English for Libya Pupils Book.pdf",
+      "cover": "assets/covers/book-folder-22e6e72ccafa.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-4e357c12260f",
+      "title": "الرياضيات كتاب التلميذ الصف الأول الجزء الأول",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\الرياضيات كتاب التلميذ الصف الأول الجزء الأول.pdf",
+      "cover": "assets/covers/book-4e357c12260f.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-af98b0bc5a3e",
+      "title": "الرياضيات كتاب التلميذ الصف الأول الجزء الثاني",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\الرياضيات كتاب التلميذ الصف الأول الجزء الثاني.pdf",
+      "cover": "assets/covers/book-af98b0bc5a3e.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-a9a013dfd605",
+      "title": "الرياضيات كراسة التدريبات الصف الأول الجزء الثاني",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\الرياضيات كراسة التدريبات الصف الأول الجزء الثاني.pdf",
+      "cover": "assets/covers/book-a9a013dfd605.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-b44e2215a185",
+      "title": "دليل المعلم للتربية البدنية - الصف الأول",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\دليل المعلم للتربية البدنية - الصف الأول.pdf",
+      "cover": "assets/covers/book-b44e2215a185.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-5ec4fb524126",
+      "title": "دليل المعلم للتربية الفنية - الصف الأول",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\دليل المعلم للتربية الفنية - الصف الأول.pdf",
+      "cover": "assets/covers/book-folder-5ec4fb524126.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-e55051947ae4",
+      "title": "دليل المعلم للتربية الموسيقية - الصف الأول",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\دليل المعلم للتربية الموسيقية - الصف الأول.pdf",
+      "cover": "assets/covers/book-e55051947ae4.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-a95035685ad8",
+      "title": "رياضيات كراسة التدريبات الصف الأول الجزء الأول",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\رياضيات كراسة التدريبات الصف الأول الجزء الأول.pdf",
+      "cover": "assets/covers/book-a95035685ad8.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-51e3dee0a146",
+      "title": "كتاب التربية الإسلامية الصف الأول",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\كتاب التربية الإسلامية الصف الأول.pdf",
+      "cover": "assets/covers/book-51e3dee0a146.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-befc26b6e561",
+      "title": "كتاب الحاسوب الصف الأول",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\كتاب الحاسوب الصف الأول.pdf",
+      "cover": "assets/covers/book-befc26b6e561.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-bd94666f590c",
+      "title": "كتاب اللغة العربية الصف الأول",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\كتاب اللغة العربية الصف الأول.pdf",
+      "cover": "assets/covers/book-bd94666f590c.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-1a5b3b42f139",
+      "title": "كتاب-القران-الكريم-الصف-الاول-الابتدائي-ليبيا-2027-pdf",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\كتاب-القران-الكريم-الصف-الاول-الابتدائي-ليبيا-2027-pdf.pdf",
+      "cover": "assets/covers/book-folder-1a5b3b42f139.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-1f7716172e36",
+      "title": "كراسة_التربية_الفنية_المصورة",
+      "grade": "الصف الأول",
+      "pdf": "المناهج-الدراسية\\الصف الأول\\كراسة_التربية_الفنية_المصورة.pdf",
+      "cover": "assets/covers/book-1f7716172e36.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-9b64567d0ce4",
+      "title": "G9 Preparatory 3 CB",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\G9 Preparatory 3 CB.pdf",
+      "cover": "assets/covers/book-folder-9b64567d0ce4.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-308cab90eed7",
+      "title": "G9 Preparatory 3 WB",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\G9 Preparatory 3 WB.pdf",
+      "cover": "assets/covers/book-folder-308cab90eed7.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-2089e5a7e20c",
+      "title": "التربية الاسلامية للصف التاسع",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\التربية الاسلامية للصف التاسع.pdf",
+      "cover": "assets/covers/book-folder-2089e5a7e20c.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-ceccba91dc47",
+      "title": "التربية الوطنية الصف التاسع",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\التربية الوطنية الصف التاسع.pdf",
+      "cover": "assets/covers/book-folder-ceccba91dc47.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-324d9e94e0ac",
+      "title": "الرياضيات للصف التاسع",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\الرياضيات للصف التاسع.pdf",
+      "cover": "assets/covers/book-folder-324d9e94e0ac.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-80885d6b2b0d",
+      "title": "العلوم الصف التاسع كتاب التلميذ الجزء الأول",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\العلوم الصف التاسع كتاب التلميذ الجزء الأول.pdf",
+      "cover": "assets/covers/book-folder-80885d6b2b0d.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-855ee55ffe8f",
+      "title": "العلوم الصف التاسع كتاب التلميذ الجزء الثاني",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\العلوم الصف التاسع كتاب التلميذ الجزء الثاني.pdf",
+      "cover": "assets/covers/book-folder-855ee55ffe8f.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-de97bcc064bb",
+      "title": "العلوم الصف التاسع كراسة النشاط العملي الجزء الأول",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\العلوم الصف التاسع كراسة النشاط العملي الجزء الأول.pdf",
+      "cover": "assets/covers/book-folder-de97bcc064bb.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-85c3e501f994",
+      "title": "العلوم الصف التاسع كراسة النشاط العملي الجزء الثاني",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\العلوم الصف التاسع كراسة النشاط العملي الجزء الثاني.pdf",
+      "cover": "assets/covers/book-folder-85c3e501f994.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-07e8d15b38ea",
+      "title": "جغرافيا التاسع",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\جغرافيا التاسع.pdf",
+      "cover": "assets/covers/book-folder-07e8d15b38ea.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-b812ab872486",
+      "title": "كتاب التاريخ التاسع",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\كتاب التاريخ التاسع.pdf",
+      "cover": "assets/covers/book-folder-b812ab872486.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-cdb0491ed00e",
+      "title": "كتاب الحاسوب الصف التاسع",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\كتاب الحاسوب الصف التاسع.pdf",
+      "cover": "assets/covers/book-cdb0491ed00e.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-a7ae2ffa4178",
+      "title": "كتاب اللغة العربية للصف التاسع",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\كتاب اللغة العربية للصف التاسع.pdf",
+      "cover": "assets/covers/book-folder-a7ae2ffa4178.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-81e9731d7f11",
+      "title": "كتاب تقويم التلمليذ رياضيات الصف التاسع",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\كتاب تقويم التلمليذ رياضيات الصف التاسع.pdf",
+      "cover": "assets/covers/book-folder-81e9731d7f11.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-ef25f0ef4ce7",
+      "title": "كتاب-القران-الكريم-الصف-التاسع-منهج-ليبيا-2027-pdf",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\كتاب-القران-الكريم-الصف-التاسع-منهج-ليبيا-2027-pdf.pdf",
+      "cover": "assets/covers/book-folder-ef25f0ef4ce7.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-628f07a097cb",
+      "title": "كراسة الخط العربي - الصف التاسع",
+      "grade": "الصف التاسع",
+      "pdf": "المناهج-الدراسية\\الصف التاسع\\كراسة الخط العربي - الصف التاسع.pdf",
+      "cover": "assets/covers/book-folder-628f07a097cb.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-b360026ab91b",
+      "title": "03_الرياضيات_كراسة_التدريبات_الجزء_الأول",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\03_الرياضيات_كراسة_التدريبات_الجزء_الأول.pdf",
+      "cover": "assets/covers/book-folder-b360026ab91b.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-ce188c4d48a5",
+      "title": "03_دليل_المعلم_للتربية_الموسيقية",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\03_دليل_المعلم_للتربية_الموسيقية.pdf",
+      "cover": "assets/covers/book-folder-ce188c4d48a5.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-97387a500a52",
+      "title": "G3 Primary 3 AB",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\G3 Primary 3 AB.pdf",
+      "cover": "assets/covers/book-folder-97387a500a52.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-901433e133ae",
+      "title": "G3 Primary 3 PB",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\G3 Primary 3 PB.pdf",
+      "cover": "assets/covers/book-folder-901433e133ae.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-1b53a8c6b098",
+      "title": "التربية الإسلامية الصف الثالث",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\التربية الإسلامية الصف الثالث.pdf",
+      "cover": "assets/covers/book-1b53a8c6b098.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-a4cae56b8101",
+      "title": "الرياضيات كتاب التلميذ الصف الثالث الجزء الأول",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\الرياضيات كتاب التلميذ الصف الثالث الجزء الأول.pdf",
+      "cover": "assets/covers/book-a4cae56b8101.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-e96b6096e981",
+      "title": "الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\الرياضيات كتاب التلميذ الصف الثالث الجزء الثاني.pdf",
+      "cover": "assets/covers/book-e96b6096e981.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-f60eb74911b2",
+      "title": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الثالث",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\الرياضيات كراسة التدريبات الجزء الثاني - الصف الثالث.pdf",
+      "cover": "assets/covers/book-f60eb74911b2.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-1385a029c7cd",
+      "title": "العلوم كتاب التلميذ الجزء الثاني",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\العلوم كتاب التلميذ الجزء الثاني.pdf",
+      "cover": "assets/covers/book-1385a029c7cd.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-6bf636f5a449",
+      "title": "العلوم كتاب التلميذ الفصل الأول الصف الثالث",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\العلوم كتاب التلميذ الفصل الأول الصف الثالث.pdf",
+      "cover": "assets/covers/book-6bf636f5a449.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-a10e189a0721",
+      "title": "دليل المعلم للتربية البدنية - الصف الثالث",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\دليل المعلم للتربية البدنية - الصف الثالث.pdf",
+      "cover": "assets/covers/book-a10e189a0721.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-b6991e980983",
+      "title": "دليل المعلم للتربية الفنية الصف الثالث",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\دليل المعلم للتربية الفنية الصف الثالث.pdf",
+      "cover": "assets/covers/book-b6991e980983.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-1b8ff1a8772d",
+      "title": "كتاب الحاسوب الصف الثالث",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\كتاب الحاسوب الصف الثالث.pdf",
+      "cover": "assets/covers/book-1b8ff1a8772d.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-1114826e9026",
+      "title": "كتاب اللغة العربية الصف الثالث",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\كتاب اللغة العربية الصف الثالث.pdf",
+      "cover": "assets/covers/book-1114826e9026.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-8e5253e43b5d",
+      "title": "كتاب-القران-الكريم-الثالث-الابتدائي",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\كتاب-القران-الكريم-الثالث-الابتدائي.pdf",
+      "cover": "assets/covers/book-folder-8e5253e43b5d.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-0162c7ea8187",
+      "title": "كراسة الخط العربي - الصف الثالث",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\كراسة الخط العربي - الصف الثالث.pdf",
+      "cover": "assets/covers/book-folder-0162c7ea8187.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-9506ba638d87",
+      "title": "كراسة_التربية_الفنية_المصورة",
+      "grade": "الصف الثالث",
+      "pdf": "المناهج-الدراسية\\الصف الثالث\\كراسة_التربية_الفنية_المصورة.pdf",
+      "cover": "assets/covers/book-9506ba638d87.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-54a7a99fe5ee",
+      "title": "08_كراسة_الخط_العربي",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\08_كراسة_الخط_العربي.pdf",
+      "cover": "assets/covers/book-folder-54a7a99fe5ee.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-19c36e9336f5",
+      "title": "G8 Preparatory 2 CB",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\G8 Preparatory 2 CB.pdf",
+      "cover": "assets/covers/book-folder-19c36e9336f5.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-340b70ce6cbc",
+      "title": "G8 Preparatory 2 WB",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\G8 Preparatory 2 WB.pdf",
+      "cover": "assets/covers/book-folder-340b70ce6cbc.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-0afdb4e37a09",
+      "title": "التربية الاسلامية للصف الثامن",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\التربية الاسلامية للصف الثامن.pdf",
+      "cover": "assets/covers/book-0afdb4e37a09.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-6675445a2eac",
+      "title": "التربية الوطنية الثامن",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\التربية الوطنية الثامن.pdf",
+      "cover": "assets/covers/book-folder-6675445a2eac.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-fc6439ca7c4c",
+      "title": "الرياضيات الصف الثامن الكتاب دليل التقويم مجمع كاملا",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\الرياضيات الصف الثامن الكتاب دليل التقويم مجمع كاملا.pdf",
+      "cover": "assets/covers/book-folder-fc6439ca7c4c.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-45af85db3e1d",
+      "title": "العلوم كراسة النشاط العملي الفصل الثاني - الصف الثامن",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\العلوم كراسة النشاط العملي الفصل الثاني - الصف الثامن.pdf",
+      "cover": "assets/covers/book-folder-45af85db3e1d.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-d8fa7ef6f1e6",
+      "title": "رياضيات الثامن",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\رياضيات الثامن.pdf",
+      "cover": "assets/covers/book-folder-d8fa7ef6f1e6.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-c656ab37d672",
+      "title": "علوم كتاب التلميذ الفصل الأول الصف الثامن",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\علوم كتاب التلميذ الفصل الأول الصف الثامن.pdf",
+      "cover": "assets/covers/book-c656ab37d672.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-24f059801ba0",
+      "title": "علوم كتاب التلميذ الفصل الثاني الصف الثامن",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\علوم كتاب التلميذ الفصل الثاني الصف الثامن.pdf",
+      "cover": "assets/covers/book-24f059801ba0.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-dc4c809a607f",
+      "title": "علوم كراسة النشاط الفصل الأول الصف الثامن",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\علوم كراسة النشاط الفصل الأول الصف الثامن.pdf",
+      "cover": "assets/covers/book-dc4c809a607f.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-225104f4e378",
+      "title": "كتاب التاريخ الثامن",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\كتاب التاريخ الثامن.pdf",
+      "cover": "assets/covers/book-folder-225104f4e378.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-bc297e3eca5d",
+      "title": "كتاب الحاسوب الصف الثامن",
+      "grade": "الصف الثامن",
+      "pdf": "المناهج-الدراسية\\الصف الثامن\\كتاب الحاسوب الصف الثامن.pdf",
+      "cover": "assets/covers/book-bc297e3eca5d.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-9352c46d9610",
+      "title": "G2 Primary 2 AB",
+      "grade": "الصف الثاني",
+      "pdf": "المناهج-الدراسية\\الصف الثاني\\G2 Primary 2 AB.pdf",
+      "cover": "assets/covers/book-folder-9352c46d9610.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-52e5b9f2ce83",
+      "title": "G2 Primary 2 PB",
+      "grade": "الصف الثاني",
+      "pdf": "المناهج-الدراسية\\الصف الثاني\\G2 Primary 2 PB.pdf",
+      "cover": "assets/covers/book-folder-52e5b9f2ce83.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-1a76195ed2ff",
+      "title": "التربية الإسلامية الصف الثاني",
+      "grade": "الصف الثاني",
+      "pdf": "المناهج-الدراسية\\الصف الثاني\\التربية الإسلامية الصف الثاني.pdf",
+      "cover": "assets/covers/book-1a76195ed2ff.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-84ee52219dc4",
+      "title": "الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026",
+      "grade": "الصف الثاني",
+      "pdf": "المناهج-الدراسية\\الصف الثاني\\الرياضيات كتاب التلميذ الصف الثاني الجزء الأول 2025-2026.pdf",
+      "cover": "assets/covers/book-84ee52219dc4.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-882889273977",
+      "title": "الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني",
+      "grade": "الصف الثاني",
+      "pdf": "المناهج-الدراسية\\الصف الثاني\\الرياضيات كتاب التلميذ الصف الثاني الجزء الثاني.pdf",
+      "cover": "assets/covers/book-882889273977.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-74ff513bff10",
+      "title": "اللغة العربية الصف الثاني",
+      "grade": "الصف الثاني",
+      "pdf": "المناهج-الدراسية\\الصف الثاني\\اللغة العربية الصف الثاني.pdf",
+      "cover": "assets/covers/book-74ff513bff10.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-dd8ef0d4b74e",
+      "title": "كتاب الحاسوب الصف الثاني",
+      "grade": "الصف الثاني",
+      "pdf": "المناهج-الدراسية\\الصف الثاني\\كتاب الحاسوب الصف الثاني.pdf",
+      "cover": "assets/covers/book-dd8ef0d4b74e.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-41f326e234e4",
+      "title": "كتاب-القران-الكريم-الثاني-الابتدائي",
+      "grade": "الصف الثاني",
+      "pdf": "المناهج-الدراسية\\الصف الثاني\\كتاب-القران-الكريم-الثاني-الابتدائي.pdf",
+      "cover": "assets/covers/book-folder-41f326e234e4.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-b639df3fe33d",
+      "title": "كراسة_التربية_الفنية_المصورة",
+      "grade": "الصف الثاني",
+      "pdf": "المناهج-الدراسية\\الصف الثاني\\كراسة_التربية_الفنية_المصورة.pdf",
+      "cover": "assets/covers/book-b639df3fe33d.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-b1292c687771",
+      "title": "05_English_for_Libya_Activity_Book",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\05_English_for_Libya_Activity_Book.pdf",
+      "cover": "assets/covers/book-folder-b1292c687771.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-ae1a112eb779",
+      "title": "05_التربية_الوطنية",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\05_التربية_الوطنية.pdf",
+      "cover": "assets/covers/book-folder-ae1a112eb779.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-ac94c06ad407",
+      "title": "05_العلوم_كراسة_الأنشطة_الفصل_الأول",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\05_العلوم_كراسة_الأنشطة_الفصل_الأول.pdf",
+      "cover": "assets/covers/book-folder-ac94c06ad407.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-5decd998db00",
+      "title": "05_العلوم_كراسة_الأنشطة_الفصل_الثاني",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\05_العلوم_كراسة_الأنشطة_الفصل_الثاني.pdf",
+      "cover": "assets/covers/book-folder-5decd998db00.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-1b6242118301",
+      "title": "05_كراسة_الخط_العربي",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\05_كراسة_الخط_العربي.pdf",
+      "cover": "assets/covers/book-folder-1b6242118301.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-30f57ccae013",
+      "title": "English for Libya_ Primary 5 Pupil’s Book",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\English for Libya_ Primary 5 Pupil’s Book.pdf",
+      "cover": "assets/covers/book-folder-30f57ccae013.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-334d800cb699",
+      "title": "الاجتماعيات الصف الخامس",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\الاجتماعيات الصف الخامس.pdf",
+      "cover": "assets/covers/book-folder-334d800cb699.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-b3bddf0b2167",
+      "title": "التربية الإسلامية الصف الخامس",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\التربية الإسلامية الصف الخامس.pdf",
+      "cover": "assets/covers/book-folder-b3bddf0b2167.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-3981f75796de",
+      "title": "الرياضيات كتاب التلميذ الصف الخامس",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\الرياضيات كتاب التلميذ الصف الخامس.pdf",
+      "cover": "assets/covers/book-3981f75796de.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-d4e763b2058f",
+      "title": "العلوم كتاب التلميذ الفصل الأول الصف الخامس",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\العلوم كتاب التلميذ الفصل الأول الصف الخامس.pdf",
+      "cover": "assets/covers/book-d4e763b2058f.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-0100f3685fc3",
+      "title": "العلوم كتاب التلميذ الفصل الثاني الصف الخامس",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\العلوم كتاب التلميذ الفصل الثاني الصف الخامس.pdf",
+      "cover": "assets/covers/book-0100f3685fc3.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-9d81e18fd0cb",
+      "title": "كتاب الحاسوب الصف الخامس",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\كتاب الحاسوب الصف الخامس.pdf",
+      "cover": "assets/covers/book-folder-9d81e18fd0cb.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-9ffe9aecb414",
+      "title": "كتاب اللغة العربية للصف الخامس",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\كتاب اللغة العربية للصف الخامس.pdf",
+      "cover": "assets/covers/book-folder-9ffe9aecb414.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-964af86632ea",
+      "title": "كتاب-القران-الكريم-الصف-الخامس",
+      "grade": "الصف الخامس",
+      "pdf": "المناهج-الدراسية\\الصف الخامس\\كتاب-القران-الكريم-الصف-الخامس.pdf",
+      "cover": "assets/covers/book-folder-964af86632ea.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-38d9722c5a11",
+      "title": "04_التربية_الوطنية",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\04_التربية_الوطنية.pdf",
+      "cover": "assets/covers/book-folder-38d9722c5a11.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-37bc1b90bb2b",
+      "title": "English for Libya_ Primary 4 Activity Book",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\English for Libya_ Primary 4 Activity Book.pdf",
+      "cover": "assets/covers/book-folder-37bc1b90bb2b.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-06c196a847dd",
+      "title": "G4 Primary 4 PB",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\G4 Primary 4 PB.pdf",
+      "cover": "assets/covers/book-folder-06c196a847dd.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-1bdd802391eb",
+      "title": "إجتماعيات الصف الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\إجتماعيات الصف الرابع.pdf",
+      "cover": "assets/covers/book-1bdd802391eb.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-ff721385c878",
+      "title": "التربية الإسلامية الصف الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\التربية الإسلامية الصف الرابع.pdf",
+      "cover": "assets/covers/book-ff721385c878.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-fa153d047984",
+      "title": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الأول",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الأول.pdf",
+      "cover": "assets/covers/book-fa153d047984.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-d11860d901b8",
+      "title": "الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الثاني",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\الرياضيات كتاب التلميذ الصف الرابع الفصل الدراسي الثاني.pdf",
+      "cover": "assets/covers/book-d11860d901b8.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-daf4633a68b5",
+      "title": "الرياضيات كراسة التدريبات الجزء الأول - الصف الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\الرياضيات كراسة التدريبات الجزء الأول - الصف الرابع.pdf",
+      "cover": "assets/covers/book-daf4633a68b5.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-e141a3371d95",
+      "title": "الرياضيات كراسة التدريبات الجزء الثاني - الصف الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\الرياضيات كراسة التدريبات الجزء الثاني - الصف الرابع.pdf",
+      "cover": "assets/covers/book-e141a3371d95.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-8156f1ac5cb3",
+      "title": "العلوم الفصل الدراسي الأول - الصف الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\العلوم الفصل الدراسي الأول - الصف الرابع.pdf",
+      "cover": "assets/covers/book-8156f1ac5cb3.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-2c4209e229e8",
+      "title": "العلوم كتاب التلميذ الفصل الثاني",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\العلوم كتاب التلميذ الفصل الثاني.pdf",
+      "cover": "assets/covers/book-2c4209e229e8.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-74dbd4e5dd84",
+      "title": "العلوم كراسة الأنشطة الفصل الأول - الصف الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\العلوم كراسة الأنشطة الفصل الأول - الصف الرابع.pdf",
+      "cover": "assets/covers/book-74dbd4e5dd84.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-6faca6590f6e",
+      "title": "العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\العلوم كراسة الأنشطة الفصل الثاني - الصف الرابع.pdf",
+      "cover": "assets/covers/book-6faca6590f6e.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-40902ee8128a",
+      "title": "اللغة العربية الصف الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\اللغة العربية الصف الرابع.pdf",
+      "cover": "assets/covers/book-40902ee8128a.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-526e6f672d64",
+      "title": "كتاب الحاسوب الصف الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\كتاب الحاسوب الصف الرابع.pdf",
+      "cover": "assets/covers/book-526e6f672d64.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-74140abffbff",
+      "title": "كتاب-القران-الكريم-الصف-الرابع",
+      "grade": "الصف الرابع",
+      "pdf": "المناهج-الدراسية\\الصف الرابع\\كتاب-القران-الكريم-الصف-الرابع.pdf",
+      "cover": "assets/covers/book-folder-74140abffbff.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-f0651254ac5b",
+      "title": "07_كراسة_الخط_العربي",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\07_كراسة_الخط_العربي.pdf",
+      "cover": "assets/covers/book-folder-f0651254ac5b.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-ced0081d3b95",
+      "title": "G7 Preparatory 1 CB",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\G7 Preparatory 1 CB.pdf",
+      "cover": "assets/covers/book-folder-ced0081d3b95.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-509810324531",
+      "title": "G7 Preparatory 1 WB",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\G7 Preparatory 1 WB.pdf",
+      "cover": "assets/covers/book-folder-509810324531.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-7aef74412533",
+      "title": "التربية الاسلامية للصف السابع",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\التربية الاسلامية للصف السابع.pdf",
+      "cover": "assets/covers/book-folder-7aef74412533.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-cbae8b34f1d4",
+      "title": "العلوم الصف السابع كراسة النشاط العملي الفصل الأول",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\العلوم الصف السابع كراسة النشاط العملي الفصل الأول.pdf",
+      "cover": "assets/covers/book-folder-cbae8b34f1d4.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-6c56f85ef01c",
+      "title": "العلوم الصف السابع كراسة النشاط العملي الفصل الثاني",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\العلوم الصف السابع كراسة النشاط العملي الفصل الثاني.pdf",
+      "cover": "assets/covers/book-folder-6c56f85ef01c.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-cee0ac43fdab",
+      "title": "العلوم كتاب التلميذ الفصل الأول",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\العلوم كتاب التلميذ الفصل الأول.pdf",
+      "cover": "assets/covers/book-cee0ac43fdab.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-2226f7fb024f",
+      "title": "العلوم كتاب التلميذ الفصل الثاني",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\العلوم كتاب التلميذ الفصل الثاني.pdf",
+      "cover": "assets/covers/book-2226f7fb024f.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-6170ef28ce87",
+      "title": "اللغة العربية الصف السابع",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\اللغة العربية الصف السابع.pdf",
+      "cover": "assets/covers/book-6170ef28ce87.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-734cd17925a2",
+      "title": "جغرافيا الصف السابع",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\جغرافيا الصف السابع.pdf",
+      "cover": "assets/covers/book-folder-734cd17925a2.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-db1c819c073d",
+      "title": "كتاب التاريخ للصف السابع",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\كتاب التاريخ للصف السابع.pdf",
+      "cover": "assets/covers/book-folder-db1c819c073d.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-cadbdc9ac6ec",
+      "title": "كتاب التربية الوطنية الصف السابع",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\كتاب التربية الوطنية الصف السابع.pdf",
+      "cover": "assets/covers/book-cadbdc9ac6ec.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-bda31061970a",
+      "title": "كتاب الحاسوب الصف السابع",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\كتاب الحاسوب الصف السابع.pdf",
+      "cover": "assets/covers/book-bda31061970a.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-cb7311c6b777",
+      "title": "كتاب الرياضيات الصف السابع",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\كتاب الرياضيات الصف السابع.pdf",
+      "cover": "assets/covers/book-cb7311c6b777.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-e11a91190390",
+      "title": "كتاب-القران-الكريم-الصف-السابع-منهج-ليبيا-الجديد-2027-pdf",
+      "grade": "الصف السابع",
+      "pdf": "المناهج-الدراسية\\الصف السابع\\كتاب-القران-الكريم-الصف-السابع-منهج-ليبيا-الجديد-2027-pdf.pdf",
+      "cover": "assets/covers/book-folder-e11a91190390.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-cfcf83a912d3",
+      "title": "06_كراسة_الخط_العربي",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\06_كراسة_الخط_العربي.pdf",
+      "cover": "assets/covers/book-folder-cfcf83a912d3.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-17274a547e97",
+      "title": "G6 Primary 6 PB",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\G6 Primary 6 PB.pdf",
+      "cover": "assets/covers/book-folder-17274a547e97.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-a8d75edf1113",
+      "title": "التربية الإسلامية الصف السادس",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\التربية الإسلامية الصف السادس.pdf",
+      "cover": "assets/covers/book-folder-a8d75edf1113.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-e34b8269302e",
+      "title": "التربية الوطنية - الصف السادس",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\التربية الوطنية - الصف السادس.pdf",
+      "cover": "assets/covers/book-folder-e34b8269302e.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-7883466234ff",
+      "title": "الرياضيات كتاب التلميذ الصف السادس",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\الرياضيات كتاب التلميذ الصف السادس.pdf",
+      "cover": "assets/covers/book-7883466234ff.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-1b877bb77dc2",
+      "title": "العلوم الصف السادس كراسة النشاط الفصل الأول",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\العلوم الصف السادس كراسة النشاط الفصل الأول.pdf",
+      "cover": "assets/covers/book-folder-1b877bb77dc2.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-a35c49396784",
+      "title": "العلوم الصف السادس كراسة النشاط الفصل الثاني",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\العلوم الصف السادس كراسة النشاط الفصل الثاني.pdf",
+      "cover": "assets/covers/book-folder-a35c49396784.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-712346cff495",
+      "title": "العلوم كتاب التلميذ الفصل الأول الصف السادس",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\العلوم كتاب التلميذ الفصل الأول الصف السادس.pdf",
+      "cover": "assets/covers/book-712346cff495.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-b36aaf31f4e7",
+      "title": "كتاب الاجتماعيات الصف السادس",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\كتاب الاجتماعيات الصف السادس.pdf",
+      "cover": "assets/covers/book-folder-b36aaf31f4e7.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-724b2b5160e6",
+      "title": "كتاب التربية الفنية  الصف السادس",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\كتاب التربية الفنية  الصف السادس.pdf",
+      "cover": "assets/covers/book-724b2b5160e6.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-1bf98a4ebae3",
+      "title": "كتاب الحاسوب الصف السادس",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\كتاب الحاسوب الصف السادس.pdf",
+      "cover": "assets/covers/book-1bf98a4ebae3.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-a18bf13e3ef8",
+      "title": "كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\كتاب العلوم التمليذ الفصل الدراسي الثاني الصف السادس.pdf",
+      "cover": "assets/covers/book-folder-a18bf13e3ef8.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    },
+    {
+      "id": "book-folder-b9f4ddcc6087",
+      "title": "كتاب-القران-الكريم-الصف-السادس",
+      "grade": "الصف السادس",
+      "pdf": "المناهج-الدراسية\\الصف السادس\\كتاب-القران-الكريم-الصف-السادس.pdf",
+      "cover": "assets/covers/book-folder-b9f4ddcc6087.webp",
+      "matchScore": 1.0,
+      "sourcePage": 1
+    }
+  ],
+  "failedExtraction": [],
+  "unmatchedPdfs": [
+    {
+      "pdf": "الصف الثامن\\كتاب الجغرافيا الصف الثامن.pdf",
+      "grade": "الصف الثامن",
+      "reason": "لم يوجد عنوان مطابق بثقة كافية",
+      "bestMatch": "",
+      "score": 0
+    },
+    {
+      "pdf": "الصف الثامن\\كتاب اللغة العربية للصف الثامن.pdf",
+      "grade": "الصف الثامن",
+      "reason": "لم يوجد عنوان مطابق بثقة كافية",
+      "bestMatch": "",
+      "score": 0
+    },
+    {
+      "pdf": "الصف الثامن\\كتاب-القران-الكريم-الصف-الثامن-منهج-ليبيا-2027-pdf.pdf",
+      "grade": "الصف الثامن",
+      "reason": "لم يوجد عنوان مطابق بثقة كافية",
+      "bestMatch": "",
+      "score": 0
+    },
+    {
+      "pdf": "الصف السادس\\اللغة العربية الصف السادس.pdf",
+      "grade": "الصف السادس",
+      "reason": "لم يوجد عنوان مطابق بثقة كافية",
+      "bestMatch": "اللغة الامازيغية كتاب التلميذ - الصف السادس - [libyabooks.com]",
+      "score": 0.573
+    }
+  ],
+  "catalogWithoutPdf": [
+    {
+      "id": "book-41ec865c0071",
+      "title": "العلوم كتاب التلميذ الجزء الأول الصف التاسع",
+      "grade": "الصف التاسع",
+      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
+    },
+    {
+      "id": "book-f5b83bc03fcc",
+      "title": "دليل المعلم للتربية الفنية - الصف الثاني",
+      "grade": "الصف الثاني",
+      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
+    },
+    {
+      "id": "book-4b8c78ea4358",
+      "title": "اللغة الأمازيغية - الصف الأول - [libyabooks.com]",
+      "grade": "الصف الأول",
+      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
+    },
+    {
+      "id": "book-5613dc294e3a",
+      "title": "اللغة الأمازيغية - الصف الثاني - [libyabooks.com]",
+      "grade": "الصف الثاني",
+      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
+    },
+    {
+      "id": "book-3c3dd4b56422",
+      "title": "اللغة الامازيغية كتاب التلميذ - الصف الخامس - [libyabooks.com]",
+      "grade": "الصف الخامس",
+      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
+    },
+    {
+      "id": "book-81912b98dec4",
+      "title": "اللغة الامازيغية كتاب التلميذ - الصف الرابع - [libyabooks.com]",
+      "grade": "الصف الرابع",
+      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
+    },
+    {
+      "id": "book-b863ec02d6a1",
+      "title": "اللغة الامازيغية كتاب التلميذ - الصف السادس - [libyabooks.com]",
+      "grade": "الصف السادس",
+      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
+    },
+    {
+      "id": "book-982a35577e96",
+      "title": "اللغة الأمازيغية كراسة الخط - الصف الرابع - [libyabooks.com]",
+      "grade": "الصف الرابع",
+      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
+    },
+    {
+      "id": "book-bd58524025f2",
+      "title": "كراسة الخط العربي",
+      "grade": "غير مصنف",
+      "reason": "لم يتم العثور على ملف PDF مطابق داخل المجلد"
+    }
+  ]
+}

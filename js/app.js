@@ -309,8 +309,25 @@ function buildShelf(container,title,books) {
   if(!container) return;
   const shelf=document.createElement("div");
   shelf.className="shelf";
-  shelf.innerHTML=`<div class="shead"><h3>${escapeHTML(title)}<span><bdi dir="ltr">${books.length}</bdi> كتاب</span></h3><div class="nav"><button type="button" class="prev">السابق</button><button type="button" class="next">التالي</button></div></div><div class="row"></div><div class="board"></div>`;
+  shelf.innerHTML=`<div class="shead"><h3>${escapeHTML(title)}<span><bdi dir="ltr">${books.length}</bdi> كتاب</span></h3><div class="nav"><button type="button" class="prev">السابق</button><button type="button" class="next">التالي</button></div></div><div class="row"></div><div class="board"></div><div class="shelf-scroll" aria-hidden="true"><span></span></div>`;
   const row=shelf.querySelector(".row");
+  const scrollTrack=shelf.querySelector(".shelf-scroll");
+  const scrollThumb=scrollTrack.querySelector("span");
+  const updateShelfScroll=()=>{
+    const overflow=Math.max(0,row.scrollWidth-row.clientWidth);
+    if(overflow<=0){
+      scrollTrack.hidden=true;
+      return;
+    }
+    scrollTrack.hidden=false;
+    const thumbWidth=Math.max(12,Math.min(100,(row.clientWidth/row.scrollWidth)*100));
+    const available=100-thumbWidth;
+    const position=overflow>0?Math.max(0,Math.min(1,row.scrollLeft/overflow))*available:0;
+    scrollThumb.style.width=`${thumbWidth}%`;
+    scrollThumb.style.transform=`translateX(${position}%)`;
+  };
+  row.addEventListener("scroll",updateShelfScroll,{passive:true});
+  window.addEventListener("resize",updateShelfScroll);
   books.forEach((book,index)=>{
     const link=document.createElement("a");
     link.className=`book${state.failedBooks.has(book.id)?" book-unavailable":""}`;
@@ -324,6 +341,7 @@ function buildShelf(container,title,books) {
   shelf.querySelector(".prev").onclick=()=>row.scrollBy({left:row.clientWidth*.7,behavior:"smooth"});
   shelf.querySelector(".next").onclick=()=>row.scrollBy({left:-row.clientWidth*.7,behavior:"smooth"});
   container.append(shelf);
+  requestAnimationFrame(updateShelfScroll);
   bindCoverErrors(shelf);
   onceShelfVisible(shelf);
 }
@@ -375,15 +393,6 @@ function buildHomeExtras(books) {
       requestAnimationFrame(animate);
     });
   });
-  let goalCount=Number(readLocalPreference("lib-goal"))||0;
-  const renderGoal=()=>{
-    document.querySelector(".ring .pr").style.strokeDashoffset=327*(1-Math.min(goalCount,12)/12);
-    document.querySelector("#gn").textContent=nf(goalCount)+"/"+nf(12);
-    document.querySelector("#gm").textContent=goalCount===0?"هدفك 12 كتاباً هذا العام، ابدأ بأول كتاب اليوم":goalCount<6?"بداية رائعة، واصل!":goalCount<12?"تجاوزت المنتصف، اقتربت من هدفك":"أنجزت هدفك السنوي";
-  };
-  document.querySelector("#gadd").onclick=()=>{if(goalCount<12){goalCount++;writeLocalPreference("lib-goal",goalCount);renderGoal();}};
-  document.querySelector("#gres").onclick=()=>{goalCount=0;writeLocalPreference("lib-goal","0");renderGoal();};
-  observe(document.querySelector("#goal"),renderGoal);
   const cta=document.querySelector("#cta");
   if(cta){
     const floating=[
@@ -436,10 +445,6 @@ function renderHome() {
       <div class="step rv" style="transition-delay:.3s"><h3>اقرأ وشارك</h3><p>اقرأ صفحات الكتاب داخل الموقع وشارك رابط صفحته.</p></div>
     </div></section>
     <section class="mq" id="mq" aria-hidden="true"></section>
-    <section class="sec goal rv" id="goal">
-      <div class="ring"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b id="gn"><bdi dir="ltr">0/12</bdi></b></div>
-      <div><h2>تحدّي القراءة السنوي</h2><p id="gm"></p><button class="btn" id="gadd"><i data-lucide="circle-plus" aria-hidden="true"></i><span>أنهيت كتاباً</span></button><button class="gres" id="gres"><i data-lucide="rotate-ccw" aria-hidden="true"></i><span>إعادة</span></button></div>
-    </section>
     <section class="cta rv" id="cta"><h2>رفّك الأول ينتظرك</h2><p>ابدأ كتابك التالي الآن، واترك الباقي للصفحات.</p><a class="btn" href="#/catalog">ابدأ القراءة</a></section>`;
   buildHeroScene();
   buildShelf(document.querySelector("#hcase"), "كتب مختارة", recent.slice(0,10));
