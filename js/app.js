@@ -875,7 +875,7 @@ async function route() {
   state.readerCleanup=null;
   const route=getHashRoute();
   document.body.classList.toggle("v-read",route.name==="read");
-  document.querySelectorAll(".main-nav a").forEach((link)=>link.classList.toggle("on",link.dataset.view===route.name));
+  document.querySelectorAll("[data-view]").forEach((link)=>link.classList.toggle("on",link.dataset.view===route.name));
   if(route.name==="home") renderHome();
   else if(route.name==="catalog") renderCatalog();
   else if(route.name==="book") await renderDetails(route.id);
@@ -902,43 +902,49 @@ async function init() {
 
   const savedTheme=readLocalPreference("theme");
   if(savedTheme==="dark"||savedTheme==="light") document.documentElement.dataset.theme=savedTheme;
-  const themeToggle=document.querySelector("#theme-toggle");
+  const themeToggles=document.querySelectorAll("[data-theme-toggle]");
+  const header=document.querySelector("#top");
   const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
   const isDarkTheme=()=>document.documentElement.dataset.theme==="dark"
     ||(document.documentElement.dataset.theme!=="light"&&systemTheme.matches);
+  let installPrompt=null;
   const updateThemeLabel=()=>{
-    if(!themeToggle) return;
     const dark=isDarkTheme();
     const label=dark?"التبديل إلى الوضع النهاري":"التبديل إلى الوضع الليلي";
-    themeToggle.innerHTML=`<i data-lucide="${dark?"sun":"moon"}" aria-hidden="true"></i>`;
-    themeToggle.setAttribute("aria-label",label);
-    themeToggle.title=label;
+    themeToggles.forEach((button)=>{
+      button.innerHTML=`<i data-lucide="${dark?"sun":"moon"}" aria-hidden="true"></i>`;
+      button.setAttribute("aria-label",label);
+      button.title=label;
+    });
     refreshIcons();
   };
   updateThemeLabel();
-  themeToggle?.addEventListener("click",()=>{
-    const dark=isDarkTheme();
-    document.documentElement.dataset.theme=dark?"light":"dark";
-    writeLocalPreference("theme",dark?"light":"dark");
-    updateThemeLabel();
+  header?.addEventListener("click",async(event)=>{
+    const target=event.target instanceof Element?event.target:null;
+    if(!target) return;
+    if(target.closest("[data-theme-toggle]")){
+      const dark=isDarkTheme();
+      document.documentElement.dataset.theme=dark?"light":"dark";
+      writeLocalPreference("theme",dark?"light":"dark");
+      updateThemeLabel();
+      return;
+    }
+    if(!target.closest("[data-install-button]")) return;
+    if(!installPrompt){toast("التثبيت غير متاح حاليًا في هذا المتصفح.", "error");return;}
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt=null;
   });
   systemTheme.addEventListener("change",()=>{
     const preference=readLocalPreference("theme");
     if(preference!=="dark"&&preference!=="light") updateThemeLabel();
   });
 
-  let installPrompt=null;
   window.addEventListener("beforeinstallprompt",(event)=>{
     event.preventDefault();
     installPrompt=event;
-    const install=document.querySelector("#install-button");
-    if(install) install.hidden=false;
-  });
-  document.querySelector("#install-button")?.addEventListener("click",async()=>{
-    if(!installPrompt){toast("التثبيت غير متاح حاليًا في هذا المتصفح.", "error");return;}
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-    installPrompt=null;
+    document.querySelectorAll("[data-install-button]").forEach((button)=>{button.hidden=false;});
+    refreshIcons();
   });
 
   if("serviceWorker" in navigator) navigator.serviceWorker.register(new URL("../sw.js",import.meta.url)).catch((error)=>{

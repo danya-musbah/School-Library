@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png?v=3">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png?v=3">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">انتقال إلى المحتوى</a>
@@ -27,9 +27,23 @@
       <a href="#/catalog" data-view="catalog">الرفوف</a>
     </nav>
     <div class="header-actions">
-      <button id="theme-toggle" class="button secondary icon-button" type="button" aria-label="التبديل إلى الوضع الليلي" title="التبديل إلى الوضع الليلي"><i data-lucide="moon" aria-hidden="true"></i></button>
-      <button id="install-button" class="hcta" type="button" hidden>تثبيت التطبيق</button>
+      <button id="theme-toggle" class="button secondary icon-button" data-theme-toggle type="button" aria-label="التبديل إلى الوضع الليلي" title="التبديل إلى الوضع الليلي"><i data-lucide="moon" aria-hidden="true"></i></button>
+      <button id="install-button" class="hcta" data-install-button type="button" hidden>تثبيت التطبيق</button>
       <a class="hcta" href="#/catalog">ابدأ القراءة</a>
+    </div>
+    <div class="mobile-header">
+      <div class="mobile-header-top">
+        <a class="mobile-brand" href="#/"><i data-lucide="book-open" aria-hidden="true"></i><span>مكتبتي</span></a>
+        <div class="mobile-header-actions">
+          <button class="button secondary icon-button mobile-install-button" data-install-button type="button" aria-label="تثبيت التطبيق" title="تثبيت التطبيق" hidden><i data-lucide="download" aria-hidden="true"></i></button>
+          <button class="button secondary icon-button mobile-theme-toggle" data-theme-toggle type="button" aria-label="التبديل إلى الوضع الليلي" title="التبديل إلى الوضع الليلي"><i data-lucide="moon" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <nav class="mobile-nav" aria-label="التنقل الرئيسي">
+        <a href="#/" data-view="home">الرئيسية</a>
+        <a href="#/catalog" data-view="catalog">الرفوف</a>
+        <a class="mobile-primary" href="#/catalog">ابدأ القراءة</a>
+      </nav>
     </div>
   </header>
 
