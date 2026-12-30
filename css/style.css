@@ -629,3 +629,29 @@ header,main,footer{max-width:100%}
 }
 .shead h3::before{background:var(--color-accent);box-shadow:0 0 0 3px var(--color-purple-light),-16px 50%/4px 4px no-repeat var(--color-yellow-gold)}
 
+.offline-library{width:min(1160px,calc(100% - 32px));margin:0 auto;padding:125px 0 64px}
+.offline-library>h1{font-size:clamp(28px,5vw,44px);margin-bottom:8px}
+.offline-library>p{margin:0 0 18px}
+.offline-storage,.offline-help{color:var(--color-text-secondary);font-size:14px}
+.offline-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:0;gap:14px}
+.offline-book-card{min-width:0;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface);box-shadow:0 8px 22px rgba(48,44,38,.08)}
+.offline-book-card h2{margin:0 0 8px;color:var(--teal);font:600 18px/1.5 "Cairo","Segoe UI",sans-serif;overflow-wrap:anywhere}
+.offline-book-card p{margin:0 0 12px;color:var(--color-text-secondary);font-size:13px}
+.offline-book-actions{display:flex;flex-wrap:wrap;gap:8px}
+.offline-progress{display:block;width:min(100%,420px);height:12px;margin:12px 0;accent-color:var(--teal)}
+.offline-progress[hidden]{display:none}
+.detail-info .offline-help{margin:12px 0}
+.update-notice{position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:110;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.update-notice[hidden]{display:none}
+.update-notice .button{min-height:44px}
+.app-dialog{width:min(92vw,480px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px);overflow:auto;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--bg);color:var(--text);box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.app-dialog::backdrop{background:rgba(20,25,22,.55)}
+.app-dialog-content{padding:22px}
+.app-dialog-content h2{margin:0 0 12px;color:var(--teal);font:600 22px/1.4 "Cairo","Segoe UI",sans-serif}
+.app-dialog-content p{margin:0 0 12px}
+.app-dialog-content ol{padding-inline-start:24px}
+.app-dialog-content li{margin:8px 0}
+.app-dialog-content .button{min-width:100px}
+@media(max-width:700px){.mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.offline-library{width:calc(100% - 24px);padding-top:115px}.update-notice{inset-inline:8px;padding:9px}.app-dialog-content{padding:18px}}
+

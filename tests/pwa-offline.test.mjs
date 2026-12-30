@@ -1,0 +1,168 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import vm from "node:vm";
+import {
+  deleteOfflineBook,
+  getOfflineBook,
+  listOfflineBooks,
+  saveOfflineBook
+} from "../js/offline-books.js";
+import { validatePDFBlob } from "../js/pdf-validation.js";
+import { isStandaloneMode, supportsIOSInstallGuide } from "../js/pwa-state.js";
+
+class MemoryDatabase {
+  constructor() {
+    this.records = new Map();
+    this.objectStoreNames = { contains:() => true };
+  }
+  close() {}
+  transaction() {
+    const database=this;
+    const transaction={};
+    transaction.objectStore=()=>({
+      put(value,key) { return database.request(transaction,()=>database.records.set(key,value),key); },
+      get(key) { return database.request(transaction,()=>database.records.get(key)); },
+      getAll() { return database.request(transaction,()=>[...database.records.values()]); },
+      delete(key) { return database.request(transaction,()=>database.records.delete(key)); }
+    });
+    return transaction;
+  }
+  request(transaction, operation, result) {
+    const request={};
+    queueMicrotask(()=>{
+      try {
+        request.result=operation();
+        if (result !== undefined) request.result=result;
+        request.onsuccess?.();
+        transaction.oncomplete?.();
+      } catch(error) {
+        transaction.error=error;
+        transaction.onerror?.();
+      }
+    });
+    return request;
+  }
+}
+
+class MemoryIndexedDB {
+  constructor() {
+    this.database=new MemoryDatabase();
+  }
+  open() {
+    const request={ result:this.database };
+    queueMicrotask(()=>request.onsuccess?.());
+    return request;
+  }
+}
+
+test("offline PDF validation accepts complete PDFs and rejects non-PDF or incomplete bytes", async () => {
+  const valid=new Blob(["%PDF-1.7\nsample document\n%%EOF"]);
+  assert.equal(await validatePDFBlob(valid),valid);
+  const fixture=await readFile(new URL("../test-real.pdf",import.meta.url));
+  assert.equal((await validatePDFBlob(new Blob([fixture]))).size,fixture.byteLength);
+  await assert.rejects(validatePDFBlob(new Blob(["<html>login required</html>"])),/valid PDF/);
+  await assert.rejects(validatePDFBlob(new Blob(["%PDF-1.7\ntruncated"])),/valid PDF/);
+});
+
+test("IndexedDB offline book save, list, duplicate replacement, read, and delete work", async (context) => {
+  const original=globalThis.indexedDB;
+  Object.defineProperty(globalThis,"indexedDB",{ configurable:true, value:new MemoryIndexedDB() });
+  context.after(()=>{
+    if (original === undefined) delete globalThis.indexedDB;
+    else Object.defineProperty(globalThis,"indexedDB",{ configurable:true, value:original });
+  });
+
+  const book={ id:"test-book", title:"اختبار PDF", fileId:"test-drive-id" };
+  const pdf=new Blob(["%PDF-1.7\nfirst copy\n%%EOF"]);
+  await saveOfflineBook(book,pdf);
+  assert.equal((await getOfflineBook(book.id)).blob.size,pdf.size);
+  assert.deepEqual(await listOfflineBooks(),[{
+    id:book.id,
+    title:book.title,
+    size:pdf.size,
+    savedAt:(await getOfflineBook(book.id)).savedAt
+  }]);
+
+  await saveOfflineBook(book,new Blob(["%PDF-1.7\nreplacement\n%%EOF"]));
+  assert.equal((await listOfflineBooks()).length,1);
+  await assert.rejects(saveOfflineBook({ id:"bad-book" },new Blob(["not a PDF"])),/PDF/);
+  await deleteOfflineBook(book.id);
+  assert.deepEqual(await listOfflineBooks(),[]);
+});
+
+test("standalone and iOS install-state detection use platform capabilities", () => {
+  assert.equal(isStandaloneMode({ matchMedia:()=>({ matches:true }), navigator:{} }),true);
+  assert.equal(isStandaloneMode({ matchMedia:()=>({ matches:false }), navigator:{ standalone:true } }),true);
+  assert.equal(isStandaloneMode({ matchMedia:()=>({ matches:false }), navigator:{ standalone:false } }),false);
+  assert.equal(supportsIOSInstallGuide({ navigator:{ userAgent:"Mozilla/5.0 (iPhone)", platform:"iPhone" } }),true);
+  assert.equal(supportsIOSInstallGuide({ navigator:{ userAgent:"Mozilla/5.0 (Macintosh)", platform:"MacIntel", maxTouchPoints:5 } }),true);
+  assert.equal(supportsIOSInstallGuide({ navigator:{ userAgent:"Mozilla/5.0 (Windows)", platform:"Win32" } }),false);
+});
+
+test("manifest has the requested identity, standalone scope, and existing icon files", async () => {
+  const manifest=JSON.parse(await readFile(new URL("../manifest.json",import.meta.url),"utf8"));
+  const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
+  assert.equal(manifest.name,"مكتبة رواد العلم");
+  assert.equal(manifest.short_name,"مكتبة رواد العلم");
+  assert.equal(manifest.lang,"ar");
+  assert.equal(manifest.dir,"rtl");
+  assert.equal(manifest.display,"standalone");
+  assert.equal(manifest.orientation,"portrait");
+  assert.equal(manifest.start_url,"./");
+  assert.equal(manifest.scope,"./");
+  assert.match(html,/apple-mobile-web-app-capable" content="yes"/);
+  assert.match(html,/apple-mobile-web-app-title" content="مكتبة رواد العلم"/);
+  assert.match(html,/apple-mobile-web-app-status-bar-style" content="black-translucent"/);
+  const appleIcon=await readFile(new URL("../assets/icons/icon-180.png",import.meta.url));
+  assert.equal(appleIcon.readUInt32BE(16),180);
+  assert.equal(appleIcon.readUInt32BE(20),180);
+
+  for (const [size,purpose] of [[192,"any"],[512,"any maskable"]]) {
+    const icon=manifest.icons.find((entry)=>entry.sizes===`${size}x${size}`);
+    assert.ok(icon);
+    assert.equal(icon.purpose,purpose);
+    const bytes=await readFile(new URL(`../${icon.src}`,import.meta.url));
+    assert.deepEqual([...bytes.subarray(0,8)],[137,80,78,71,13,10,26,10]);
+    assert.equal(bytes.readUInt32BE(16),size);
+    assert.equal(bytes.readUInt32BE(20),size);
+  }
+});
+
+test("service worker waits for explicit activation and only removes its own old caches", async () => {
+  const source=await readFile(new URL("../sw.js",import.meta.url),"utf8");
+  const listeners=new Map();
+  const initialCaches=["pioneers-library-v24","unrelated-app-v3"];
+  const deleted=[];
+  let skipWaitingCalls=0;
+  let claimed=false;
+  let precached=[];
+  const self={
+    location:{ origin:"https://library.example" },
+    clients:{ claim:async()=>{claimed=true;} },
+    addEventListener:(type,listener)=>listeners.set(type,listener),
+    skipWaiting:()=>{skipWaitingCalls++;}
+  };
+  const caches={
+    open:async()=>({ addAll:async(assets)=>{precached=assets;} }),
+    keys:async()=>[...initialCaches,"pioneers-library-v25"],
+    delete:async(key)=>{deleted.push(key);}
+  };
+  vm.runInNewContext(source,{ self,caches,URL,Promise,Response,console,fetch:globalThis.fetch });
+
+  let installed;
+  listeners.get("install")({ waitUntil:(promise)=>{installed=promise;} });
+  await installed;
+  assert.equal(skipWaitingCalls,0);
+  assert.ok(precached.includes("./js/pdf-validation.js"));
+  assert.ok(precached.includes("./css/style.css?v=11"));
+
+  listeners.get("message")({ data:{ type:"SKIP_WAITING" } });
+  assert.equal(skipWaitingCalls,1);
+
+  let activated;
+  listeners.get("activate")({ waitUntil:(promise)=>{activated=promise;} });
+  await activated;
+  assert.deepEqual(deleted,["pioneers-library-v24"]);
+  assert.equal(claimed,true);
+});

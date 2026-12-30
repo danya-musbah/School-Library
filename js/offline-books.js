@@ -1,3 +1,5 @@
+import { validatePDFBlob } from "./pdf-validation.js";
+
 const DATABASE_NAME = "pioneers-library-offline-books";
 const STORE_NAME = "books";
 
@@ -61,16 +63,42 @@ export function saveOfflineBook(book, blob) {
     return Promise.reject(new Error("A book ID and non-empty PDF are required."));
   }
 
-  return transact("readwrite", (store) => store.put({
+  const validation = validatePDFBlob(blob);
+  return validation.then(() => transact("readwrite", (store) => store.put({
     id:book.id,
     title:book.title,
     fileId:book.fileId || null,
     size:blob.size,
     savedAt:new Date().toISOString(),
     blob
-  }, book.id));
+  }, book.id))).then(async () => {
+    const saved = await getOfflineBook(book.id);
+    if (!saved || !(saved.blob instanceof Blob) || saved.blob.size !== blob.size) {
+      throw new Error("The saved PDF could not be verified in offline storage.");
+    }
+    try {
+      await validatePDFBlob(saved.blob);
+    } catch (error) {
+      try {
+        await deleteOfflineBook(book.id);
+      } catch (cleanupError) {
+        console.error("Could not remove a corrupted PDF from offline storage.", { bookId:book.id, cleanupError });
+      }
+      throw error;
+    }
+    return saved;
+  });
 }
 
 export function deleteOfflineBook(bookId) {
   return transact("readwrite", (store) => store.delete(bookId));
+}
+
+export function listOfflineBooks() {
+  return transact("readonly", (store) => store.getAll()).then((books) => books.map((book) => ({
+    id:book.id,
+    title:book.title,
+    size:book.size,
+    savedAt:book.savedAt
+  })));
 }

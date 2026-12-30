@@ -1,57 +1,74 @@
-const CACHE_NAME = "pioneers-library-v24";
+const CACHE_PREFIX = "pioneers-library-";
+const CACHE_NAME = `${CACHE_PREFIX}v25`;
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./books.json",
   "./drive-files.json",
-  "./css/style.css",
+  "./css/style.css?v=11",
   "./js/app.js",
   "./js/library.js",
   "./js/offline-books.js",
+  "./js/pdf-validation.js",
+  "./js/pwa-state.js",
   "./assets/vendor/pdfjs/pdf.min.mjs",
   "./assets/vendor/pdfjs/pdf.worker.min.mjs",
   "./assets/logo.png",
   "./assets/wood-floor.webp",
-  "./assets/icons/favicon.svg",
-  "./assets/icons/favicon.ico",
-  "./assets/icons/icon-16.png",
-  "./assets/icons/icon-32.png",
-  "./assets/icons/icon-48.png",
-  "./assets/icons/icon-180.png",
-  "./assets/icons/icon-192.png",
-  "./assets/icons/icon-512.png",
+  "./assets/icons/favicon.svg?v=3",
+  "./assets/icons/favicon.ico?v=3",
+  "./assets/icons/icon-16.png?v=3",
+  "./assets/icons/icon-32.png?v=3",
+  "./assets/icons/icon-48.png?v=3",
+  "./assets/icons/icon-180.png?v=3",
+  "./assets/icons/icon-192.png?v=3",
+  "./assets/icons/icon-512.png?v=3",
   "./assets/vendor/lucide/lucide.min.js",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys
+        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
+
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+});
+
+async function cacheResponse(request, response) {
+  if (!response.ok || response.status !== 200 || response.type === "opaque") return;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(request, response.clone());
+  } catch (error) {
+    console.warn("Could not update the application cache.", error);
+  }
+}
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes("/api/pdf/")) return;
+  if (url.origin !== self.location.origin || url.pathname.includes("/api/pdf/")) return;
+
   const networkFirst = request.mode === "navigate"
     || url.pathname.endsWith("/books.json")
     || url.pathname.endsWith("/drive-files.json");
+
   if (networkFirst) {
     event.respondWith(
       fetch(request).then(async (response) => {
-        if (response.ok && url.origin === self.location.origin) {
-          await caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
-        }
+        await cacheResponse(request, response);
         return response;
       }).catch(async () => {
         const cached = await caches.match(request);
@@ -60,13 +77,12 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
+
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then(async (response) => {
-        if (response.ok && url.origin === self.location.origin) {
-          await caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
-        }
+        await cacheResponse(request, response);
         return response;
       }).catch(async () => {
         const cached = await caches.match(request);

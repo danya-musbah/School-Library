@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#244B3A">
-  <title>مكتبة مدرسة رواد العلم</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="مكتبة رواد العلم">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>مكتبة رواد العلم</title>
   <meta name="description" content="المكتبة الرقمية لمدرسة رواد العلم الأولى للتعليم الحديث">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Reem+Kufi:wght@500&display=swap" rel="stylesheet">
@@ -16,7 +20,7 @@
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png?v=3">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png?v=3">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#main">انتقال إلى المحتوى</a>
@@ -25,6 +29,7 @@
     <nav class="main-nav" aria-label="التنقل الرئيسي">
       <a href="#/" data-view="home">الرئيسية</a>
       <a href="#/catalog" data-view="catalog">الرفوف</a>
+      <a href="#/offline" data-view="offline">محفوظاتي</a>
     </nav>
     <div class="header-actions">
       <button id="theme-toggle" class="button secondary icon-button" data-theme-toggle type="button" aria-label="التبديل إلى الوضع الليلي" title="التبديل إلى الوضع الليلي"><i data-lucide="moon" aria-hidden="true"></i></button>
@@ -42,12 +47,21 @@
       <nav class="mobile-nav" aria-label="التنقل الرئيسي">
         <a href="#/" data-view="home">الرئيسية</a>
         <a href="#/catalog" data-view="catalog">الرفوف</a>
+        <a href="#/offline" data-view="offline">محفوظاتي</a>
         <a class="mobile-primary" href="#/catalog">ابدأ القراءة</a>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1"></main>
+
+  <dialog id="install-dialog" class="app-dialog" aria-labelledby="install-dialog-title">
+    <div class="app-dialog-content">
+      <h2 id="install-dialog-title">تثبيت مكتبة رواد العلم</h2>
+      <div id="install-guide"></div>
+      <button class="button secondary" id="close-install-dialog" type="button">إغلاق</button>
+    </div>
+  </dialog>
 
   <footer id="contact">
     <div class="footer-inner">
@@ -77,6 +91,11 @@
     <div class="footer-bottom"><small>© 2026 مدرسة رواد العلم الأولى للتعليم الحديث. جميع الحقوق محفوظة.</small></div>
   </footer>
 
+  <div id="update-notice" class="update-notice" role="status" aria-live="polite" hidden>
+    <span>يتوفر تحديث جديد للمكتبة.</span>
+    <button class="button" id="apply-update" type="button">تحديث الآن</button>
+    <button class="button secondary" id="dismiss-update" type="button">لاحقاً</button>
+  </div>
   <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
   <script src="assets/vendor/lucide/lucide.min.js"></script>
   <script type="module" src="js/app.js"></script>

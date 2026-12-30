@@ -1,8 +1,10 @@
 import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, displayGrade, coverMarkup } from "./library.js";
-import { getOfflineBook, saveOfflineBook, deleteOfflineBook } from "./offline-books.js";
+import { getOfflineBook, saveOfflineBook, deleteOfflineBook, listOfflineBooks } from "./offline-books.js";
+import { validatePDFBlob } from "./pdf-validation.js";
+import { isStandaloneMode, supportsIOSInstallGuide } from "./pwa-state.js";
 
 const main = document.querySelector("#main");
-const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map() };
+const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map(), activeDownloads:new Set() };
 let pdfjsPromise;
 const PDF_RANGE_CHUNK_SIZE = 524288;
 
@@ -157,6 +159,85 @@ async function loadBooks() {
 
 function pdfURL(bookId) {
   return new URL(`../api/pdf/${encodeURIComponent(bookId)}`, import.meta.url).href;
+}
+
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes < 0) return "غير معروف";
+  if (bytes < 1024) return `${bytes} بايت`;
+  const units = ["كيلوبايت","ميغابايت","غيغابايت"];
+  let value = bytes / 1024;
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  return `${value.toFixed(1)} ${units[unit]}`;
+}
+
+async function fetchCompletePDF(url, onProgress) {
+  let response;
+  try {
+    response = await fetch(url, { cache:"no-store" });
+  } catch (error) {
+    throw new Error("تعذّر الاتصال بخادم الكتب. تحقق من الإنترنت أو حاول لاحقاً.");
+  }
+
+  if (!response.ok) {
+    let message = "";
+    if ((response.headers.get("Content-Type") || "").includes("application/json")) {
+      try {
+        const body = await response.json();
+        if (typeof body?.error === "string") message = body.error;
+      } catch (error) {
+        console.warn("Could not read the PDF proxy error response.", error);
+      }
+    }
+    throw new Error(message || `تعذّر تنزيل الكتاب (HTTP ${response.status}).`);
+  }
+  if (response.status !== 200) {
+    try { await response.body?.cancel(); } catch(error) { console.warn("Could not cancel an incomplete PDF response.",error); }
+    throw new Error("أعاد مصدر الكتاب جزءاً من الملف فقط؛ لم يُحفظ أي ملف غير مكتمل.");
+  }
+
+  const contentType = (response.headers.get("Content-Type") || "").toLowerCase();
+  if (!contentType.includes("application/pdf") && !contentType.includes("application/octet-stream")) {
+    try { await response.body?.cancel(); } catch(error) { console.warn("Could not cancel a non-PDF response.",error); }
+    throw new Error("لم يُرجع Google Drive ملف PDF صالحاً. قد يتطلب الملف تسجيل الدخول أو تغيير إعدادات المشاركة.");
+  }
+
+  const expectedSize = Number(response.headers.get("Content-Length"));
+  const total = Number.isSafeInteger(expectedSize) && expectedSize > 0 ? expectedSize : null;
+  let blob;
+  if (response.body?.getReader) {
+    const reader = response.body.getReader();
+    const chunks = [];
+    let received = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        received += value.byteLength;
+        onProgress(received, total);
+      }
+    } catch (error) {
+      await reader.cancel().catch((cancelError) => console.warn("Could not cancel an incomplete PDF download.", cancelError));
+      throw new Error("انقطع تنزيل الكتاب قبل اكتماله؛ لم يُحفظ الملف.");
+    }
+    blob = new Blob(chunks, { type:"application/pdf" });
+    if (total !== null && received !== total) {
+      throw new Error("حجم ملف PDF لا يطابق الحجم المعلن؛ لم يُحفظ الملف.");
+    }
+  } else {
+    blob = await response.blob();
+    onProgress(blob.size, total);
+    if (total !== null && blob.size !== total) {
+      throw new Error("حجم ملف PDF لا يطابق الحجم المعلن؛ لم يُحفظ الملف.");
+    }
+  }
+
+  await validatePDFBlob(blob);
+  return blob;
 }
 
 async function pdfResponseError(response) {
@@ -563,6 +644,14 @@ async function shareBook(book) {
 async function renderDetails(id) {
   const book=bookById(id);
   if (!book) { renderNotFound("تعذر العثور على الكتاب"); return; }
+  let savedBook=null;
+  try {
+    savedBook=await getOfflineBook(book.id);
+    if (savedBook) await validatePDFBlob(savedBook.blob);
+  } catch(error) {
+    console.error("Could not verify the saved PDF for this book.", { bookId:book.id, error });
+    savedBook=null;
+  }
   const previewURL=drivePreviewURL(book);
   main.innerHTML=`
     <div class="container detail-layout">
@@ -578,19 +667,162 @@ async function renderDetails(id) {
         </div>
         <div class="detail-actions">
           ${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}
+          ${savedBook?`<a class="button secondary" href="#/offline-read/${encodeURIComponent(book.id)}">فتح النسخة المحفوظة دون اتصال</a>`: /^[A-Za-z0-9_-]{20,}$/.test(book.fileId||"")?`<button class="button" id="download-offline" type="button" data-book-id="${escapeHTML(book.id)}">تنزيل للقراءة دون اتصال</button>`:`<p class="offline-help">لا يتوفر لهذا الكتاب مصدر PDF مباشر قابل للتنزيل.</p>`}
         </div>
+        <p id="offline-download-status" class="offline-help" role="status" aria-live="polite"></p>
+        <progress id="offline-download-progress" class="offline-progress" max="100" value="0" aria-label="تقدم تنزيل الكتاب" hidden></progress>
       </section>
     </div>`;
   bindCoverErrors(main);
+  main.querySelector("#download-offline")?.addEventListener("click",()=>downloadOfflineBook(book));
 }
 
-async function renderReader(id) {
+async function downloadOfflineBook(book) {
+  const button=main.querySelector("#download-offline");
+  const status=main.querySelector("#offline-download-status");
+  const progress=main.querySelector("#offline-download-progress");
+  if (state.activeDownloads.has(book.id)) return;
+  state.activeDownloads.add(book.id);
+  if (button) button.disabled=true;
+  if (progress) {
+    progress.hidden=false;
+    progress.removeAttribute("value");
+  }
+  if (status) status.textContent="جارٍ تنزيل ملف PDF والتحقق منه…";
+
+  try {
+    const existing=await getOfflineBook(book.id);
+    if (existing) {
+      try {
+        await validatePDFBlob(existing.blob);
+        if (status) status.textContent="هذا الكتاب محفوظ بالفعل على هذا الجهاز.";
+        if (button) {
+          button.textContent="تم الحفظ للقراءة دون اتصال";
+          button.disabled=true;
+        }
+        toast("هذا الكتاب محفوظ بالفعل على هذا الجهاز.");
+        return;
+      } catch(error) {
+        console.warn("An invalid saved copy will be replaced by a verified download.", { bookId:book.id, error });
+      }
+    }
+
+    const blob=await fetchCompletePDF(pdfURL(book.id),(received,total)=>{
+      if (progress && total) progress.value=Math.min(100,received/total*100);
+      if (status) status.textContent=total
+        ? `جارٍ التنزيل: ${Math.min(100,Math.round(received/total*100))}%`
+        : `جارٍ التنزيل: ${formatBytes(received)}`;
+    });
+    const stored=await saveOfflineBook(book,blob);
+    await validatePDFBlob(stored.blob);
+    if (progress) progress.value=100;
+    if (status) status.textContent=`اكتمل التنزيل والتحقق (${formatBytes(stored.size)}).`;
+    toast("تم حفظ الكتاب والتحقق منه للقراءة دون اتصال.");
+    if (button) {
+      button.textContent="تم الحفظ للقراءة دون اتصال";
+      button.disabled=true;
+    }
+  } catch(error) {
+    console.warn("Offline PDF download did not complete.", { bookId:book.id, error });
+    if (progress) progress.hidden=true;
+    if (status) status.textContent=error instanceof Error
+      ? error.message
+      : "تعذّر تنزيل الكتاب أو التحقق منه. قد يتطلب Google Drive صلاحية عامة أو لا يسمح بالتنزيل.";
+    toast(status?.textContent || "تعذّر حفظ الكتاب دون اتصال.", "error");
+  } finally {
+    state.activeDownloads.delete(book.id);
+    if (button && !button.textContent.includes("تم الحفظ")) button.disabled=false;
+  }
+}
+
+async function renderOfflineBooks() {
+  main.innerHTML=`
+    <section class="offline-library">
+      <h1>الكتب المحفوظة</h1>
+      <p>تُخزّن الملفات على هذا الجهاز فقط، ويمكن فتحها دون اتصال بالإنترنت.</p>
+      <p class="offline-storage" id="offline-storage" role="status">جارٍ فحص مساحة التخزين…</p>
+      <div class="offline-grid" id="offline-books-list"></div>
+    </section>`;
+  const list=main.querySelector("#offline-books-list");
+  try {
+    const records=await listOfflineBooks();
+    const books=await Promise.all(records.map(async(book)=>{
+      try {
+        const stored=await getOfflineBook(book.id);
+        if (!stored) throw new Error("The IndexedDB record no longer exists.");
+        await validatePDFBlob(stored.blob);
+        return { ...book, valid:true };
+      } catch(error) {
+        console.error("A saved PDF failed integrity validation.", { bookId:book.id, error });
+        return { ...book, valid:false };
+      }
+    }));
+    const totalBytes=books.reduce((sum,book)=>sum+(Number(book.size)||0),0);
+    const storage=main.querySelector("#offline-storage");
+    let usageText=`حجم الكتب المحفوظة: ${formatBytes(totalBytes)}.`;
+    if (navigator.storage?.estimate) {
+      try {
+        const estimate=await navigator.storage.estimate();
+        if (Number.isFinite(estimate.usage) && Number.isFinite(estimate.quota)) {
+          usageText+=` استخدام هذا الموقع: ${formatBytes(estimate.usage)} من ${formatBytes(estimate.quota)}.`;
+        }
+      } catch(error) {
+        console.warn("Could not estimate browser storage usage.", error);
+      }
+    }
+    if (storage) storage.textContent=usageText;
+    if (!books.length) {
+      list.innerHTML=`<div class="empty-state"><strong>لا توجد كتب محفوظة بعد</strong><p>افتح تفاصيل أي كتاب واختر «تنزيل للقراءة دون اتصال».</p><a class="button" href="#/catalog">تصفّح الرفوف</a></div>`;
+      return;
+    }
+    list.innerHTML=books.map((book)=>`
+      <article class="offline-book-card">
+        <h2>${escapeHTML(book.title||"كتاب محفوظ")}</h2>
+        <p>${book.valid?formatBytes(book.size):"تعذّر التحقق من سلامة ملف PDF"}${book.savedAt?` · حُفظ ${escapeHTML(new Date(book.savedAt).toLocaleDateString("ar"))}`:""}</p>
+        <div class="offline-book-actions">
+          ${book.valid?`<a class="button" href="#/offline-read/${encodeURIComponent(book.id)}">فتح دون اتصال</a>`:""}
+          <button class="button secondary" type="button" data-delete-offline="${escapeHTML(book.id)}">حذف النسخة</button>
+        </div>
+      </article>`).join("");
+    list.querySelectorAll("[data-delete-offline]").forEach((button)=>{
+      button.addEventListener("click",async()=>{
+        button.disabled=true;
+        try {
+          await deleteOfflineBook(button.dataset.deleteOffline);
+          toast("تم حذف النسخة المحفوظة من هذا الجهاز.");
+          await renderOfflineBooks();
+        } catch(error) {
+          console.error("Could not delete the saved PDF.", { bookId:button.dataset.deleteOffline, error });
+          button.disabled=false;
+          toast("تعذّر حذف النسخة المحفوظة.", "error");
+        }
+      });
+    });
+  } catch(error) {
+    console.error("Could not load saved offline books.", error);
+    list.innerHTML=`<div class="error-state"><strong>تعذّر تحميل الكتب المحفوظة</strong><p>تعذّر الوصول إلى مساحة التخزين على هذا الجهاز.</p></div>`;
+  }
+}
+
+async function renderReader(id, offlineOnly=false) {
   const book=bookById(id);
   if (!book) { renderNotFound("تعذر العثور على الكتاب"); return; }
+  let offlineBook=null;
+  if (offlineOnly) {
+    try {
+      offlineBook=await getOfflineBook(book.id);
+      if (!offlineBook) throw new Error("لا توجد نسخة محفوظة من هذا الكتاب على هذا الجهاز.");
+      await validatePDFBlob(offlineBook.blob);
+    } catch(error) {
+      console.error("Could not open the requested offline PDF.", { bookId:book.id, error });
+      main.innerHTML=`<div class="container" style="padding:5rem 0"><div class="error-state"><strong>تعذّر فتح النسخة دون اتصال</strong><p>${escapeHTML(error.message||"النسخة المحفوظة غير متاحة أو تالفة.")}</p><a class="button" href="#/offline">العودة إلى الكتب المحفوظة</a></div></div>`;
+      return;
+    }
+  }
   main.innerHTML=`
     <section class="reader-shell" aria-label="قارئ الكتاب">
       <header class="reader-toolbar">
-        <a class="reader-close" href="#/book/${encodeURIComponent(book.id)}" aria-label="إغلاق القارئ" title="إغلاق القارئ"><i data-lucide="x" aria-hidden="true"></i><span>إغلاق</span></a>
+        <a class="reader-close" href="${offlineOnly?"#/offline":"#/book/"+encodeURIComponent(book.id)}" aria-label="إغلاق القارئ" title="إغلاق القارئ"><i data-lucide="x" aria-hidden="true"></i><span>إغلاق</span></a>
         <h1 class="reader-title">${escapeHTML(book.title)}</h1>
         <div class="reader-tools">
           <button class="reader-button" id="fit-width" type="button" title="ملاءمة العرض" aria-label="ملاءمة العرض"><i data-lucide="move-horizontal" aria-hidden="true"></i></button>
@@ -601,7 +833,7 @@ async function renderReader(id) {
         </div>
       </header>
       <div class="reader-progress" aria-hidden="true"><span id="reader-progress"></span></div>
-      <p class="reader-status" id="reader-status" data-loading="true" role="status" aria-live="polite">جارٍ الاتصال بمصدر الكتاب…</p>
+      <p class="reader-status" id="reader-status" data-loading="true" role="status" aria-live="polite">${offlineOnly?"جارٍ فتح النسخة المحفوظة على هذا الجهاز…":"جارٍ الاتصال بمصدر الكتاب…"}</p>
       <div class="pdf-stage" id="pdf-stage" tabindex="0" aria-label="صفحة الكتاب. استخدم الأسهم أو عجلة الفأرة للتنقل."></div>
       <nav class="page-toolbar" aria-label="التنقل بين الصفحات">
         <button class="reader-button" id="prev-page" type="button" aria-label="الصفحة السابقة" title="الصفحة السابقة"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
@@ -620,12 +852,15 @@ async function renderReader(id) {
       toast("تعذّر تفعيل وضع ملء الشاشة.", "error");
     }
   });
-  let offlineBook=null;
-  try {
-    offlineBook=await getOfflineBook(book.id);
-  } catch(error) {
-    console.error("Could not check for a saved PDF before opening the reader.", { bookId:book.id, error });
-    toast("تعذّر التحقق من النسخة المحلية؛ ستتم محاولة القراءة عبر الإنترنت.", "error");
+  if (!offlineOnly) {
+    try {
+      offlineBook=await getOfflineBook(book.id);
+      if (offlineBook) await validatePDFBlob(offlineBook.blob);
+    } catch(error) {
+      console.error("Could not check for a saved PDF before opening the reader.", { bookId:book.id, error });
+      toast("تعذّر التحقق من النسخة المحلية؛ ستتم محاولة القراءة عبر الإنترنت.", "error");
+      offlineBook=null;
+    }
   }
   await initPDFJS(pdfURL(book.id),stage,book,offlineBook?.blob||null);
 }
@@ -874,12 +1109,15 @@ async function route() {
   state.readerCleanup?.();
   state.readerCleanup=null;
   const route=getHashRoute();
-  document.body.classList.toggle("v-read",route.name==="read");
-  document.querySelectorAll("[data-view]").forEach((link)=>link.classList.toggle("on",link.dataset.view===route.name));
+  document.body.classList.toggle("v-read",route.name==="read"||route.name==="offline-read");
+  const activeView=route.name==="offline-read"?"offline":route.name;
+  document.querySelectorAll("[data-view]").forEach((link)=>link.classList.toggle("on",link.dataset.view===activeView));
   if(route.name==="home") renderHome();
   else if(route.name==="catalog") renderCatalog();
+  else if(route.name==="offline") await renderOfflineBooks();
   else if(route.name==="book") await renderDetails(route.id);
   else if(route.name==="read") await renderReader(route.id);
+  else if(route.name==="offline-read") await renderReader(route.id,true);
   else renderNotFound();
   refreshIcons();
   window.scrollTo({top:0,behavior:"instant"});
@@ -897,7 +1135,49 @@ async function loadCatalogAndRoute() {
   }
 }
 
+let updateRegistration=null;
+let updateAfterReading=false;
+let updateReloadPending=false;
+let updateInProgress=false;
+
+function showUpdateNotice(message="يتوفر تحديث جديد للمكتبة.") {
+  const notice=document.querySelector("#update-notice");
+  if (!notice) return;
+  notice.querySelector("span").textContent=message;
+  notice.hidden=false;
+}
+
+function activateWaitingWorker() {
+  const worker=updateRegistration?.waiting;
+  if (!worker) return;
+  if (document.body.classList.contains("v-read")) {
+    updateAfterReading=true;
+    showUpdateNotice("سيبدأ التحديث بعد إغلاق قارئ الكتاب.");
+    return;
+  }
+  updateInProgress=true;
+  worker.postMessage({ type:"SKIP_WAITING" });
+}
+
+function openInstallGuide(kind) {
+  const dialog=document.querySelector("#install-dialog");
+  const guide=document.querySelector("#install-guide");
+  if (!dialog || !guide) return;
+  guide.innerHTML=kind==="ios"
+    ? `<p>لإضافة المكتبة إلى الشاشة الرئيسية على iPhone أو iPad:</p><ol><li>افتح هذا الموقع في متصفح <strong>Safari</strong>.</li><li>اضغط زر <strong>المشاركة</strong> في شريط Safari.</li><li>اختر <strong>إضافة إلى الشاشة الرئيسية</strong> ثم اضغط «إضافة».</li></ol><p>قد لا يظهر خيار الإضافة في متصفحات iOS الأخرى.</p>`
+    : `<p>لإضافة المكتبة إلى جهازك:</p><ol><li>افتح قائمة المتصفح.</li><li>اختر <strong>تثبيت التطبيق</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.</li><li>أكد الإضافة في النافذة التي تظهر.</li></ol>`;
+  if (!dialog.open) dialog.showModal();
+}
+
 async function init() {
+  let installPrompt=null;
+  window.addEventListener("beforeinstallprompt",(event)=>{
+    event.preventDefault();
+    installPrompt=event;
+    if (!isStandaloneMode(window)) {
+      document.querySelectorAll("[data-install-button]").forEach((button)=>{button.hidden=false;});
+    }
+  });
   await loadCatalogAndRoute();
 
   const savedTheme=readLocalPreference("theme");
@@ -907,7 +1187,13 @@ async function init() {
   const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
   const isDarkTheme=()=>document.documentElement.dataset.theme==="dark"
     ||(document.documentElement.dataset.theme!=="light"&&systemTheme.matches);
-  let installPrompt=null;
+  const installButtons=document.querySelectorAll("[data-install-button]");
+  const standaloneQuery=window.matchMedia("(display-mode: standalone)");
+  const hideInstallButtons=()=>installButtons.forEach((button)=>{button.hidden=true;});
+  const showInstallButtons=()=> {
+    if (!isStandaloneMode(window)) installButtons.forEach((button)=>{button.hidden=false;});
+  };
+  const showInstallDialog=()=>openInstallGuide(supportsIOSInstallGuide(window)?"ios":"android");
   const updateThemeLabel=()=>{
     const dark=isDarkTheme();
     const label=dark?"التبديل إلى الوضع النهاري":"التبديل إلى الوضع الليلي";
@@ -930,27 +1216,80 @@ async function init() {
       return;
     }
     if(!target.closest("[data-install-button]")) return;
-    if(!installPrompt){toast("التثبيت غير متاح حاليًا في هذا المتصفح.", "error");return;}
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-    installPrompt=null;
+    if(isStandaloneMode(window)){hideInstallButtons();return;}
+    if(installPrompt){
+      installPrompt.prompt();
+      const choice=await installPrompt.userChoice;
+      if(choice?.outcome==="accepted") hideInstallButtons();
+      installPrompt=null;
+      return;
+    }
+    if(supportsIOSInstallGuide(window)||/Android/i.test(navigator.userAgent)) showInstallDialog();
   });
+  document.querySelector("#close-install-dialog")?.addEventListener("click",()=>document.querySelector("#install-dialog")?.close());
   systemTheme.addEventListener("change",()=>{
     const preference=readLocalPreference("theme");
     if(preference!=="dark"&&preference!=="light") updateThemeLabel();
   });
 
-  window.addEventListener("beforeinstallprompt",(event)=>{
-    event.preventDefault();
-    installPrompt=event;
-    document.querySelectorAll("[data-install-button]").forEach((button)=>{button.hidden=false;});
-    refreshIcons();
+  window.addEventListener("appinstalled",()=>{
+    installPrompt=null;
+    hideInstallButtons();
+    toast("تم تثبيت مكتبة رواد العلم.");
   });
+  if (isStandaloneMode(window)) hideInstallButtons();
+  else if (supportsIOSInstallGuide(window)||/Android/i.test(navigator.userAgent)) showInstallButtons();
+  const standaloneChange=()=>isStandaloneMode(window)?hideInstallButtons():null;
+  standaloneQuery.addEventListener?.("change",standaloneChange);
 
-  if("serviceWorker" in navigator) navigator.serviceWorker.register(new URL("../sw.js",import.meta.url)).catch((error)=>{
-    console.error("تعذر تسجيل Service Worker.",error);
+  document.querySelector("#apply-update")?.addEventListener("click",activateWaitingWorker);
+  document.querySelector("#dismiss-update")?.addEventListener("click",()=>{
+    document.querySelector("#update-notice").hidden=true;
   });
+  if("serviceWorker" in navigator) {
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if (!updateInProgress) return;
+      if (document.body.classList.contains("v-read")) {
+        updateInProgress=false;
+        updateReloadPending=true;
+        showUpdateNotice("التحديث جاهز؛ ستُعاد الصفحة بعد إغلاق قارئ الكتاب.");
+        return;
+      }
+      location.reload();
+    });
+    try {
+      updateRegistration=await navigator.serviceWorker.register(
+        new URL("../sw.js",import.meta.url),
+        { scope:new URL("../",import.meta.url).pathname }
+      );
+      const observeWaitingWorker=()=>{
+        if (updateRegistration.waiting && navigator.serviceWorker.controller) showUpdateNotice();
+      };
+      observeWaitingWorker();
+      updateRegistration.addEventListener("updatefound",()=>{
+        const installing=updateRegistration.installing;
+        installing?.addEventListener("statechange",()=>{
+          if (installing.state==="installed" && navigator.serviceWorker.controller) observeWaitingWorker();
+        });
+      });
+      await updateRegistration.update();
+      observeWaitingWorker();
+    } catch(error) {
+      console.error("تعذر تسجيل Service Worker أو التحقق من تحديثه.",error);
+    }
+  }
 }
 
-window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",async()=>{
+  await route();
+  if (updateReloadPending && !["read","offline-read"].includes(getHashRoute().name)) {
+    updateReloadPending=false;
+    location.reload();
+    return;
+  }
+  if (updateAfterReading && !["read","offline-read"].includes(getHashRoute().name)) {
+    updateAfterReading=false;
+    activateWaitingWorker();
+  }
+});
 init();
