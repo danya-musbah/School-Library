@@ -132,7 +132,7 @@ test("manifest has the requested identity, standalone scope, and existing icon f
 test("service worker waits for explicit activation and only removes its own old caches", async () => {
   const source=await readFile(new URL("../sw.js",import.meta.url),"utf8");
   const listeners=new Map();
-  const initialCaches=["pioneers-library-v24","unrelated-app-v3"];
+  const initialCaches=["pioneers-library-v24","unrelated-app-v3","pioneers-library-v26"];
   const deleted=[];
   let skipWaitingCalls=0;
   let claimed=false;
@@ -145,7 +145,7 @@ test("service worker waits for explicit activation and only removes its own old 
   };
   const caches={
     open:async()=>({ addAll:async(assets)=>{precached=assets;} }),
-    keys:async()=>[...initialCaches,"pioneers-library-v25"],
+    keys:async()=>[...initialCaches,"pioneers-library-v25","pioneers-library-v27"],
     delete:async(key)=>{deleted.push(key);}
   };
   vm.runInNewContext(source,{ self,caches,URL,Promise,Response,console,fetch:globalThis.fetch });
@@ -155,7 +155,7 @@ test("service worker waits for explicit activation and only removes its own old 
   await installed;
   assert.equal(skipWaitingCalls,0);
   assert.ok(precached.includes("./js/pdf-validation.js"));
-  assert.ok(precached.includes("./css/style.css?v=11"));
+  assert.ok(precached.includes("./css/style.css?v=12"));
 
   listeners.get("message")({ data:{ type:"SKIP_WAITING" } });
   assert.equal(skipWaitingCalls,1);
@@ -163,6 +163,17 @@ test("service worker waits for explicit activation and only removes its own old 
   let activated;
   listeners.get("activate")({ waitUntil:(promise)=>{activated=promise;} });
   await activated;
-  assert.deepEqual(deleted,["pioneers-library-v24"]);
+  assert.deepEqual(deleted,["pioneers-library-v24","pioneers-library-v26","pioneers-library-v25"]);
   assert.equal(claimed,true);
+});
+
+test("dark theme uses the restrained nighttime palette without lamp glows", async () => {
+  const stylesheet=await readFile(new URL("../css/style.css",import.meta.url),"utf8");
+  for (const token of ["#111A18","#202E29","#F0F2ED","#B4C0B8","#93B69C","#A18AB8","#B9A36B","#34453D"]) {
+    assert.ok(stylesheet.includes(token),`missing dark theme color ${token}`);
+  }
+  assert.ok(stylesheet.includes('--input-bg:#1B2924'));
+  assert.ok(stylesheet.includes('--footer-background:#192522'));
+  assert.ok(!stylesheet.includes("rgba(242,201,109"));
+  assert.ok(!stylesheet.includes("rgba(214,166,76"));
 });

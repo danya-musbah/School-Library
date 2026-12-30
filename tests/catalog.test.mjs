@@ -9,6 +9,7 @@ import {
   normalize,
   parseGoogleDriveFileId,
   reconcileDriveBooks,
+  groupBooksByGrade,
   validateBooks,
   validateDriveFiles
 } from "../js/library.js";
@@ -100,6 +101,21 @@ test("a Drive file without a matching record remains visible with source metadat
   assert.equal(book.metadataStatus, "missing");
   assert.equal(book.title, file.name.replace(/\.pdf$/i, ""));
   assert.equal(book.grade, file.grade);
+});
+
+test("grade shelf groups always remain in numeric order and include empty grades", () => {
+  const booksForGrades = [9, 3, 1].map((gradeNumber) => ({
+    id:`grade-${gradeNumber}`,
+    grade:gradeNames[gradeNumber - 1]
+  }));
+  const groups = groupBooksByGrade(booksForGrades);
+
+  assert.deepEqual(groups.map((group) => group.title), gradeNames);
+  assert.deepEqual(groups[0].books.map((book) => book.id), ["grade-1"]);
+  assert.deepEqual(groups[1].books, []);
+  assert.deepEqual(groups[2].books.map((book) => book.id), ["grade-3"]);
+  assert.deepEqual(groups[3].books, []);
+  assert.deepEqual(groups[8].books.map((book) => book.id), ["grade-9"]);
 });
 
 test("books without original artwork receive a complete text cover", () => {

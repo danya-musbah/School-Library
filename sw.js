@@ -1,12 +1,12 @@
 const CACHE_PREFIX = "pioneers-library-";
-const CACHE_NAME = `${CACHE_PREFIX}v25`;
+const CACHE_NAME = `${CACHE_PREFIX}v27`;
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./books.json",
   "./drive-files.json",
-  "./css/style.css?v=11",
+  "./css/style.css?v=12",
   "./js/app.js",
   "./js/library.js",
   "./js/offline-books.js",

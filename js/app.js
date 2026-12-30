@@ -1,4 +1,4 @@
-import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, displayGrade, coverMarkup } from "./library.js";
+import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, displayGrade, coverMarkup, groupBooksByGrade } from "./library.js";
 import { getOfflineBook, saveOfflineBook, deleteOfflineBook, listOfflineBooks } from "./offline-books.js";
 import { validatePDFBlob } from "./pdf-validation.js";
 import { isStandaloneMode, supportsIOSInstallGuide } from "./pwa-state.js";
@@ -392,6 +392,10 @@ function buildShelf(container,title,books) {
   shelf.className="shelf";
   shelf.innerHTML=`<div class="shead"><h3>${escapeHTML(title)}<span><bdi dir="ltr">${books.length}</bdi> كتاب</span></h3><div class="nav"><button type="button" class="prev">السابق</button><button type="button" class="next">التالي</button></div></div><div class="row"></div><div class="board"></div><div class="shelf-scroll" aria-hidden="true"><span></span></div>`;
   const row=shelf.querySelector(".row");
+  if (!books.length) {
+    row.innerHTML=`<p class="shelf-empty">لا توجد كتب مطابقة في هذا الرف.</p>`;
+    shelf.querySelectorAll(".nav button").forEach((button)=>{button.disabled=true;});
+  }
   const scrollTrack=shelf.querySelector(".shelf-scroll");
   const scrollThumb=scrollTrack.querySelector("span");
   const updateShelfScroll=()=>{
@@ -599,7 +603,7 @@ function applyCatalogFilters() {
   if(!caseEl) return;
   document.querySelector("#catalog-count").textContent=`يتم عرض ${results.length} من أصل ${state.books.length} كتاب`;
   caseEl.innerHTML="";
-  if(!results.length){
+  if(!results.length&&state.catalogView==="grid"){
     caseEl.innerHTML=`<div class="empty-state"><strong>لا توجد كتب مطابقة</strong><p>جرّب تغيير كلمات البحث أو مسح التصفية.</p></div>`;
     return;
   }
@@ -618,13 +622,7 @@ function applyCatalogFilters() {
     return;
   }
   caseEl.className="case";
-  const groups=new Map();
-  results.forEach((book)=>{
-    const key=displayGrade(book.grade);
-    if(!groups.has(key)) groups.set(key,[]);
-    groups.get(key).push(book);
-  });
-  groups.forEach((items,title)=>buildShelf(caseEl,title,items));
+  groupBooksByGrade(results).forEach(({books,title})=>buildShelf(caseEl,title,books));
 }
 
 async function shareBook(book) {

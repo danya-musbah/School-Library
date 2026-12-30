@@ -4,6 +4,16 @@ export function displayGrade(grade) {
   return gradeNames.includes(grade) ? grade : "كتب عامة";
 }
 
+export function groupBooksByGrade(books) {
+  const grouped = gradeNames.map((title) => ({
+    title,
+    books:books.filter((book) => normalize(book.grade) === normalize(title))
+  }));
+  const generalBooks = books.filter((book) => !gradeNames.some((grade) => normalize(book.grade) === normalize(grade)));
+  if (generalBooks.length) grouped.push({ title:"كتب عامة", books:generalBooks });
+  return grouped;
+}
+
 export function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[char]);
 }
