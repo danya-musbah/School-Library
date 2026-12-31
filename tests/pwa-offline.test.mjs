@@ -155,7 +155,7 @@ test("service worker waits for explicit activation and only removes its own old 
   await installed;
   assert.equal(skipWaitingCalls,0);
   assert.ok(precached.includes("./js/pdf-validation.js"));
-  assert.ok(precached.includes("./css/style.css?v=13"));
+  assert.ok(precached.includes("./css/style.css?v=14"));
   assert.ok(!precached.some((asset)=>asset.toLowerCase().endsWith(".pdf")));
   const books=JSON.parse(await readFile(new URL("../books.json",import.meta.url),"utf8"));
   for(const book of books.filter((record)=>record.subject==="القرآن الكريم")){
@@ -179,13 +179,15 @@ test("service worker waits for explicit activation and only removes its own old 
   assert.equal(claimed,true);
 });
 
-test("dark theme uses the restrained nighttime palette without lamp glows", async () => {
+test("dark theme uses the restrained nighttime palette with warm lamp glows", async () => {
   const stylesheet=await readFile(new URL("../css/style.css",import.meta.url),"utf8");
   for (const token of ["#111A18","#202E29","#F0F2ED","#B4C0B8","#93B69C","#A18AB8","#B9A36B","#34453D"]) {
     assert.ok(stylesheet.includes(token),`missing dark theme color ${token}`);
   }
   assert.ok(stylesheet.includes('--input-bg:#1B2924'));
   assert.ok(stylesheet.includes('--footer-background:#192522'));
+  assert.ok(stylesheet.includes("rgba(255,193,76,.09)"));
+  assert.ok(stylesheet.includes("body::before"));
   assert.ok(!stylesheet.includes("rgba(242,201,109"));
   assert.ok(!stylesheet.includes("rgba(214,166,76"));
 });

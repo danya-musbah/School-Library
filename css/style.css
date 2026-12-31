@@ -737,6 +737,108 @@ header,main,footer{max-width:100%}
   :root:not([data-theme="light"]) button:disabled,:root:not([data-theme="light"]) .reader-button:disabled{color:var(--muted)}
 }
 
+/* Warm lamp ambience for the dark theme */
+:root[data-theme="dark"] body::before{
+  content:"";
+  position:fixed;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 8% 14%,rgba(255,193,76,.09),transparent 24%),
+    radial-gradient(circle at 88% 24%,rgba(255,174,45,.07),transparent 22%),
+    radial-gradient(circle at 48% 68%,rgba(255,205,95,.055),transparent 28%),
+    radial-gradient(circle at 18% 88%,rgba(255,174,45,.055),transparent 20%);
+}
+:root[data-theme="dark"] body>main,
+:root[data-theme="dark"] body>footer{position:relative;z-index:1}
+:root[data-theme="dark"] .hero{
+  background:
+    radial-gradient(circle at 78% 22%,rgba(255,193,76,.10),transparent 27%),
+    radial-gradient(circle at 15% 78%,rgba(255,174,45,.055),transparent 24%),
+    linear-gradient(110deg,var(--bg),color-mix(in srgb,var(--accent) 10%,var(--bg)));
+}
+:root[data-theme="dark"] .case,
+:root[data-theme="dark"] .catalog-grid-card,
+:root[data-theme="dark"] .detail-layout,
+:root[data-theme="dark"] .offline-library,
+:root[data-theme="dark"] .app-dialog,
+:root[data-theme="dark"] .reader-shell{
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,193,76,.065),transparent 24%),
+    radial-gradient(circle at 86% 78%,rgba(255,174,45,.045),transparent 22%),
+    var(--bg);
+}
+:root[data-theme="dark"] .catalog-grid-card,
+:root[data-theme="dark"] .app-dialog{background-color:var(--surface)}
+:root[data-theme="dark"] .case{background-color:var(--wall)}
+:root[data-theme="dark"] .stats,
+:root[data-theme="dark"] .cta{
+  background:
+    radial-gradient(circle at 18% 30%,rgba(255,193,76,.10),transparent 25%),
+    radial-gradient(circle at 82% 70%,rgba(255,174,45,.07),transparent 23%),
+    var(--teal);
+}
+:root[data-theme="dark"] .step,
+:root[data-theme="dark"] .info-item,
+:root[data-theme="dark"] .association-panel,
+:root[data-theme="dark"] .offline-book-card{
+  background:
+    radial-gradient(circle at 85% 15%,rgba(255,193,76,.045),transparent 28%),
+    var(--surface);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body::before{
+    content:"";
+    position:fixed;
+    z-index:0;
+    inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(circle at 8% 14%,rgba(255,193,76,.09),transparent 24%),
+      radial-gradient(circle at 88% 24%,rgba(255,174,45,.07),transparent 22%),
+      radial-gradient(circle at 48% 68%,rgba(255,205,95,.055),transparent 28%),
+      radial-gradient(circle at 18% 88%,rgba(255,174,45,.055),transparent 20%);
+  }
+  :root:not([data-theme="light"]) body>main,
+  :root:not([data-theme="light"]) body>footer{position:relative;z-index:1}
+  :root:not([data-theme="light"]) .hero{
+    background:
+      radial-gradient(circle at 78% 22%,rgba(255,193,76,.10),transparent 27%),
+      radial-gradient(circle at 15% 78%,rgba(255,174,45,.055),transparent 24%),
+      linear-gradient(110deg,var(--bg),color-mix(in srgb,var(--accent) 10%,var(--bg)));
+  }
+  :root:not([data-theme="light"]) .case,
+  :root:not([data-theme="light"]) .catalog-grid-card,
+  :root:not([data-theme="light"]) .detail-layout,
+  :root:not([data-theme="light"]) .offline-library,
+  :root:not([data-theme="light"]) .app-dialog,
+  :root:not([data-theme="light"]) .reader-shell{
+    background:
+      radial-gradient(circle at 12% 18%,rgba(255,193,76,.065),transparent 24%),
+      radial-gradient(circle at 86% 78%,rgba(255,174,45,.045),transparent 22%),
+      var(--bg);
+  }
+  :root:not([data-theme="light"]) .catalog-grid-card,
+  :root:not([data-theme="light"]) .app-dialog{background-color:var(--surface)}
+  :root:not([data-theme="light"]) .case{background-color:var(--wall)}
+  :root:not([data-theme="light"]) .stats,
+  :root:not([data-theme="light"]) .cta{
+    background:
+      radial-gradient(circle at 18% 30%,rgba(255,193,76,.10),transparent 25%),
+      radial-gradient(circle at 82% 70%,rgba(255,174,45,.07),transparent 23%),
+      var(--teal);
+  }
+  :root:not([data-theme="light"]) .step,
+  :root:not([data-theme="light"]) .info-item,
+  :root:not([data-theme="light"]) .association-panel,
+  :root:not([data-theme="light"]) .offline-book-card{
+    background:
+      radial-gradient(circle at 85% 15%,rgba(255,193,76,.045),transparent 28%),
+      var(--surface);
+  }
+}
+
 .offline-library{width:min(1160px,calc(100% - 32px));margin:0 auto;padding:125px 0 64px}
 .offline-library>h1{font-size:clamp(28px,5vw,44px);margin-bottom:8px}
 .offline-library>p{margin:0 0 18px}

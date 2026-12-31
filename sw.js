@@ -1,12 +1,12 @@
 const CACHE_PREFIX = "pioneers-library-";
-const CACHE_NAME = `${CACHE_PREFIX}v29`;
+const CACHE_NAME = `${CACHE_PREFIX}v30`;
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./books.json",
   "./drive-files.json",
-  "./css/style.css?v=13",
+  "./css/style.css?v=14",
   "./js/app.js",
   "./js/library.js",
   "./js/offline-books.js",
@@ -25,8 +25,7 @@ const CORE_ASSETS = [
   "./assets/covers/quran-grade-7-page-2.webp",
   "./assets/covers/quran-grade-8-page-2.webp",
   "./assets/covers/quran-grade-9-page-2.webp",
-  "./assets/icons/favicon.svg?v=3",
-  "./assets/icons/favicon.ico?v=3",
+  "./assets/icons/favicon.ico?v=4",
   "./assets/icons/icon-16.png?v=3",
   "./assets/icons/icon-32.png?v=3",
   "./assets/icons/icon-48.png?v=3",
