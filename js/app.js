@@ -1,6 +1,6 @@
 import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, displayGrade, availableMetadataValue, bookMetadataParts, coverMarkup, groupBooksByGrade, localPDFPath } from "./library.js";
 import { getOfflineBook, saveOfflineBook, deleteOfflineBook, listOfflineBooks } from "./offline-books.js";
-import { validatePDFBlob } from "./pdf-validation.js";
+import { blobToUint8Array, validatePDFBlob } from "./pdf-validation.js";
 import { isStandaloneMode, supportsIOSInstallGuide } from "./pwa-state.js";
 
 const main = document.querySelector("#main");
@@ -938,6 +938,8 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
     const httpStatus=Number(error?.status||error?.httpStatus);
     const message=typeof error?.userMessage==="string"
       ? error.userMessage
+      : offlineBlob
+        ? "تعذّر فتح النسخة المحفوظة على هذا الجهاز. أعد تنزيل الكتاب أو احذفه ثم نزله مرة أخرى."
       : /[\u0600-\u06FF]/.test(String(error?.message||""))
         ? error.message
         : localPDFPath(book)
@@ -976,7 +978,7 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
     const pdfjs=await getPDFJS();
     if (offlineBlob) {
       status.textContent="جارٍ فتح النسخة المحفوظة على هذا الجهاز…";
-      loadingTask=pdfjs.getDocument({ data:new Uint8Array(await offlineBlob.arrayBuffer()) });
+      loadingTask=pdfjs.getDocument({ data:await blobToUint8Array(offlineBlob) });
     } else {
       if(localPDFPath(book)){
         status.textContent="جارٍ تحميل ملف الكتاب من الموقع…";
