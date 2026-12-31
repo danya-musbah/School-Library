@@ -1,4 +1,4 @@
-import { validatePDFBlob } from "./pdf-validation.js";
+import { blobToArrayBuffer, validatePDFBlob } from "./pdf-validation.js";
 
 const DATABASE_NAME = "pioneers-library-offline-books";
 const STORE_NAME = "books";
@@ -55,7 +55,13 @@ function transact(mode, action) {
 }
 
 export function getOfflineBook(bookId) {
-  return transact("readonly", (store) => store.get(bookId));
+  return transact("readonly", (store) => store.get(bookId)).then((record) => {
+    if (!record) return record;
+    if (record.bytes instanceof ArrayBuffer) {
+      return { ...record, blob:new Blob([record.bytes], { type:"application/pdf" }) };
+    }
+    return record;
+  });
 }
 
 export function saveOfflineBook(book, blob) {
@@ -64,13 +70,13 @@ export function saveOfflineBook(book, blob) {
   }
 
   const validation = validatePDFBlob(blob);
-  return validation.then(() => transact("readwrite", (store) => store.put({
+  return validation.then(() => blobToArrayBuffer(blob)).then((bytes) => transact("readwrite", (store) => store.put({
     id:book.id,
     title:book.title,
     fileId:book.fileId || null,
     size:blob.size,
     savedAt:new Date().toISOString(),
-    blob
+    bytes
   }, book.id))).then(async () => {
     const saved = await getOfflineBook(book.id);
     if (!saved || !(saved.blob instanceof Blob) || saved.blob.size !== blob.size) {

@@ -7,6 +7,7 @@ const main = document.querySelector("#main");
 const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map(), activeDownloads:new Map() };
 let pdfjsPromise;
 const PDF_RANGE_CHUNK_SIZE = 524288;
+const PARTIAL_CACHE_NAME = "pioneers-library-partials-v1";
 
 function toast(message, type="") {
   const region = document.querySelector("#toast-region");
@@ -15,6 +16,90 @@ function toast(message, type="") {
   item.textContent = message;
   region.append(item);
   setTimeout(() => item.remove(), 4200);
+}
+
+function partialKey(bookId,index) {
+  return new URL(`./partial/${encodeURIComponent(bookId)}/${index}`,location.href).href;
+}
+
+function partialMetaKey(bookId) {
+  return new URL(`./partial/${encodeURIComponent(bookId)}/meta`,location.href).href;
+}
+
+async function savePartialChunk(bookId,index,bytes,nextOffset,total) {
+  if(!("caches" in globalThis)) return;
+  try {
+    const cache=await caches.open(PARTIAL_CACHE_NAME);
+    await cache.put(partialKey(bookId,index),new Response(bytes));
+    await cache.put(partialMetaKey(bookId),new Response(JSON.stringify({ nextOffset,total })));
+  } catch(error) {
+    console.warn("Could not persist a partial PDF chunk.", { bookId,index,error });
+  }
+}
+
+async function getPartialDownload(bookId) {
+  if(!("caches" in globalThis)) return null;
+  try {
+    const cache=await caches.open(PARTIAL_CACHE_NAME);
+    const metaResponse=await cache.match(partialMetaKey(bookId));
+    if(!metaResponse) return null;
+    const meta=await metaResponse.json();
+    const keys=await cache.keys();
+    const prefix=`/partial/${encodeURIComponent(bookId)}/`;
+    const chunkKeys=keys
+      .filter((request)=>new URL(request.url).pathname.startsWith(prefix))
+      .map((request)=>({ request,index:Number(new URL(request.url).pathname.split("/").pop()) }))
+      .filter(({index})=>Number.isSafeInteger(index)&&index>=0)
+      .sort((a,b)=>a.index-b.index);
+    const chunks=[];
+    for(const {request,index} of chunkKeys) {
+      const response=await cache.match(request);
+      if(!response) return null;
+      chunks[index]=new Uint8Array(await response.arrayBuffer());
+    }
+    if(!chunks.length||chunks.some((chunk)=>!chunk)) return null;
+    return { ...meta,chunks };
+  } catch(error) {
+    console.warn("Could not read a partial PDF download.", { bookId,error });
+    return null;
+  }
+}
+
+async function deletePartialDownload(bookId) {
+  if(!("caches" in globalThis)) return;
+  try {
+    const cache=await caches.open(PARTIAL_CACHE_NAME);
+    const keys=await cache.keys();
+    const prefix=`/partial/${encodeURIComponent(bookId)}/`;
+    await Promise.all(keys
+      .filter((request)=>new URL(request.url).pathname.startsWith(prefix))
+      .map((request)=>cache.delete(request)));
+  } catch(error) {
+    console.warn("Could not delete partial PDF download data.", { bookId,error });
+  }
+}
+
+async function fetchRangeDownload(url,onProgress,signal,bookId,partial=null) {
+  let chunks=partial?.chunks ? [...partial.chunks] : [];
+  let nextOffset=partial?.nextOffset || 0;
+  let total=partial?.total || null;
+  if(!total) {
+    const initial=await fetchPDFRange(url,0,PDF_RANGE_CHUNK_SIZE,signal);
+    total=initial.length;
+    chunks=[initial.bytes];
+    nextOffset=initial.bytes.length;
+    await savePartialChunk(bookId,0,initial.bytes,nextOffset,total);
+    onProgress(nextOffset,total);
+  }
+  while(nextOffset<total) {
+    const end=Math.min(total,nextOffset+PDF_RANGE_CHUNK_SIZE);
+    const {bytes}=await fetchPDFRange(url,nextOffset,end,signal,total);
+    chunks.push(bytes);
+    nextOffset=end;
+    await savePartialChunk(bookId,chunks.length-1,bytes,nextOffset,total);
+    onProgress(nextOffset,total);
+  }
+  return new Blob(chunks,{type:"application/pdf"});
 }
 
 function readLocalPreference(key) {
@@ -174,7 +259,32 @@ function formatBytes(bytes) {
     value /= 1024;
     unit++;
   }
+
   return `${value.toFixed(1)} ${units[unit]}`;
+}
+
+async function validateSavedPDF(blob) {
+  await validatePDFBlob(blob);
+  const pdfjs=await getPDFJS();
+  let objectURL=null;
+  let loadingTask;
+  try {
+    if (typeof URL.createObjectURL==="function") {
+      objectURL=URL.createObjectURL(blob);
+      loadingTask=pdfjs.getDocument({ url:objectURL });
+      await loadingTask.promise;
+      return;
+    }
+    throw new Error("Object URLs are unavailable.");
+  } catch(error) {
+    console.warn("Could not parse the saved PDF with an object URL; using Blob conversion.", error);
+    loadingTask?.destroy?.().catch(()=>{});
+    loadingTask=pdfjs.getDocument({ data:await blobToUint8Array(blob) });
+    await loadingTask.promise;
+  } finally {
+    loadingTask?.destroy?.().catch(()=>{});
+    if(objectURL) URL.revokeObjectURL(objectURL);
+  }
 }
 
 async function fetchCompletePDF(url, onProgress, signal) {
@@ -658,12 +768,18 @@ async function renderDetails(id) {
   const showTerm=term && metadata.includes(term);
   const showType=type && !normalize(book.title).includes(normalize(type));
   let savedBook=null;
+  let partialDownload=null;
   try {
     savedBook=await getOfflineBook(book.id);
-    if (savedBook) await validatePDFBlob(savedBook.blob);
+    if (savedBook) await validateSavedPDF(savedBook.blob);
   } catch(error) {
     console.error("Could not verify the saved PDF for this book.", { bookId:book.id, error });
     savedBook=null;
+  }
+  try {
+    partialDownload=await getPartialDownload(book.id);
+  } catch(error) {
+    console.warn("Could not check for a resumable PDF download.", { bookId:book.id,error });
   }
   const previewURL=bookPreviewURL(book);
   main.innerHTML=`
@@ -680,7 +796,7 @@ async function renderDetails(id) {
         </div>
         <div class="detail-actions">
           ${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}
-          ${savedBook?`<a class="button secondary" href="#/offline-read/${encodeURIComponent(book.id)}">فتح النسخة المحفوظة دون اتصال</a>`:previewURL?`<button class="button" id="download-offline" type="button" data-book-id="${escapeHTML(book.id)}">تنزيل للقراءة دون اتصال</button>`:`<p class="offline-help">لا يتوفر لهذا الكتاب مصدر PDF مباشر قابل للتنزيل.</p>`}
+          ${savedBook?`<a class="button secondary" href="#/offline-read/${encodeURIComponent(book.id)}">فتح النسخة المحفوظة دون اتصال</a>`:previewURL?`<button class="button" id="download-offline" type="button" data-book-id="${escapeHTML(book.id)}">${partialDownload?"استئناف التنزيل":"تنزيل للقراءة دون اتصال"}</button>`:`<p class="offline-help">لا يتوفر لهذا الكتاب مصدر PDF مباشر قابل للتنزيل.</p>`}
         </div>
         <p id="offline-download-status" class="offline-help" role="status" aria-live="polite"></p>
         <progress id="offline-download-progress" class="offline-progress" max="100" value="0" aria-label="تقدم تنزيل الكتاب" hidden></progress>
@@ -709,7 +825,7 @@ async function downloadOfflineBook(book) {
     const existing=await getOfflineBook(book.id);
     if (existing) {
       try {
-        await validatePDFBlob(existing.blob);
+        await validateSavedPDF(existing.blob);
         if (status) status.textContent="هذا الكتاب محفوظ بالفعل على هذا الجهاز.";
         if (button) {
           button.textContent="تم الحفظ للقراءة دون اتصال";
@@ -722,7 +838,18 @@ async function downloadOfflineBook(book) {
       }
     }
 
-    const blob=await fetchCompletePDF(pdfURL(book),(received,total)=>{
+    const partial=await getPartialDownload(book.id);
+    const rangeDownload=!localPDFPath(book);
+    const blob=rangeDownload
+      ? await fetchRangeDownload(pdfURL(book),(received,total)=>{
+          active.received=received;
+          active.total=total;
+          active.status=`جارٍ استئناف التنزيل: ${Math.min(100,Math.round(received/total*100))}%`;
+          updateActiveDownloadUI(book.id);
+          if(progress&&total) progress.value=Math.min(100,received/total*100);
+          if(status) status.textContent=active.status;
+        },controller.signal,book.id,partial)
+      : await fetchCompletePDF(pdfURL(book),(received,total)=>{
       active.received=received;
       active.total=total;
       active.status=total
@@ -735,7 +862,8 @@ async function downloadOfflineBook(book) {
         : `جارٍ التنزيل: ${formatBytes(received)}`;
     },controller.signal);
     const stored=await saveOfflineBook(book,blob);
-    await validatePDFBlob(stored.blob);
+    await validateSavedPDF(stored.blob);
+    await deletePartialDownload(book.id);
     if (progress) progress.value=100;
     if (status) status.textContent=`اكتمل التنزيل والتحقق (${formatBytes(stored.size)}).`;
     toast("تم حفظ الكتاب والتحقق منه للقراءة دون اتصال.");
@@ -798,7 +926,7 @@ async function renderOfflineBooks() {
       try {
         const stored=await getOfflineBook(book.id);
         if (!stored) throw new Error("The IndexedDB record no longer exists.");
-        await validatePDFBlob(stored.blob);
+        await validateSavedPDF(stored.blob);
         return { ...book, catalogBook:bookById(book.id)||null, valid:true };
       } catch(error) {
         console.error("A saved PDF failed integrity validation.", { bookId:book.id, error });
@@ -892,7 +1020,7 @@ async function renderReader(id, offlineOnly=false) {
     try {
       offlineBook=await getOfflineBook(book.id);
       if (!offlineBook) throw new Error("لا توجد نسخة محفوظة من هذا الكتاب على هذا الجهاز.");
-      await validatePDFBlob(offlineBook.blob);
+      await validateSavedPDF(offlineBook.blob);
     } catch(error) {
       console.error("Could not open the requested offline PDF.", { bookId:book.id, error });
       main.innerHTML=`<div class="container" style="padding:5rem 0"><div class="error-state"><strong>تعذّر فتح النسخة دون اتصال</strong><p>${escapeHTML(error.message||"النسخة المحفوظة غير متاحة أو تالفة.")}</p><a class="button" href="#/offline">العودة إلى الكتب المحفوظة</a></div></div>`;
@@ -935,7 +1063,7 @@ async function renderReader(id, offlineOnly=false) {
   if (!offlineOnly) {
     try {
       offlineBook=await getOfflineBook(book.id);
-      if (offlineBook) await validatePDFBlob(offlineBook.blob);
+      if (offlineBook) await validateSavedPDF(offlineBook.blob);
     } catch(error) {
       console.error("Could not check for a saved PDF before opening the reader.", { bookId:book.id, error });
       toast("تعذّر التحقق من النسخة المحلية؛ ستتم محاولة القراءة عبر الإنترنت.", "error");

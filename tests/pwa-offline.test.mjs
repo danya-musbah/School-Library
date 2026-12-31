@@ -85,6 +85,7 @@ test("IndexedDB offline book save, list, duplicate replacement, read, and delete
   const pdf=new Blob(["%PDF-1.7\nfirst copy\n%%EOF"]);
   await saveOfflineBook(book,pdf);
   assert.equal((await getOfflineBook(book.id)).blob.size,pdf.size);
+  assert.ok((await getOfflineBook(book.id)).bytes instanceof ArrayBuffer);
   assert.deepEqual(await listOfflineBooks(),[{
     id:book.id,
     title:book.title,
