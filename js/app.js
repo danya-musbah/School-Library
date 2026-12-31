@@ -1035,13 +1035,18 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
         try {
           offlineObjectURL=URL.createObjectURL(offlineBlob);
           loadingTask=pdfjs.getDocument({ url:offlineObjectURL });
+          pdf=await loadingTask.promise;
         } catch(error) {
           console.warn("Could not use an object URL for the saved PDF; using Blob conversion.", error);
+          loadingTask?.destroy?.().catch(()=>{});
+          if(offlineObjectURL) URL.revokeObjectURL(offlineObjectURL);
+          offlineObjectURL=null;
           loadingTask=pdfjs.getDocument({ data:await blobToUint8Array(offlineBlob) });
         }
       } else {
         loadingTask=pdfjs.getDocument({ data:await blobToUint8Array(offlineBlob) });
       }
+      if(!pdf) pdf=await loadingTask.promise;
     } else {
       if(localPDFPath(book)){
         status.textContent="جارٍ تحميل ملف الكتاب من الموقع…";
@@ -1093,7 +1098,7 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
         });
       }
     }
-    pdf=await loadingTask.promise;
+    if(!pdf) pdf=await loadingTask.promise;
     stage.innerHTML=`<canvas id="pdf-canvas" aria-label="صفحة PDF"></canvas>`;
     const canvas=stage.querySelector("canvas");
     const total=document.querySelector("#page-total");

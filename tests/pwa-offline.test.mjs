@@ -8,7 +8,7 @@ import {
   listOfflineBooks,
   saveOfflineBook
 } from "../js/offline-books.js";
-import { blobToArrayBuffer, blobToUint8Array, validatePDFBlob } from "../js/pdf-validation.js";
+import { blobToArrayBuffer, blobToText, blobToUint8Array, validatePDFBlob } from "../js/pdf-validation.js";
 import { isStandaloneMode, supportsIOSInstallGuide } from "../js/pwa-state.js";
 
 class MemoryDatabase {
@@ -70,6 +70,7 @@ test("PDF Blob conversion supports arrayBuffer and FileReader fallback", async (
   const blob=new Blob([bytes]);
   assert.deepEqual(new Uint8Array(await blobToArrayBuffer(blob)),bytes);
   assert.deepEqual(await blobToUint8Array(blob),bytes);
+  assert.equal(await blobToText(blob),"%PDF-%%EOF");
 });
 
 test("IndexedDB offline book save, list, duplicate replacement, read, and delete work", async (context) => {
