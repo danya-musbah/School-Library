@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   gradeNames,
   coverMarkup,
+  bookMetadataParts,
   canonicalDriveFileId,
   displayGrade,
   normalize,
@@ -11,7 +12,8 @@ import {
   reconcileDriveBooks,
   groupBooksByGrade,
   validateBooks,
-  validateDriveFiles
+  validateDriveFiles,
+  localPDFPath
 } from "../js/library.js";
 
 const books = JSON.parse(await readFile(new URL("../books.json", import.meta.url), "utf8"));
@@ -118,6 +120,27 @@ test("grade shelf groups always remain in numeric order and include empty grades
   assert.deepEqual(groups[8].books.map((book) => book.id), ["grade-9"]);
 });
 
+test("book metadata omits placeholders, empty fields, and a term already in the title", () => {
+  assert.deepEqual(bookMetadataParts({
+    title:"كراسة التدريبات الجزء الأول",
+    grade:"الصف الثالث",
+    subject:"الرياضيات",
+    term:"غير محدد"
+  }),["الصف الثالث","الرياضيات"]);
+  assert.deepEqual(bookMetadataParts({
+    title:"علوم كتاب التلميذ الفصل الأول",
+    grade:"الصف الثامن",
+    subject:"العلوم",
+    term:"الفصل الأول"
+  }),["الصف الثامن","العلوم"]);
+  assert.deepEqual(bookMetadataParts({
+    title:"كتاب اختياري",
+    grade:"",
+    subject:"غير محدد",
+    term:"الفصل الثاني"
+  }),["الفصل الثاني"]);
+});
+
 test("books without original artwork receive a complete text cover", () => {
   const markup = coverMarkup({
     id:"book-test",
@@ -130,7 +153,39 @@ test("books without original artwork receive a complete text cover", () => {
   assert.match(markup, /data-cover-book-id="book-test"/);
   assert.match(markup, /Title &lt;safe&gt;/);
   assert.match(markup, /Science/);
-  assert.match(markup, /كتب عامة/);
+  assert.doesNotMatch(markup, /كتب عامة|غير محدد/);
   assert.equal(displayGrade("غير مصنف"), "كتب عامة");
   assert.ok(gradeNames.every((grade) => displayGrade(grade) === grade));
+});
+
+test("Quran records use unique page-two cover assets for all nine grades", async () => {
+  const quranBooks=books.filter((book)=>book.subject==="القرآن الكريم").sort((a,b)=>a.gradeNumber-b.gradeNumber);
+  assert.deepEqual(quranBooks.map((book)=>book.gradeNumber),[1,2,3,4,5,6,7,8,9]);
+  assert.equal(new Set(quranBooks.map((book)=>book.cover)).size,quranBooks.length);
+  for(const book of quranBooks){
+    assert.equal(book.cover,`assets/covers/quran-grade-${book.gradeNumber}-page-2.webp`);
+    const bytes=await readFile(new URL(`../${book.cover}`,import.meta.url));
+    assert.equal(bytes.toString("ascii",0,4),"RIFF");
+    assert.equal(bytes.toString("ascii",8,12),"WEBP");
+    assert.ok(bytes.length>10000);
+  }
+});
+
+test("Grade 8 Quran uses its own local PDF source without a fabricated Drive ID", async () => {
+  const book=books.find((record)=>record.id==="book-quran-grade-8-local");
+  assert.ok(book);
+  assert.equal(book.gradeNumber,8);
+  assert.equal(book.grade,"الصف الثامن");
+  assert.equal(book.subject,"القرآن الكريم");
+  assert.equal(book.fileId,undefined);
+  assert.equal(localPDFPath(book),"assets/pdfs/quran-grade-8.pdf");
+  assert.equal(localPDFPath({localPDF:"../assets/pdfs/quran-grade-8.pdf"}),"");
+  const reconciled=reconcileDriveBooks(validateBooks(books),validateDriveFiles(source));
+  const catalogBook=reconciled.find((record)=>record.id===book.id);
+  assert.equal(catalogBook.fileStatus,"local");
+  assert.equal(catalogBook.metadataStatus,"catalog-only");
+  assert.equal(catalogBook.fileSource,"local");
+  const pdf=await readFile(new URL("../assets/pdfs/quran-grade-8.pdf",import.meta.url));
+  assert.equal(pdf.toString("ascii",0,5),"%PDF-");
+  assert.equal(pdf.length,3410204);
 });

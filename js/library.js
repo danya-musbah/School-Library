@@ -4,6 +4,31 @@ export function displayGrade(grade) {
   return gradeNames.includes(grade) ? grade : "كتب عامة";
 }
 
+export function availableMetadataValue(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  const normalized = normalize(value);
+  return ["غير محدد", "غير معروف", "غير مصنف"].some((placeholder) => normalized === normalize(placeholder))
+    ? ""
+    : value.trim();
+}
+
+export function bookMetadataParts(book) {
+  const parts = [];
+  const grade = availableMetadataValue(book.grade);
+  const subject = availableMetadataValue(book.subject);
+  const term = availableMetadataValue(book.term);
+
+  if (grade) parts.push(displayGrade(grade));
+  if (subject) parts.push(subject);
+  if (term && !normalize(book.title).includes(normalize(term))) parts.push(term);
+  return parts.filter((value, index) => parts.findIndex((candidate) => normalize(candidate) === normalize(value)) === index);
+}
+
+export function localPDFPath(book) {
+  const path = typeof book?.localPDF === "string" ? book.localPDF.trim() : "";
+  return /^assets\/pdfs\/[A-Za-z0-9_-]+\.pdf$/i.test(path) ? path : "";
+}
+
 export function groupBooksByGrade(books) {
   const grouped = gradeNames.map((title) => ({
     title,
@@ -146,7 +171,9 @@ export function reconcileDriveBooks(books, driveFiles) {
 export function coverMarkup(book) {
   const title = escapeHTML(book.title || "كتاب مدرسي");
   const bookId = escapeHTML(book.id || "");
+  const subject = availableMetadataValue(book.subject);
+  const grade = availableMetadataValue(book.grade);
   return book.cover
     ? `<img loading="lazy" decoding="async" data-cover-book-id="${bookId}" src="${escapeHTML(book.cover)}" alt="غلاف ${title}">`
-    : `<div class="cover-fallback" data-cover-book-id="${bookId}" role="img" aria-label="غلاف ${title}"><span class="cover-title">${title}</span><span class="cover-subject">${escapeHTML(book.subject || "المادة غير محددة")}</span><span class="cover-grade">${escapeHTML(displayGrade(book.grade))}</span></div>`;
+    : `<div class="cover-fallback" data-cover-book-id="${bookId}" role="img" aria-label="غلاف ${title}"><span class="cover-title">${title}</span>${subject?`<span class="cover-subject">${escapeHTML(subject)}</span>`:""}${grade?`<span class="cover-grade">${escapeHTML(displayGrade(grade))}</span>`:""}</div>`;
 }

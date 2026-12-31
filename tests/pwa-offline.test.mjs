@@ -145,7 +145,7 @@ test("service worker waits for explicit activation and only removes its own old 
   };
   const caches={
     open:async()=>({ addAll:async(assets)=>{precached=assets;} }),
-    keys:async()=>[...initialCaches,"pioneers-library-v25","pioneers-library-v27"],
+    keys:async()=>[...initialCaches,"pioneers-library-v25","pioneers-library-v27","pioneers-library-v28"],
     delete:async(key)=>{deleted.push(key);}
   };
   vm.runInNewContext(source,{ self,caches,URL,Promise,Response,console,fetch:globalThis.fetch });
@@ -155,7 +155,19 @@ test("service worker waits for explicit activation and only removes its own old 
   await installed;
   assert.equal(skipWaitingCalls,0);
   assert.ok(precached.includes("./js/pdf-validation.js"));
-  assert.ok(precached.includes("./css/style.css?v=12"));
+  assert.ok(precached.includes("./css/style.css?v=13"));
+  assert.ok(!precached.some((asset)=>asset.toLowerCase().endsWith(".pdf")));
+  const books=JSON.parse(await readFile(new URL("../books.json",import.meta.url),"utf8"));
+  for(const book of books.filter((record)=>record.subject==="القرآن الكريم")){
+    assert.ok(precached.includes(`./${book.cover}`),`service worker must precache ${book.cover}`);
+  }
+
+  let pdfRequestHandled=false;
+  listeners.get("fetch")({
+    request:{ method:"GET", url:"https://library.example/assets/pdfs/quran-grade-8.pdf" },
+    respondWith:()=>{pdfRequestHandled=true;}
+  });
+  assert.equal(pdfRequestHandled,false,"PDFs must not be cached automatically by the service worker");
 
   listeners.get("message")({ data:{ type:"SKIP_WAITING" } });
   assert.equal(skipWaitingCalls,1);
@@ -163,7 +175,7 @@ test("service worker waits for explicit activation and only removes its own old 
   let activated;
   listeners.get("activate")({ waitUntil:(promise)=>{activated=promise;} });
   await activated;
-  assert.deepEqual(deleted,["pioneers-library-v24","pioneers-library-v26","pioneers-library-v25"]);
+  assert.deepEqual(deleted,["pioneers-library-v24","pioneers-library-v26","pioneers-library-v25","pioneers-library-v27","pioneers-library-v28"]);
   assert.equal(claimed,true);
 });
 

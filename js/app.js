@@ -1,4 +1,4 @@
-import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, displayGrade, coverMarkup, groupBooksByGrade } from "./library.js";
+import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, normalize, gradeNames, displayGrade, availableMetadataValue, bookMetadataParts, coverMarkup, groupBooksByGrade, localPDFPath } from "./library.js";
 import { getOfflineBook, saveOfflineBook, deleteOfflineBook, listOfflineBooks } from "./offline-books.js";
 import { validatePDFBlob } from "./pdf-validation.js";
 import { isStandaloneMode, supportsIOSInstallGuide } from "./pwa-state.js";
@@ -157,8 +157,11 @@ async function loadBooks() {
   throw new Error("تعذّر تحميل بيانات المكتبة ومصدر الكتب. أعد المحاولة لاحقاً.");
 }
 
-function pdfURL(bookId) {
-  return new URL(`../api/pdf/${encodeURIComponent(bookId)}`, import.meta.url).href;
+function pdfURL(book) {
+  const localPDF=localPDFPath(book);
+  return localPDF
+    ? new URL(`../${localPDF}`,import.meta.url).href
+    : new URL(`../api/pdf/${encodeURIComponent(book.id)}`,import.meta.url).href;
 }
 
 function formatBytes(bytes) {
@@ -282,7 +285,9 @@ async function fetchPDFRange(url, begin, end, signal, expectedLength = null) {
   return { bytes, length };
 }
 
-function drivePreviewURL(book) {
+function bookPreviewURL(book) {
+  const localPDF=localPDFPath(book);
+  if(localPDF) return new URL(`../${localPDF}`,import.meta.url).href;
   return /^[A-Za-z0-9_-]{20,}$/.test(book.fileId || "")
     ? `https://drive.google.com/file/d/${encodeURIComponent(book.fileId)}/preview`
     : "";
@@ -290,7 +295,7 @@ function drivePreviewURL(book) {
 
 function availabilityMarkup(book) {
   const failure = state.failedBooks.get(book.id);
-  if (book.fileStatus === "source-listed" && !failure) return "";
+  if ((book.fileStatus === "source-listed" || localPDFPath(book)) && !failure) return "";
   const status = failure
     ? `تعذّر فتح الكتاب: ${failure}`
     : book.fileStatus === "requires-login"
@@ -453,9 +458,10 @@ function buildHomeExtras(books) {
   };
   document.querySelectorAll(".rv").forEach((element)=>observe(element,()=>element.classList.add("on")));
   const spot=document.querySelector("#spot");
-  const featured=books.find((book)=>book.fileId) || books[0];
+  const featured=books.find((book)=>bookPreviewURL(book)) || books[0];
   if(featured && spot){
-    spot.innerHTML=`<a class="spc" href="#/book/${encodeURIComponent(featured.id)}" aria-label="${escapeHTML(featured.title)}"><span class="cv ${featured.cover?"has-cover":""}">${coverMarkup(featured)}</span></a><div><small>كتاب اليوم</small><h2>${escapeHTML(featured.title)}</h2><p>${escapeHTML(displayGrade(featured.grade))} · ${escapeHTML(featured.subject)} — ${escapeHTML(featured.type)} مرتب في مكتبة المدرسة الرقمية.</p><a class="btn" href="#/book/${encodeURIComponent(featured.id)}">اقرأ التفاصيل</a></div>`;
+    const metadata=bookMetadataParts(featured).map(escapeHTML).join(" · ");
+    spot.innerHTML=`<a class="spc" href="#/book/${encodeURIComponent(featured.id)}" aria-label="${escapeHTML(featured.title)}"><span class="cv ${featured.cover?"has-cover":""}">${coverMarkup(featured)}</span></a><div><small>كتاب اليوم</small><h2>${escapeHTML(featured.title)}</h2><p>${metadata?`${metadata} — `:""}مرتب في مكتبة المدرسة الرقمية.</p><a class="btn" href="#/book/${encodeURIComponent(featured.id)}">اقرأ التفاصيل</a></div>`;
   }
   if(spot) bindCoverErrors(spot);
   const marquee=document.querySelector("#mq");
@@ -526,7 +532,7 @@ function renderHome() {
     <section class="sec spot rv" id="spot"></section>
     <section class="sec"><h2 class="rv">كيف تعمل المكتبة؟</h2><div class="steps">
       <div class="step rv"><h3>تصفّح الرفوف</h3><p>اختر كتاباً من رفوف مرتبة بالصف والمادة.</p></div>
-      <div class="step rv" style="transition-delay:.15s"><h3>افتح تفاصيل الكتاب</h3><p>لكل كتاب صفحة تعريف وزر يفتح معاينة Google Drive مباشرة.</p></div>
+      <div class="step rv" style="transition-delay:.15s"><h3>افتح تفاصيل الكتاب</h3><p>لكل كتاب صفحة تعريف وزر يفتح معاينة الكتاب مباشرة.</p></div>
       <div class="step rv" style="transition-delay:.3s"><h3>اقرأ وشارك</h3><p>اقرأ صفحات الكتاب داخل الموقع وشارك رابط صفحته.</p></div>
     </div></section>
     <section class="mq" id="mq" aria-hidden="true"></section>
@@ -548,14 +554,14 @@ function renderCatalog() {
     ${catalogWarningMarkup()}
     <section class="lib">
       <h2>رفوف المكتبة</h2>
-      <p>اختر كتاباً من الرفوف لعرض بياناته وفتح معاينة Google Drive.</p>
+      <p>اختر كتاباً من الرفوف لعرض بياناته وفتح معاينة الكتاب.</p>
       <div class="catalog-tools">
         <div class="field"><label for="q">البحث</label><input id="q" type="search" value="${escapeHTML(params.get("q") || "")}" placeholder="اسم الكتاب"></div>
         <div class="field"><label for="grade-filter">الصف</label><select id="grade-filter"><option value="">كل الصفوف</option>${gradeNames.map((grade,index)=>`<option value="${index+1}" ${params.get("grade")==String(index+1)?"selected":""}>${grade}</option>`).join("")}</select></div>
         <div class="field"><label for="subject-filter">المادة</label><select id="subject-filter"><option value="">كل المواد</option>${subjects().map((subject)=>`<option ${params.get("subject")==subject?"selected":""}>${escapeHTML(subject)}</option>`).join("")}</select></div>
         <div class="field"><label for="term-filter">الفصل</label><select id="term-filter"><option value="">كل الفصول</option><option>الفصل الأول</option><option>الفصل الثاني</option><option>الفصلان</option><option>غير محدد</option></select></div>
         <div class="field"><label for="type-filter">نوع الكتاب</label><select id="type-filter"><option value="">كل الأنواع</option>${[...new Set(state.books.map((book)=>book.type).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ar")).map((type)=>`<option ${params.get("type")==type?"selected":""}>${escapeHTML(type)}</option>`).join("")}</select></div>
-        <div class="field"><label for="sort-filter">ترتيب</label><select id="sort-filter"><option value="title">حسب العنوان</option><option value="grade">حسب الصف</option></select></div>
+        <div class="field sort-field"><label for="sort-filter">ترتيب</label><select id="sort-filter"><option value="title">حسب العنوان</option><option value="grade">حسب الصف</option></select></div>
         <button class="button secondary" id="clear-filters" type="button">مسح</button>
         <button class="button secondary view-toggle" id="shelves-view" type="button" aria-pressed="true">رفوف</button>
         <button class="button secondary view-toggle" id="grid-view" type="button" aria-pressed="false">شبكة</button>
@@ -610,12 +616,13 @@ function applyCatalogFilters() {
   if(state.catalogView==="grid"){
     caseEl.className="catalog-grid";
     caseEl.innerHTML=results.map((book,index)=>{
-      const previewURL=drivePreviewURL(book);
+      const previewURL=bookPreviewURL(book);
+      const metadata=bookMetadataParts(book).map(escapeHTML).join(" · ");
       return `<article class="catalog-grid-card">
         <a class="catalog-grid-cover ${book.cover?"has-cover":""}" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
           ${coverMarkup(book)}
         </a>
-        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3><p>${escapeHTML(displayGrade(book.grade))} · ${escapeHTML(book.subject)} · ${escapeHTML(book.term)}</p>${availabilityMarkup(book)}<div class="card-actions">${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}</div></div>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3>${metadata?`<p>${metadata}</p>`:""}${availabilityMarkup(book)}<div class="card-actions">${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}</div></div>
       </article>`;
     }).join("");
     bindCoverErrors(caseEl);
@@ -642,6 +649,12 @@ async function shareBook(book) {
 async function renderDetails(id) {
   const book=bookById(id);
   if (!book) { renderNotFound("تعذر العثور على الكتاب"); return; }
+  const metadata=bookMetadataParts(book);
+  const grade=availableMetadataValue(book.grade);
+  const term=availableMetadataValue(book.term);
+  const type=availableMetadataValue(book.type);
+  const showTerm=term && metadata.includes(term);
+  const showType=type && !normalize(book.title).includes(normalize(type));
   let savedBook=null;
   try {
     savedBook=await getOfflineBook(book.id);
@@ -650,7 +663,7 @@ async function renderDetails(id) {
     console.error("Could not verify the saved PDF for this book.", { bookId:book.id, error });
     savedBook=null;
   }
-  const previewURL=drivePreviewURL(book);
+  const previewURL=bookPreviewURL(book);
   main.innerHTML=`
     <div class="container detail-layout">
       <div class="detail-cover ${book.cover?"has-cover":""}">${coverMarkup(book)}</div>
@@ -658,14 +671,14 @@ async function renderDetails(id) {
         <p class="eyebrow">${escapeHTML(book.subject)}</p><h1>${escapeHTML(book.title)}</h1>
         ${availabilityMarkup(book)}
         <div class="info-grid">
-          <div class="info-item"><span>الصف أو التصنيف</span><strong>${escapeHTML(displayGrade(book.grade))}</strong></div>
-          <div class="info-item"><span>الفصل</span><strong>${escapeHTML(book.term)}</strong></div>
-          <div class="info-item"><span>النوع</span><strong>${escapeHTML(book.type)}</strong></div>
+          ${grade?`<div class="info-item"><span>الصف أو التصنيف</span><strong>${escapeHTML(displayGrade(grade))}</strong></div>`:""}
+          ${showTerm?`<div class="info-item"><span>الفصل أو الجزء</span><strong>${escapeHTML(term)}</strong></div>`:""}
+          ${showType?`<div class="info-item"><span>النوع</span><strong>${escapeHTML(type)}</strong></div>`:""}
           <div class="info-item"><span>المصدر</span><strong>مجلد الكتب المدرسية</strong></div>
         </div>
         <div class="detail-actions">
           ${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}
-          ${savedBook?`<a class="button secondary" href="#/offline-read/${encodeURIComponent(book.id)}">فتح النسخة المحفوظة دون اتصال</a>`: /^[A-Za-z0-9_-]{20,}$/.test(book.fileId||"")?`<button class="button" id="download-offline" type="button" data-book-id="${escapeHTML(book.id)}">تنزيل للقراءة دون اتصال</button>`:`<p class="offline-help">لا يتوفر لهذا الكتاب مصدر PDF مباشر قابل للتنزيل.</p>`}
+          ${savedBook?`<a class="button secondary" href="#/offline-read/${encodeURIComponent(book.id)}">فتح النسخة المحفوظة دون اتصال</a>`:previewURL?`<button class="button" id="download-offline" type="button" data-book-id="${escapeHTML(book.id)}">تنزيل للقراءة دون اتصال</button>`:`<p class="offline-help">لا يتوفر لهذا الكتاب مصدر PDF مباشر قابل للتنزيل.</p>`}
         </div>
         <p id="offline-download-status" class="offline-help" role="status" aria-live="polite"></p>
         <progress id="offline-download-progress" class="offline-progress" max="100" value="0" aria-label="تقدم تنزيل الكتاب" hidden></progress>
@@ -705,7 +718,7 @@ async function downloadOfflineBook(book) {
       }
     }
 
-    const blob=await fetchCompletePDF(pdfURL(book.id),(received,total)=>{
+    const blob=await fetchCompletePDF(pdfURL(book),(received,total)=>{
       if (progress && total) progress.value=Math.min(100,received/total*100);
       if (status) status.textContent=total
         ? `جارٍ التنزيل: ${Math.min(100,Math.round(received/total*100))}%`
@@ -749,10 +762,10 @@ async function renderOfflineBooks() {
         const stored=await getOfflineBook(book.id);
         if (!stored) throw new Error("The IndexedDB record no longer exists.");
         await validatePDFBlob(stored.blob);
-        return { ...book, valid:true };
+        return { ...book, catalogBook:bookById(book.id)||null, valid:true };
       } catch(error) {
         console.error("A saved PDF failed integrity validation.", { bookId:book.id, error });
-        return { ...book, valid:false };
+        return { ...book, catalogBook:bookById(book.id)||null, valid:false };
       }
     }));
     const totalBytes=books.reduce((sum,book)=>sum+(Number(book.size)||0),0);
@@ -773,15 +786,33 @@ async function renderOfflineBooks() {
       list.innerHTML=`<div class="empty-state"><strong>لا توجد كتب محفوظة بعد</strong><p>افتح تفاصيل أي كتاب واختر «تنزيل للقراءة دون اتصال».</p><a class="button" href="#/catalog">تصفّح الرفوف</a></div>`;
       return;
     }
-    list.innerHTML=books.map((book)=>`
+    list.innerHTML=books.map((book)=>{
+      const catalogBook=book.catalogBook;
+      const coverBook={
+        ...(catalogBook||{}),
+        id:book.id,
+        title:catalogBook?.title||book.title||"كتاب محفوظ",
+        cover:catalogBook?.cover||null
+      };
+      const metadata=catalogBook?bookMetadataParts(catalogBook).map(escapeHTML).join(" · "):"";
+      const savedDate=book.savedAt?new Date(book.savedAt):null;
+      const savedDateLabel=savedDate&&!Number.isNaN(savedDate.getTime())
+        ? savedDate.toLocaleDateString("ar")
+        : "";
+      return `
       <article class="offline-book-card">
-        <h2>${escapeHTML(book.title||"كتاب محفوظ")}</h2>
-        <p>${book.valid?formatBytes(book.size):"تعذّر التحقق من سلامة ملف PDF"}${book.savedAt?` · حُفظ ${escapeHTML(new Date(book.savedAt).toLocaleDateString("ar"))}`:""}</p>
-        <div class="offline-book-actions">
-          ${book.valid?`<a class="button" href="#/offline-read/${encodeURIComponent(book.id)}">فتح دون اتصال</a>`:""}
-          <button class="button secondary" type="button" data-delete-offline="${escapeHTML(book.id)}">حذف النسخة</button>
+        <div class="offline-book-cover"><span class="cv ${coverBook.cover?"has-cover":""}">${coverMarkup(coverBook)}</span></div>
+        <div class="offline-book-info">
+          <h2>${escapeHTML(coverBook.title)}</h2>
+          ${metadata?`<p class="offline-book-metadata">${metadata}</p>`:""}
+          <p class="offline-book-storage">${book.valid?`حجم الملف: ${formatBytes(book.size)}`:"تعذّر التحقق من سلامة ملف PDF"}${savedDateLabel?` · تاريخ الحفظ: ${escapeHTML(savedDateLabel)}`:""}</p>
+          <div class="offline-book-actions">
+            ${book.valid?`<a class="button" href="#/offline-read/${encodeURIComponent(book.id)}">فتح</a>`:""}
+            <button class="button secondary" type="button" data-delete-offline="${escapeHTML(book.id)}">حذف النسخة</button>
+          </div>
         </div>
-      </article>`).join("");
+      </article>`;
+    }).join("");
     list.querySelectorAll("[data-delete-offline]").forEach((button)=>{
       button.addEventListener("click",async()=>{
         button.disabled=true;
@@ -860,7 +891,7 @@ async function renderReader(id, offlineOnly=false) {
       offlineBook=null;
     }
   }
-  await initPDFJS(pdfURL(book.id),stage,book,offlineBook?.blob||null);
+  await initPDFJS(pdfURL(book),stage,book,offlineBook?.blob||null);
 }
 
 async function initPDFJS(url,stage,book,offlineBlob=null) {
@@ -909,15 +940,19 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
       ? error.userMessage
       : /[\u0600-\u06FF]/.test(String(error?.message||""))
         ? error.message
-        : httpStatus===403
-          ? "رفض Google Drive إتاحة هذا الملف. راجع إعداد المشاركة للعرض العام."
-          : httpStatus===404
-            ? "لم يعثر Google Drive على الملف المرتبط بهذا الكتاب."
-            : httpStatus===429||httpStatus===503
-              ? "فرض Google Drive حداً مؤقتاً للطلبات. أعد المحاولة بعد قليل."
-              : error?.name==="TypeError"
-                ? "تعذّر الاتصال بمصدر الكتاب. تحقق من الإنترنت ثم أعد المحاولة."
-                : "تعذّر تحميل ملف PDF من Google Drive. بقي الكتاب ظاهراً في الفهرس.";
+        : localPDFPath(book)
+          ? httpStatus===404
+            ? "ملف PDF المحلي غير موجود في أصول الموقع."
+            : "تعذّر تحميل ملف PDF المحلي من الموقع."
+          : httpStatus===403
+            ? "رفض Google Drive إتاحة هذا الملف. راجع إعداد المشاركة للعرض العام."
+            : httpStatus===404
+              ? "لم يعثر Google Drive على الملف المرتبط بهذا الكتاب."
+              : httpStatus===429||httpStatus===503
+                ? "فرض Google Drive حداً مؤقتاً للطلبات. أعد المحاولة بعد قليل."
+                : error?.name==="TypeError"
+                  ? "تعذّر الاتصال بمصدر الكتاب. تحقق من الإنترنت ثم أعد المحاولة."
+                  : "تعذّر تحميل ملف PDF من Google Drive. بقي الكتاب ظاهراً في الفهرس.";
     state.failedBooks.set(book.id,message);
     console.error("PDF reader failed.", {
       bookId:book.id,
@@ -943,46 +978,55 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
       status.textContent="جارٍ فتح النسخة المحفوظة على هذا الجهاز…";
       loadingTask=pdfjs.getDocument({ data:new Uint8Array(await offlineBlob.arrayBuffer()) });
     } else {
-      status.textContent="جارٍ التحقق من ملف Google Drive…";
-      const initialController=new AbortController();
-      rangeControllers.add(initialController);
-      let initialRange;
-      try {
-        initialRange=await fetchPDFRange(url,0,PDF_RANGE_CHUNK_SIZE,initialController.signal);
-      } finally {
-        rangeControllers.delete(initialController);
+      if(localPDFPath(book)){
+        status.textContent="جارٍ تحميل ملف الكتاب من الموقع…";
+        loadingTask=pdfjs.getDocument({
+          url,
+          rangeChunkSize:PDF_RANGE_CHUNK_SIZE,
+          disableAutoFetch:true
+        });
+      }else{
+        status.textContent="جارٍ التحقق من ملف Google Drive…";
+        const initialController=new AbortController();
+        rangeControllers.add(initialController);
+        let initialRange;
+        try {
+          initialRange=await fetchPDFRange(url,0,PDF_RANGE_CHUNK_SIZE,initialController.signal);
+        } finally {
+          rangeControllers.delete(initialController);
+        }
+        if (!new TextDecoder().decode(initialRange.bytes.subarray(0,1024)).includes("%PDF-")) {
+          throw new Error("لم يبدأ ملف Google Drive بتوقيع PDF صالح.");
+        }
+        rangeTransport=new pdfjs.PDFDataRangeTransport(
+          initialRange.length,
+          initialRange.bytes,
+          initialRange.bytes.length===initialRange.length
+        );
+        let receivedBytes=initialRange.bytes.length;
+        rangeTransport.requestDataRange=(begin,end)=>{
+          const controller=new AbortController();
+          rangeControllers.add(controller);
+          fetchPDFRange(url,begin,end,controller.signal,initialRange.length)
+            .then(({bytes})=>{
+              if(!controller.signal.aborted){
+                rangeTransport.onDataRange(begin,bytes);
+                receivedBytes+=bytes.length;
+                rangeTransport.onDataProgress(Math.min(receivedBytes,initialRange.length),initialRange.length);
+              }
+            })
+            .catch((error)=>{
+              if(!controller.signal.aborted) setStatusError(error);
+            })
+            .finally(()=>rangeControllers.delete(controller));
+        };
+        status.textContent="جارٍ تحميل بيانات صفحات الكتاب عند الطلب…";
+        loadingTask=pdfjs.getDocument({
+          range:rangeTransport,
+          rangeChunkSize:PDF_RANGE_CHUNK_SIZE,
+          disableAutoFetch:true
+        });
       }
-      if (!new TextDecoder().decode(initialRange.bytes.subarray(0,1024)).includes("%PDF-")) {
-        throw new Error("لم يبدأ ملف Google Drive بتوقيع PDF صالح.");
-      }
-      rangeTransport=new pdfjs.PDFDataRangeTransport(
-        initialRange.length,
-        initialRange.bytes,
-        initialRange.bytes.length===initialRange.length
-      );
-      let receivedBytes=initialRange.bytes.length;
-      rangeTransport.requestDataRange=(begin,end)=>{
-        const controller=new AbortController();
-        rangeControllers.add(controller);
-        fetchPDFRange(url,begin,end,controller.signal,initialRange.length)
-          .then(({bytes})=>{
-            if(!controller.signal.aborted){
-              rangeTransport.onDataRange(begin,bytes);
-              receivedBytes+=bytes.length;
-              rangeTransport.onDataProgress(Math.min(receivedBytes,initialRange.length),initialRange.length);
-            }
-          })
-          .catch((error)=>{
-            if(!controller.signal.aborted) setStatusError(error);
-          })
-          .finally(()=>rangeControllers.delete(controller));
-      };
-      status.textContent="جارٍ تحميل بيانات صفحات الكتاب عند الطلب…";
-      loadingTask=pdfjs.getDocument({
-        range:rangeTransport,
-        rangeChunkSize:PDF_RANGE_CHUNK_SIZE,
-        disableAutoFetch:true
-      });
     }
     pdf=await loadingTask.promise;
     stage.innerHTML=`<canvas id="pdf-canvas" aria-label="صفحة PDF"></canvas>`;

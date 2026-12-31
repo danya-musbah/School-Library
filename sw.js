@@ -1,12 +1,12 @@
 const CACHE_PREFIX = "pioneers-library-";
-const CACHE_NAME = `${CACHE_PREFIX}v27`;
+const CACHE_NAME = `${CACHE_PREFIX}v29`;
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./books.json",
   "./drive-files.json",
-  "./css/style.css?v=12",
+  "./css/style.css?v=13",
   "./js/app.js",
   "./js/library.js",
   "./js/offline-books.js",
@@ -16,6 +16,15 @@ const CORE_ASSETS = [
   "./assets/vendor/pdfjs/pdf.worker.min.mjs",
   "./assets/logo.png",
   "./assets/wood-floor.webp",
+  "./assets/covers/quran-grade-1-page-2.webp",
+  "./assets/covers/quran-grade-2-page-2.webp",
+  "./assets/covers/quran-grade-3-page-2.webp",
+  "./assets/covers/quran-grade-4-page-2.webp",
+  "./assets/covers/quran-grade-5-page-2.webp",
+  "./assets/covers/quran-grade-6-page-2.webp",
+  "./assets/covers/quran-grade-7-page-2.webp",
+  "./assets/covers/quran-grade-8-page-2.webp",
+  "./assets/covers/quran-grade-9-page-2.webp",
   "./assets/icons/favicon.svg?v=3",
   "./assets/icons/favicon.ico?v=3",
   "./assets/icons/icon-16.png?v=3",
@@ -59,7 +68,9 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || url.pathname.includes("/api/pdf/")) return;
+  if (url.origin !== self.location.origin
+    || url.pathname.includes("/api/pdf/")
+    || url.pathname.toLowerCase().endsWith(".pdf")) return;
 
   const networkFirst = request.mode === "navigate"
     || url.pathname.endsWith("/books.json")
