@@ -208,3 +208,10 @@ test("the site defaults to light and preserves an explicit saved theme", async (
   assert.ok(app.includes('const isDarkTheme=()=>document.documentElement.dataset.theme==="dark"'));
   assert.ok(!app.includes("document.documentElement.dataset.theme!==\"light\"&&systemTheme.matches"));
 });
+
+test("number and date formatting explicitly uses Latin digits", async () => {
+  const app=await readFile(new URL("../js/app.js",import.meta.url),"utf8");
+  assert.ok(app.includes('toLocaleString("en-US-u-nu-latn")'));
+  assert.ok(app.includes('toLocaleDateString("en-US-u-nu-latn")'));
+  assert.ok(!app.includes('toLocaleDateString("ar")'));
+});

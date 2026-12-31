@@ -449,7 +449,7 @@ function onceShelfVisible(shelf) {
 }
 
 function buildHomeExtras(books) {
-  const nf=(n)=>n.toLocaleString("en-US");
+  const nf=(n)=>n.toLocaleString("en-US-u-nu-latn");
   const observe=(element,callback)=>{
     if(!element) return;
     if(!("IntersectionObserver" in window)){callback();return;}
@@ -845,7 +845,7 @@ async function renderOfflineBooks() {
       const metadata=catalogBook?bookMetadataParts(catalogBook).map(escapeHTML).join(" · "):"";
       const savedDate=book.savedAt?new Date(book.savedAt):null;
       const savedDateLabel=savedDate&&!Number.isNaN(savedDate.getTime())
-        ? savedDate.toLocaleDateString("ar")
+        ? savedDate.toLocaleDateString("en-US-u-nu-latn")
         : "";
       return `
       <article class="offline-book-card">
