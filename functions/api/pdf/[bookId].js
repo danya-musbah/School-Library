@@ -20,14 +20,16 @@ function googleErrorMessage(status) {
 const metadataCache = new Map();
 const METADATA_CACHE_TTL = 60_000;
 
-async function fetchMetadata(request, pathname) {
+async function fetchMetadata(request, pathname, env) {
   const url = new URL(pathname, request.url);
   const key = url.href;
   const cached = metadataCache.get(key);
   if (cached?.expiresAt > Date.now()) return cached.response.clone();
   if (cached?.pending) return (await cached.pending).clone();
 
-  const pending = fetch(url).then((response) => {
+  const pending = (env?.ASSETS?.fetch
+    ? env.ASSETS.fetch(new Request(url))
+    : fetch(url)).then((response) => {
     if (response.ok) {
       metadataCache.set(key, { response:response.clone(), expiresAt:Date.now()+METADATA_CACHE_TTL });
     } else {
@@ -42,7 +44,7 @@ async function fetchMetadata(request, pathname) {
   return pending;
 }
 
-export async function onRequestGet({ request, params }) {
+export async function onRequestGet({ request, params, env }) {
   const bookId = String(params.bookId || "");
   if (!/^[a-zA-Z0-9_-]+$/.test(bookId)) {
     return jsonError("معرّف الكتاب غير صالح.", 400);
@@ -54,7 +56,7 @@ export async function onRequestGet({ request, params }) {
   if (syntheticId) {
     let inventoryResponse;
     try {
-      inventoryResponse = await fetchMetadata(request, "/drive-files.json");
+      inventoryResponse = await fetchMetadata(request, "/drive-files.json", env);
     } catch (error) {
       console.error("Could not load the Drive allowlist for a metadata-free PDF.", { bookId, error });
       return jsonError("تعذر التحقق من وجود ملف الكتاب في جرد Google Drive.", 503);
@@ -82,7 +84,7 @@ export async function onRequestGet({ request, params }) {
   } else {
     let catalogResponse;
     try {
-      catalogResponse = await fetchMetadata(request, "/books.json");
+      catalogResponse = await fetchMetadata(request, "/books.json", env);
     } catch (error) {
       console.error("Could not load the catalog for a PDF request.", { bookId, error });
       return jsonError("تعذر تحميل بيانات فهرس الكتب.", 503);

@@ -32,6 +32,7 @@ test("the PDF proxy forwards Range and rejects non-PDF upstream responses", asyn
       status:200,
       headers:{ "Content-Type":"text/html" }
     });
+
   }, () => onRequestGet({
     request:request(listedBook.id, { Range:"bytes=0-4" }),
     params:{ bookId:listedBook.id }
@@ -42,6 +43,43 @@ test("the PDF proxy forwards Range and rejects non-PDF upstream responses", asyn
   assert.equal(upstreamRequest.url.searchParams.get("id"), listedBook.fileId);
   assert.equal(upstreamRequest.headers.get("Range"), "bytes=0-4");
   assert.equal(upstreamRequest.redirect, "follow");
+});
+
+test("PDF proxy reads catalog metadata through the Pages ASSETS binding", async () => {
+  let assetRequests = 0;
+  let catalogFetches = 0;
+  const env = {
+    ASSETS:{
+      fetch:async(input)=>{
+        assetRequests++;
+        assert.equal(new URL(input.url).pathname,"/books.json");
+        return new Response(JSON.stringify(catalog), {
+          headers:{ "Content-Type":"application/json" }
+        });
+      }
+    }
+  };
+  const response = await withFetch(async (input) => {
+    const url = new URL(input);
+    if (url.pathname === "/books.json") {
+      catalogFetches++;
+      throw new Error("Catalog metadata must use the ASSETS binding.");
+    }
+    return new Response("<html>sign-in required</html>", {
+      status:200,
+      headers:{ "Content-Type":"text/html" }
+    });
+  }, () => onRequestGet({
+    request:new Request(`https://assets-binding-test.example/api/pdf/${listedBook.id}`, {
+      headers:{ Range:"bytes=0-4" }
+    }),
+    params:{ bookId:listedBook.id },
+    env
+  }));
+
+  assert.equal(response.status, 502);
+  assert.equal(assetRequests, 1);
+  assert.equal(catalogFetches, 0);
 });
 
 test("Google Drive permission and rate-limit statuses remain distinguishable", async () => {
