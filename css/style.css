@@ -848,6 +848,8 @@ header,main,footer{max-width:100%}
 .offline-book-card h2{margin:0 0 8px;color:var(--teal);font:600 18px/1.5 "Cairo","Segoe UI",sans-serif;overflow-wrap:anywhere}
 .offline-book-card p{margin:0 0 12px;color:var(--color-text-secondary);font-size:13px}
 .offline-book-actions{display:flex;flex-wrap:wrap;gap:8px}
+.active-download{border-color:color-mix(in srgb,var(--color-gold) 45%,var(--line));background:color-mix(in srgb,var(--color-gold) 7%,var(--surface))}
+.active-download .offline-progress{width:100%;height:14px;margin:10px 0}
 .offline-progress{display:block;width:min(100%,420px);height:12px;margin:12px 0;accent-color:var(--teal)}
 .offline-progress[hidden]{display:none}
 .detail-info .offline-help{margin:12px 0}

@@ -4,7 +4,7 @@ import { blobToUint8Array, validatePDFBlob } from "./pdf-validation.js";
 import { isStandaloneMode, supportsIOSInstallGuide } from "./pwa-state.js";
 
 const main = document.querySelector("#main");
-const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map(), activeDownloads:new Set() };
+const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map(), activeDownloads:new Map() };
 let pdfjsPromise;
 const PDF_RANGE_CHUNK_SIZE = 524288;
 
@@ -177,11 +177,12 @@ function formatBytes(bytes) {
   return `${value.toFixed(1)} ${units[unit]}`;
 }
 
-async function fetchCompletePDF(url, onProgress) {
+async function fetchCompletePDF(url, onProgress, signal) {
   let response;
   try {
-    response = await fetch(url, { cache:"no-store" });
+    response = await fetch(url, { cache:"no-store", signal });
   } catch (error) {
+    if (error?.name==="AbortError") throw error;
     throw new Error("تعذّر الاتصال بخادم الكتب. تحقق من الإنترنت أو حاول لاحقاً.");
   }
 
@@ -224,6 +225,7 @@ async function fetchCompletePDF(url, onProgress) {
         onProgress(received, total);
       }
     } catch (error) {
+      if (error?.name==="AbortError") throw error;
       await reader.cancel().catch((cancelError) => console.warn("Could not cancel an incomplete PDF download.", cancelError));
       throw new Error("انقطع تنزيل الكتاب قبل اكتماله؛ لم يُحفظ الملف.");
     }
@@ -693,7 +695,9 @@ async function downloadOfflineBook(book) {
   const status=main.querySelector("#offline-download-status");
   const progress=main.querySelector("#offline-download-progress");
   if (state.activeDownloads.has(book.id)) return;
-  state.activeDownloads.add(book.id);
+  const controller=new AbortController();
+  const active={ controller, book, received:0, total:null, status:"جارٍ تنزيل ملف PDF…" };
+  state.activeDownloads.set(book.id,active);
   if (button) button.disabled=true;
   if (progress) {
     progress.hidden=false;
@@ -719,11 +723,17 @@ async function downloadOfflineBook(book) {
     }
 
     const blob=await fetchCompletePDF(pdfURL(book),(received,total)=>{
+      active.received=received;
+      active.total=total;
+      active.status=total
+        ? `جارٍ التنزيل: ${Math.min(100,Math.round(received/total*100))}%`
+        : `جارٍ التنزيل: ${formatBytes(received)}`;
+      updateActiveDownloadUI(book.id);
       if (progress && total) progress.value=Math.min(100,received/total*100);
       if (status) status.textContent=total
         ? `جارٍ التنزيل: ${Math.min(100,Math.round(received/total*100))}%`
         : `جارٍ التنزيل: ${formatBytes(received)}`;
-    });
+    },controller.signal);
     const stored=await saveOfflineBook(book,blob);
     await validatePDFBlob(stored.blob);
     if (progress) progress.value=100;
@@ -734,6 +744,11 @@ async function downloadOfflineBook(book) {
       button.disabled=true;
     }
   } catch(error) {
+    if (error?.name==="AbortError") {
+      if (status) status.textContent="تم إيقاف التنزيل.";
+      toast("تم إيقاف التنزيل.");
+      return;
+    }
     console.warn("Offline PDF download did not complete.", { bookId:book.id, error });
     if (progress) progress.hidden=true;
     if (status) status.textContent=error instanceof Error
@@ -742,8 +757,30 @@ async function downloadOfflineBook(book) {
     toast(status?.textContent || "تعذّر حفظ الكتاب دون اتصال.", "error");
   } finally {
     state.activeDownloads.delete(book.id);
+    if (getHashRoute().name==="offline") await renderOfflineBooks();
+    else updateActiveDownloadUI(book.id);
     if (button && !button.textContent.includes("تم الحفظ")) button.disabled=false;
   }
+
+}
+
+function updateActiveDownloadUI(bookId) {
+  const active=state.activeDownloads.get(bookId);
+  const card=[...document.querySelectorAll("[data-active-download]")]
+    .find((element)=>element.dataset.activeDownload===bookId);
+  if (!card) return;
+  const status=card.querySelector("[data-active-download-status]");
+  const progress=card.querySelector("[data-active-download-progress]");
+  if (status) status.textContent=active?.status||"جارٍ التنزيل…";
+  if (progress && active?.total) progress.value=Math.min(100,active.received/active.total*100);
+}
+
+function cancelActiveDownload(bookId) {
+  const active=state.activeDownloads.get(bookId);
+  if (!active) return;
+  active.status="جارٍ إيقاف التنزيل…";
+  updateActiveDownloadUI(bookId);
+  active.controller.abort();
 }
 
 async function renderOfflineBooks() {
@@ -782,11 +819,22 @@ async function renderOfflineBooks() {
       }
     }
     if (storage) storage.textContent=usageText;
-    if (!books.length) {
+    const activeMarkup=[...state.activeDownloads.values()].map(({book,received,total,status})=>`
+      <article class="offline-book-card active-download" data-active-download="${escapeHTML(book.id)}">
+        <div class="offline-book-info">
+          <h2>${escapeHTML(book.title)}</h2>
+          <p class="offline-book-storage" data-active-download-status>${escapeHTML(status)}</p>
+          <progress class="offline-progress" data-active-download-progress max="100" value="${total?Math.min(100,received/total*100):0}" aria-label="تقدم تنزيل ${escapeHTML(book.title)}"></progress>
+          <div class="offline-book-actions">
+            <button class="button secondary" type="button" data-cancel-download="${escapeHTML(book.id)}">إيقاف التنزيل</button>
+          </div>
+        </div>
+      </article>`).join("");
+    if (!books.length && !state.activeDownloads.size) {
       list.innerHTML=`<div class="empty-state"><strong>لا توجد كتب محفوظة بعد</strong><p>افتح تفاصيل أي كتاب واختر «تنزيل للقراءة دون اتصال».</p><a class="button" href="#/catalog">تصفّح الرفوف</a></div>`;
       return;
     }
-    list.innerHTML=books.map((book)=>{
+    list.innerHTML=activeMarkup+books.map((book)=>{
       const catalogBook=book.catalogBook;
       const coverBook={
         ...(catalogBook||{}),
@@ -813,6 +861,9 @@ async function renderOfflineBooks() {
         </div>
       </article>`;
     }).join("");
+    list.querySelectorAll("[data-cancel-download]").forEach((button)=>{
+      button.addEventListener("click",()=>cancelActiveDownload(button.dataset.cancelDownload));
+    });
     list.querySelectorAll("[data-delete-offline]").forEach((button)=>{
       button.addEventListener("click",async()=>{
         button.disabled=true;
@@ -907,6 +958,7 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
   let scale=1;
   let fitMode="page";
   let renderVersion=0;
+  let offlineObjectURL=null;
   let lastWheelTime=0;
   let wheelDelta=0;
   let pointerStart=null;
@@ -929,6 +981,7 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
     rangeControllers.forEach((controller)=>controller.abort());
     rangeControllers.clear();
     loadingTask?.destroy().catch((error)=>console.warn("Could not stop the PDF loading task.",error));
+    if(offlineObjectURL) URL.revokeObjectURL(offlineObjectURL);
     pdf?.destroy().catch((error)=>console.warn("Could not close the PDF document.",error));
   };
   state.readerCleanup=cleanup;
@@ -978,7 +1031,17 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
     const pdfjs=await getPDFJS();
     if (offlineBlob) {
       status.textContent="جارٍ فتح النسخة المحفوظة على هذا الجهاز…";
-      loadingTask=pdfjs.getDocument({ data:await blobToUint8Array(offlineBlob) });
+      if (typeof URL.createObjectURL==="function") {
+        try {
+          offlineObjectURL=URL.createObjectURL(offlineBlob);
+          loadingTask=pdfjs.getDocument({ url:offlineObjectURL });
+        } catch(error) {
+          console.warn("Could not use an object URL for the saved PDF; using Blob conversion.", error);
+          loadingTask=pdfjs.getDocument({ data:await blobToUint8Array(offlineBlob) });
+        }
+      } else {
+        loadingTask=pdfjs.getDocument({ data:await blobToUint8Array(offlineBlob) });
+      }
     } else {
       if(localPDFPath(book)){
         status.textContent="جارٍ تحميل ملف الكتاب من الموقع…";

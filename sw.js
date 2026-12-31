@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "pioneers-library-";
-const CACHE_NAME = `${CACHE_PREFIX}v34`;
+const CACHE_NAME = `${CACHE_PREFIX}v35`;
 const CORE_ASSETS = [
   "./",
   "./index.html",
