@@ -191,3 +191,12 @@ test("dark theme uses the restrained nighttime palette with warm lamp glows", as
   assert.ok(!stylesheet.includes("rgba(242,201,109"));
   assert.ok(!stylesheet.includes("rgba(214,166,76"));
 });
+
+test("the site defaults to light and preserves an explicit saved theme", async () => {
+  const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
+  const app=await readFile(new URL("../js/app.js",import.meta.url),"utf8");
+  assert.match(html,/localStorage\.getItem\("theme"\)/);
+  assert.match(html,/savedTheme==="dark"\|\|savedTheme==="light"\?savedTheme:"light"/);
+  assert.ok(app.includes('const isDarkTheme=()=>document.documentElement.dataset.theme==="dark"'));
+  assert.ok(!app.includes("document.documentElement.dataset.theme!==\"light\"&&systemTheme.matches"));
+});

@@ -1226,9 +1226,7 @@ async function init() {
   if(savedTheme==="dark"||savedTheme==="light") document.documentElement.dataset.theme=savedTheme;
   const themeToggles=document.querySelectorAll("[data-theme-toggle]");
   const header=document.querySelector("#top");
-  const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
-  const isDarkTheme=()=>document.documentElement.dataset.theme==="dark"
-    ||(document.documentElement.dataset.theme!=="light"&&systemTheme.matches);
+  const isDarkTheme=()=>document.documentElement.dataset.theme==="dark";
   const installButtons=document.querySelectorAll("[data-install-button]");
   const standaloneQuery=window.matchMedia("(display-mode: standalone)");
   const hideInstallButtons=()=>installButtons.forEach((button)=>{button.hidden=true;});
@@ -1269,11 +1267,6 @@ async function init() {
     if(supportsIOSInstallGuide(window)||/Android/i.test(navigator.userAgent)) showInstallDialog();
   });
   document.querySelector("#close-install-dialog")?.addEventListener("click",()=>document.querySelector("#install-dialog")?.close());
-  systemTheme.addEventListener("change",()=>{
-    const preference=readLocalPreference("theme");
-    if(preference!=="dark"&&preference!=="light") updateThemeLabel();
-  });
-
   window.addEventListener("appinstalled",()=>{
     installPrompt=null;
     hideInstallButtons();
