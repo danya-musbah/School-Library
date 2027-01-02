@@ -373,7 +373,10 @@ async function fetchPDFRange(url, begin, end, signal, expectedLength = null) {
   });
   if (!response.ok) throw await pdfResponseError(response);
   if (response.status !== 206) {
-    throw new Error("لم يُرجع مصدر الكتاب نطاق PDF جزئياً؛ أُوقف التحميل لتجنّب تنزيل الملف كاملاً.");
+    await response.body?.cancel();
+    const error = new Error("لم يُرجع مصدر الكتاب نطاق PDF جزئياً؛ أُوقف التحميل لتجنّب تنزيل الملف كاملاً.");
+    error.code = "PDF_RANGE_NOT_SUPPORTED";
+    throw error;
   }
   const contentType = (response.headers.get("Content-Type") || "").toLowerCase();
   if (!contentType.includes("application/pdf") && !contentType.includes("application/octet-stream")) {
@@ -840,8 +843,10 @@ async function downloadOfflineBook(book) {
 
     const partial=await getPartialDownload(book.id);
     const rangeDownload=!localPDFPath(book);
-    const blob=rangeDownload
-      ? await fetchRangeDownload(pdfURL(book),(received,total)=>{
+    let blob;
+    try {
+      blob=rangeDownload
+        ? await fetchRangeDownload(pdfURL(book),(received,total)=>{
           active.received=received;
           active.total=total;
           active.status=`جارٍ استئناف التنزيل: ${Math.min(100,Math.round(received/total*100))}%`;
@@ -849,18 +854,32 @@ async function downloadOfflineBook(book) {
           if(progress&&total) progress.value=Math.min(100,received/total*100);
           if(status) status.textContent=active.status;
         },controller.signal,book.id,partial)
-      : await fetchCompletePDF(pdfURL(book),(received,total)=>{
-      active.received=received;
-      active.total=total;
-      active.status=total
-        ? `جارٍ التنزيل: ${Math.min(100,Math.round(received/total*100))}%`
-        : `جارٍ التنزيل: ${formatBytes(received)}`;
-      updateActiveDownloadUI(book.id);
-      if (progress && total) progress.value=Math.min(100,received/total*100);
-      if (status) status.textContent=total
-        ? `جارٍ التنزيل: ${Math.min(100,Math.round(received/total*100))}%`
-        : `جارٍ التنزيل: ${formatBytes(received)}`;
-    },controller.signal);
+        : await fetchCompletePDF(pdfURL(book),(received,total)=>{
+        active.received=received;
+        active.total=total;
+        active.status=total
+          ? `جارٍ التنزيل: ${Math.min(100,Math.round(received/total*100))}%`
+          : `جارٍ التنزيل: ${formatBytes(received)}`;
+        updateActiveDownloadUI(book.id);
+        if (progress && total) progress.value=Math.min(100,received/total*100);
+        if (status) status.textContent=total
+          ? `جارٍ التنزيل: ${Math.min(100,Math.round(received/total*100))}%`
+          : `جارٍ التنزيل: ${formatBytes(received)}`;
+      },controller.signal);
+    } catch(error) {
+      if (!rangeDownload || error?.code !== "PDF_RANGE_NOT_SUPPORTED") throw error;
+      if (status) status.textContent="المصدر لا يدعم التنزيل الجزئي؛ جارٍ تنزيل الملف كاملاً…";
+      blob=await fetchCompletePDF(pdfURL(book),(received,total)=>{
+        active.received=received;
+        active.total=total;
+        active.status=total
+          ? `جارٍ التنزيل الكامل: ${Math.min(100,Math.round(received/total*100))}%`
+          : `جارٍ التنزيل الكامل: ${formatBytes(received)}`;
+        updateActiveDownloadUI(book.id);
+        if (progress && total) progress.value=Math.min(100,received/total*100);
+        if (status) status.textContent=active.status;
+      },controller.signal);
+    }
     const stored=await saveOfflineBook(book,blob);
     await validateSavedPDF(stored.blob);
     await deletePartialDownload(book.id);

@@ -82,6 +82,47 @@ test("PDF proxy reads catalog metadata through the Pages ASSETS binding", async 
   assert.equal(catalogFetches, 0);
 });
 
+test("PDF proxy falls back to the origin when the Pages ASSETS binding cannot load the catalog", async () => {
+  let assetRequests = 0;
+  let originCatalogRequests = 0;
+  const env = {
+    ASSETS:{
+      fetch:async()=>{
+        assetRequests++;
+        return new Response("not found", { status:404 });
+      }
+    }
+  };
+  const response = await withFetch(async (input, init) => {
+    const url = new URL(input);
+    if (url.pathname === "/books.json") {
+      originCatalogRequests++;
+      return new Response(JSON.stringify(catalog), {
+        headers:{ "Content-Type":"application/json" }
+      });
+    }
+    assert.equal(new Headers(init.headers).get("Range"), "bytes=0-4");
+    return new Response(new Uint8Array([37,80,68,70,45]), {
+      status:206,
+      headers:{
+        "Content-Type":"application/pdf",
+        "Content-Range":"bytes 0-4/100",
+        "Content-Length":"5"
+      }
+    });
+  }, () => onRequestGet({
+    request:new Request(`https://assets-fallback.example/api/pdf/${listedBook.id}`, {
+      headers:{ Range:"bytes=0-4" }
+    }),
+    params:{ bookId:listedBook.id },
+    env
+  }));
+
+  assert.equal(response.status, 206);
+  assert.equal(assetRequests, 1);
+  assert.equal(originCatalogRequests, 1);
+});
+
 test("Google Drive permission and rate-limit statuses remain distinguishable", async () => {
   for (const [status, message] of [
     [403, /صلاحيات Google Drive/],

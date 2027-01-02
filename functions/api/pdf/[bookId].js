@@ -27,9 +27,22 @@ async function fetchMetadata(request, pathname, env) {
   if (cached?.expiresAt > Date.now()) return cached.response.clone();
   if (cached?.pending) return (await cached.pending).clone();
 
-  const pending = (env?.ASSETS?.fetch
-    ? env.ASSETS.fetch(new Request(url))
-    : fetch(url)).then((response) => {
+  const fetchAsset = async () => {
+    if (env?.ASSETS?.fetch) {
+      try {
+        const response = await env.ASSETS.fetch(new Request(url));
+        if (response.ok) return response;
+        console.warn("The Pages ASSETS binding returned a non-success metadata response.", {
+          pathname,
+          status:response.status
+        });
+      } catch (error) {
+        console.warn("The Pages ASSETS binding could not load metadata.", { pathname, error });
+      }
+    }
+    return fetch(url);
+  };
+  const pending = fetchAsset().then((response) => {
     if (response.ok) {
       metadataCache.set(key, { response:response.clone(), expiresAt:Date.now()+METADATA_CACHE_TTL });
     } else {
