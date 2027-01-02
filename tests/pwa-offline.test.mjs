@@ -152,6 +152,22 @@ test("PDF actions use browser navigation on iOS and direct download anchors else
   assert.equal(anchor.download,"book.pdf");
 });
 
+test("catalog URL candidates cover module, PWA location, and root paths", async () => {
+  const source=await readFile(new URL("../js/app.js",import.meta.url),"utf8");
+  assert.ok(source.includes('new URL(`../${filename}`,import.meta.url)'));
+  assert.ok(source.includes('new URL(`./${filename}`,location.href)'));
+  assert.ok(source.includes('new URL(`/${filename}`,location.origin)'));
+  assert.ok(source.includes('readJSONWithFallback(catalogURLCandidates("books.json"), "فهرس الكتب")'));
+});
+
+test("actual download URL bypasses the catalog-dependent PDF proxy for Drive books", async () => {
+  const source=await readFile(new URL("../js/app.js",import.meta.url),"utf8");
+  assert.ok(source.includes('new URL("https://drive.usercontent.google.com/download")'));
+  assert.ok(source.includes('url.searchParams.set("id",fileId)'));
+  assert.ok(source.includes('url.searchParams.set("export","download")'));
+  assert.ok(source.includes('url.searchParams.set("confirm","t")'));
+});
+
 test("manifest has the requested identity, standalone scope, and existing icon files", async () => {
   const manifest=JSON.parse(await readFile(new URL("../manifest.json",import.meta.url),"utf8"));
   const html=await readFile(new URL("../index.html",import.meta.url),"utf8");

@@ -127,9 +127,64 @@ function catalogWarningMarkup() {
 }
 
 async function readJSON(url, label) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${label}: HTTP ${response.status}`);
-  return response.json();
+  let response;
+  try {
+    response=await fetch(url,{ cache:"no-store" });
+  } catch(error) {
+    const failure=new Error(`${label}: تعذّر الاتصال بالمسار ${url.href}`);
+    failure.cause=error;
+    failure.url=url.href;
+    throw failure;
+  }
+  if (!response.ok) {
+    const failure=new Error(`${label}: HTTP ${response.status} ${response.statusText || ""}`.trim());
+    failure.url=url.href;
+    failure.status=response.status;
+    failure.statusText=response.statusText;
+    throw failure;
+  }
+  const contentType=response.headers.get("Content-Type") || "";
+  if (!contentType.includes("application/json") && !contentType.includes("+json")) {
+    const failure=new Error(`${label}: استجابة غير JSON (${contentType || "بدون Content-Type"})`);
+    failure.url=url.href;
+    failure.status=response.status;
+    failure.contentType=contentType;
+    throw failure;
+  }
+  try {
+    return await response.json();
+  } catch(error) {
+    const failure=new Error(`${label}: تعذّر تحليل JSON من ${url.href}`);
+    failure.cause=error;
+    failure.url=url.href;
+    failure.status=response.status;
+    throw failure;
+  }
+}
+
+async function readJSONWithFallback(urls, label) {
+  let lastError;
+  for (const url of urls) {
+    try {
+      return await readJSON(url,label);
+    } catch(error) {
+      lastError=error;
+      console.warn(`${label}: فشل المسار البديل`, {
+        url:url.href,
+        status:error?.status,
+        contentType:error?.contentType,
+        error
+      });
+    }
+  }
+  throw lastError || new Error(`${label}: لا توجد مسارات متاحة.`);
+}
+
+function catalogURLCandidates(filename) {
+  const moduleURL=new URL(`../${filename}`,import.meta.url);
+  const locationURL=new URL(`./${filename}`,location.href);
+  const rootURL=new URL(`/${filename}`,location.origin);
+  return [...new Map([moduleURL,locationURL,rootURL].map((url)=>[url.href,url])).values()];
 }
 
 function unavailableDriveBook(file, index) {
@@ -156,8 +211,8 @@ function unavailableDriveBook(file, index) {
 
 async function loadBooks() {
   const [booksResult, driveResult] = await Promise.allSettled([
-    readJSON(new URL("../books.json", import.meta.url), "فهرس الكتب"),
-    readJSON(new URL("../drive-files.json", import.meta.url), "جرد ملفات الكتب")
+    readJSONWithFallback(catalogURLCandidates("books.json"), "فهرس الكتب"),
+    readJSONWithFallback(catalogURLCandidates("drive-files.json"), "جرد ملفات الكتب")
   ]);
   let books = [];
   let inventory = null;
@@ -251,8 +306,18 @@ function pdfURL(book) {
 }
 
 function pdfDownloadURL(book) {
-  const url=pdfURL(book);
-  return `${url}${url.includes("?")?"&":"?"}download=1`;
+  const localPDF=localPDFPath(book);
+  if(localPDF) {
+    const url=pdfURL(book);
+    return `${url}${url.includes("?")?"&":"?"}download=1`;
+  }
+  const fileId=String(book.fileId || "").trim();
+  if(!/^[A-Za-z0-9_-]{20,}$/.test(fileId)) return pdfURL(book);
+  const url=new URL("https://drive.usercontent.google.com/download");
+  url.searchParams.set("id",fileId);
+  url.searchParams.set("export","download");
+  url.searchParams.set("confirm","t");
+  return url.href;
 }
 
 function formatBytes(bytes) {
@@ -781,18 +846,12 @@ async function renderDetails(id) {
   const showTerm=term && metadata.includes(term);
   const showType=type && !normalize(book.title).includes(normalize(type));
   let savedBook=null;
-  let partialDownload=null;
   try {
     savedBook=await getOfflineBook(book.id);
     if (savedBook) await validateSavedPDF(savedBook.blob);
   } catch(error) {
     console.error("Could not verify the saved PDF for this book.", { bookId:book.id, error });
     savedBook=null;
-  }
-  try {
-    partialDownload=await getPartialDownload(book.id);
-  } catch(error) {
-    console.warn("Could not check for a resumable PDF download.", { bookId:book.id,error });
   }
   const previewURL=bookPreviewURL(book);
   main.innerHTML=`
@@ -810,7 +869,7 @@ async function renderDetails(id) {
         <div class="detail-actions">
           ${previewURL?`<a class="open-book-button" href="#/read/${encodeURIComponent(book.id)}" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}
           ${previewURL?`<button class="button" id="download-book" type="button" data-book-id="${escapeHTML(book.id)}">تنزيل الكتاب</button>`:""}
-          ${savedBook?`<a class="button secondary" href="#/offline-read/${encodeURIComponent(book.id)}">فتح النسخة المحفوظة دون اتصال</a>`:previewURL?`<button class="button secondary" id="download-offline" type="button" data-book-id="${escapeHTML(book.id)}">${partialDownload?"استئناف الحفظ دون اتصال":"حفظ للقراءة دون اتصال"}</button>`:`<p class="offline-help">لا يتوفر لهذا الكتاب مصدر PDF مباشر قابل للتنزيل.</p>`}
+          ${savedBook?`<a class="button secondary" href="#/offline-read/${encodeURIComponent(book.id)}">فتح النسخة المحفوظة دون اتصال</a>`:""}
         </div>
         <p id="offline-download-status" class="offline-help" role="status" aria-live="polite"></p>
         <progress id="offline-download-progress" class="offline-progress" max="100" value="0" aria-label="تقدم تنزيل الكتاب" hidden></progress>
@@ -818,7 +877,6 @@ async function renderDetails(id) {
     </div>`;
   bindCoverErrors(main);
   main.querySelector("#download-book")?.addEventListener("click",()=>downloadBook(book));
-  main.querySelector("#download-offline")?.addEventListener("click",()=>downloadOfflineBook(book));
 }
 
 function downloadBook(book) {
@@ -1025,7 +1083,7 @@ async function renderOfflineBooks() {
         </div>
       </article>`).join("");
     if (!books.length && !state.activeDownloads.size) {
-      list.innerHTML=`<div class="empty-state"><strong>لا توجد كتب محفوظة بعد</strong><p>افتح تفاصيل أي كتاب واختر «حفظ للقراءة دون اتصال».</p><a class="button" href="#/catalog">تصفّح الرفوف</a></div>`;
+      list.innerHTML=`<div class="empty-state"><strong>لا توجد كتب محفوظة بعد</strong><p>تظهر هنا النسخ المحفوظة سابقاً للقراءة دون اتصال.</p><a class="button" href="#/catalog">تصفّح الرفوف</a></div>`;
       return;
     }
     list.innerHTML=activeMarkup+books.map((book)=>{
@@ -1212,6 +1270,18 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
     });
     cleanup();
     status.dataset.loading="false";
+    status.textContent="جارٍ فتح الملف في المتصفح…";
+    cleanup();
+    try {
+      openPDFInBrowser(pdfURL(book),window);
+      return;
+    } catch(error) {
+      console.error("Could not open the PDF fallback in a browser.", {
+        bookId:book.id,
+        url:pdfURL(book),
+        error
+      });
+    }
     status.textContent="تعذّر تحميل الكتاب.";
     stage.innerHTML=`<div class="error-state"><strong>تعذّر فتح ملف PDF</strong><p>${escapeHTML(message)}</p><p>لم يُحذف الكتاب من الفهرس.</p><button class="button" id="reader-retry" type="button">إعادة المحاولة</button> <a class="button secondary" id="reader-browser" href="${escapeHTML(pdfURL(book))}" target="_blank" rel="noopener noreferrer">فتح في المتصفح</a> <a class="button secondary" href="#/catalog">العودة إلى المكتبة</a></div>`;
     stage.querySelector("#reader-retry")?.addEventListener("click",()=>{
