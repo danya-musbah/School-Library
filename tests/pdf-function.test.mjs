@@ -185,6 +185,7 @@ test("previous login-required status is rechecked against Drive and downloads us
         "Accept-Ranges":"bytes"
       }
     });
+
   }, () => onRequestGet({
     request:new Request(`https://library.example/api/pdf/${restrictedBook.id}?download=1`, {
       headers:{ Range:"bytes=0-4" }
@@ -197,6 +198,29 @@ test("previous login-required status is rechecked against Drive and downloads us
   assert.match(response.headers.get("Content-Disposition"), /^attachment;/);
   assert.match(response.headers.get("Content-Disposition"), /filename\*=UTF-8''/);
   assert.equal(response.headers.get("Accept-Ranges"), "bytes");
+});
+
+test("download query produces attachment disposition while inline requests remain inline", async () => {
+  await withFetch(async (input) => {
+    if (new URL(input).pathname === "/books.json") {
+      return new Response(JSON.stringify(catalog), { headers:{ "Content-Type":"application/json" } });
+    }
+    return new Response(new Uint8Array([37,80,68,70,45]), {
+      status:200,
+      headers:{ "Content-Type":"application/pdf","Content-Length":"5" }
+    });
+  }, async () => {
+    const download=await onRequestGet({
+      request:new Request(`https://library.example/api/pdf/${listedBook.id}?download=1`),
+      params:{ bookId:listedBook.id }
+    });
+    const inline=await onRequestGet({
+      request:new Request(`https://library.example/api/pdf/${listedBook.id}`),
+      params:{ bookId:listedBook.id }
+    });
+    assert.match(download.headers.get("Content-Disposition"),/^attachment;/);
+    assert.equal(inline.headers.get("Content-Disposition"),"inline");
+  });
 });
 
 test("repeated page-range requests reuse the validated catalog metadata", async () => {

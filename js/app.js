@@ -2,9 +2,10 @@ import { validateBooks, validateDriveFiles, reconcileDriveBooks, escapeHTML, nor
 import { getOfflineBook, saveOfflineBook, deleteOfflineBook, listOfflineBooks } from "./offline-books.js";
 import { blobToUint8Array, validatePDFBlob } from "./pdf-validation.js";
 import { isStandaloneMode, supportsIOSInstallGuide } from "./pwa-state.js";
+import { isIOSLike, openPDFInBrowser, startPDFDownload } from "./pdf-actions.js";
 
 const main = document.querySelector("#main");
-const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map(), activeDownloads:new Map() };
+const state = { books:[], catalogView:"shelves", readerCleanup:null, catalogWarning:null, failedBooks:new Map(), activeDownloads:new Map(), actualDownloads:new Set() };
 let pdfjsPromise;
 const PDF_RANGE_CHUNK_SIZE = 524288;
 const PARTIAL_CACHE_NAME = "pioneers-library-partials-v1";
@@ -249,6 +250,11 @@ function pdfURL(book) {
     : new URL(`../api/pdf/${encodeURIComponent(book.id)}`,import.meta.url).href;
 }
 
+function pdfDownloadURL(book) {
+  const url=pdfURL(book);
+  return `${url}${url.includes("?")?"&":"?"}download=1`;
+}
+
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes < 0) return "غير معروف";
   if (bytes < 1024) return `${bytes} بايت`;
@@ -406,6 +412,10 @@ function bookPreviewURL(book) {
   return /^[A-Za-z0-9_-]{20,}$/.test(book.fileId || "")
     ? `https://drive.google.com/file/d/${encodeURIComponent(book.fileId)}/preview`
     : "";
+}
+
+function openPDFBrowser(book) {
+  openPDFInBrowser(pdfURL(book), window);
 }
 
 function availabilityMarkup(book) {
@@ -737,7 +747,7 @@ function applyCatalogFilters() {
         <a class="catalog-grid-cover ${book.cover?"has-cover":""}" href="#/book/${encodeURIComponent(book.id)}" aria-label="تفاصيل ${escapeHTML(book.title)}">
           ${coverMarkup(book)}
         </a>
-        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3>${metadata?`<p>${metadata}</p>`:""}${availabilityMarkup(book)}<div class="card-actions">${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}</div></div>
+        <div class="catalog-grid-info"><h3><a href="#/book/${encodeURIComponent(book.id)}">${escapeHTML(book.title)}</a></h3>${metadata?`<p>${metadata}</p>`:""}${availabilityMarkup(book)}<div class="card-actions">${previewURL?`<a class="open-book-button" href="#/read/${encodeURIComponent(book.id)}" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}</div></div>
       </article>`;
     }).join("");
     bindCoverErrors(caseEl);
@@ -798,15 +808,52 @@ async function renderDetails(id) {
           <div class="info-item"><span>المصدر</span><strong>مجلد الكتب المدرسية</strong></div>
         </div>
         <div class="detail-actions">
-          ${previewURL?`<a class="open-book-button" href="${escapeHTML(previewURL)}" target="_blank" rel="noopener noreferrer" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}
-          ${savedBook?`<a class="button secondary" href="#/offline-read/${encodeURIComponent(book.id)}">فتح النسخة المحفوظة دون اتصال</a>`:previewURL?`<button class="button" id="download-offline" type="button" data-book-id="${escapeHTML(book.id)}">${partialDownload?"استئناف التنزيل":"تنزيل للقراءة دون اتصال"}</button>`:`<p class="offline-help">لا يتوفر لهذا الكتاب مصدر PDF مباشر قابل للتنزيل.</p>`}
+          ${previewURL?`<a class="open-book-button" href="#/read/${encodeURIComponent(book.id)}" aria-label="فتح الكتاب ${escapeHTML(book.title)}"><i data-lucide="book-open" class="open-book-icon" aria-hidden="true"></i><span>فتح الكتاب</span></a>`:""}
+          ${previewURL?`<button class="button" id="download-book" type="button" data-book-id="${escapeHTML(book.id)}">تنزيل الكتاب</button>`:""}
+          ${savedBook?`<a class="button secondary" href="#/offline-read/${encodeURIComponent(book.id)}">فتح النسخة المحفوظة دون اتصال</a>`:previewURL?`<button class="button secondary" id="download-offline" type="button" data-book-id="${escapeHTML(book.id)}">${partialDownload?"استئناف الحفظ دون اتصال":"حفظ للقراءة دون اتصال"}</button>`:`<p class="offline-help">لا يتوفر لهذا الكتاب مصدر PDF مباشر قابل للتنزيل.</p>`}
         </div>
         <p id="offline-download-status" class="offline-help" role="status" aria-live="polite"></p>
         <progress id="offline-download-progress" class="offline-progress" max="100" value="0" aria-label="تقدم تنزيل الكتاب" hidden></progress>
       </section>
     </div>`;
   bindCoverErrors(main);
+  main.querySelector("#download-book")?.addEventListener("click",()=>downloadBook(book));
   main.querySelector("#download-offline")?.addEventListener("click",()=>downloadOfflineBook(book));
+}
+
+function downloadBook(book) {
+  const button=main.querySelector("#download-book");
+  const status=main.querySelector("#offline-download-status");
+  if(state.actualDownloads.has(book.id)) return;
+  state.actualDownloads.add(book.id);
+  if(button) button.disabled=true;
+  try {
+    const result=startPDFDownload({
+      url:pdfDownloadURL(book),
+      filename:`${book.title}.pdf`,
+      isIOS:isIOSLike(window),
+      environment:window
+    });
+    if(result==="browser") {
+      const message=isIOSLike(window)
+        ? "تم فتح الملف في المتصفح. استخدم مشاركة أو حفظ إلى الملفات."
+        : "تم فتح الملف في المتصفح. استخدم خيارات الحفظ أو المشاركة.";
+      if(status) status.textContent=message;
+      toast(message);
+    } else {
+      const message="بدأ تنزيل الملف. إذا لم يبدأ، افتح الكتاب في المتصفح ثم استخدم الحفظ أو المشاركة.";
+      if(status) status.textContent=message;
+      toast(message);
+    }
+  } catch(error) {
+    console.error("Could not start the PDF download.", { bookId:book.id, error });
+    const message="تعذّر بدء تنزيل الكتاب. افتح الكتاب في المتصفح وحاول مرة أخرى.";
+    if(status) status.textContent=message;
+    toast(message,"error");
+  } finally {
+    state.actualDownloads.delete(book.id);
+    if(button) button.disabled=false;
+  }
 }
 
 async function downloadOfflineBook(book) {
@@ -978,7 +1025,7 @@ async function renderOfflineBooks() {
         </div>
       </article>`).join("");
     if (!books.length && !state.activeDownloads.size) {
-      list.innerHTML=`<div class="empty-state"><strong>لا توجد كتب محفوظة بعد</strong><p>افتح تفاصيل أي كتاب واختر «تنزيل للقراءة دون اتصال».</p><a class="button" href="#/catalog">تصفّح الرفوف</a></div>`;
+      list.innerHTML=`<div class="empty-state"><strong>لا توجد كتب محفوظة بعد</strong><p>افتح تفاصيل أي كتاب واختر «حفظ للقراءة دون اتصال».</p><a class="button" href="#/catalog">تصفّح الرفوف</a></div>`;
       return;
     }
     list.innerHTML=activeMarkup+books.map((book)=>{
@@ -1166,12 +1213,16 @@ async function initPDFJS(url,stage,book,offlineBlob=null) {
     cleanup();
     status.dataset.loading="false";
     status.textContent="تعذّر تحميل الكتاب.";
-    stage.innerHTML=`<div class="error-state"><strong>تعذّر فتح ملف PDF</strong><p>${escapeHTML(message)}</p><p>لم يُحذف الكتاب من الفهرس.</p><button class="button" id="reader-retry" type="button">إعادة المحاولة</button> <a class="button secondary" href="#/catalog">العودة إلى المكتبة</a></div>`;
+    stage.innerHTML=`<div class="error-state"><strong>تعذّر فتح ملف PDF</strong><p>${escapeHTML(message)}</p><p>لم يُحذف الكتاب من الفهرس.</p><button class="button" id="reader-retry" type="button">إعادة المحاولة</button> <a class="button secondary" id="reader-browser" href="${escapeHTML(pdfURL(book))}" target="_blank" rel="noopener noreferrer">فتح في المتصفح</a> <a class="button secondary" href="#/catalog">العودة إلى المكتبة</a></div>`;
     stage.querySelector("#reader-retry")?.addEventListener("click",()=>{
       cleanup();
       stage.innerHTML="";
       status.textContent="جارٍ إعادة الاتصال بمصدر الكتاب…";
       initPDFJS(url,stage,book);
+    });
+    stage.querySelector("#reader-browser")?.addEventListener("click",(event)=>{
+      event.preventDefault();
+      openPDFBrowser(book);
     });
   };
   try {

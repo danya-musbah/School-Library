@@ -10,6 +10,7 @@ import {
 } from "../js/offline-books.js";
 import { blobToArrayBuffer, blobToText, blobToUint8Array, validatePDFBlob } from "../js/pdf-validation.js";
 import { isStandaloneMode, supportsIOSInstallGuide } from "../js/pwa-state.js";
+import { isIOSLike, startPDFDownload } from "../js/pdf-actions.js";
 
 class MemoryDatabase {
   constructor() {
@@ -109,6 +110,48 @@ test("standalone and iOS install-state detection use platform capabilities", () 
   assert.equal(supportsIOSInstallGuide({ navigator:{ userAgent:"Mozilla/5.0 (Windows)", platform:"Win32" } }),false);
 });
 
+test("PDF actions use browser navigation on iOS and direct download anchors elsewhere", () => {
+  assert.equal(isIOSLike({ navigator:{ userAgent:"Mozilla/5.0 (iPhone)", platform:"iPhone" } }),true);
+  assert.equal(isIOSLike({ navigator:{ userAgent:"Mozilla/5.0 (Windows)", platform:"Win32" } }),false);
+  let assigned="";
+  let opened="";
+  const browserEnvironment={
+    navigator:{ userAgent:"Mozilla/5.0 (iPhone)", platform:"iPhone" },
+    open:(url)=>{ opened=url; return { opener:null }; },
+    location:{ assign:(url)=>{ assigned=url; } }
+  };
+  assert.equal(startPDFDownload({
+    url:"https://library.example/api/pdf/book?download=1",
+    filename:"book.pdf",
+    isIOS:true,
+    environment:browserEnvironment
+  }),"browser");
+  assert.equal(opened,"https://library.example/api/pdf/book?download=1");
+  assert.equal(assigned,"");
+
+  let clicked=false;
+  const anchor={
+    download:"",
+    href:"",
+    rel:"",
+    hidden:false,
+    click:()=>{ clicked=true; },
+    remove:()=>{}
+  };
+  const document={
+    createElement:()=>anchor,
+    body:{ append:()=>{} }
+  };
+  assert.equal(startPDFDownload({
+    url:"https://library.example/api/pdf/book?download=1",
+    filename:"book.pdf",
+    isIOS:false,
+    environment:{ document }
+  }),"download");
+  assert.equal(clicked,true);
+  assert.equal(anchor.download,"book.pdf");
+});
+
 test("manifest has the requested identity, standalone scope, and existing icon files", async () => {
   const manifest=JSON.parse(await readFile(new URL("../manifest.json",import.meta.url),"utf8"));
   const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
@@ -177,6 +220,11 @@ test("service worker waits for explicit activation and only removes its own old 
     respondWith:()=>{pdfRequestHandled=true;}
   });
   assert.equal(pdfRequestHandled,false,"PDFs must not be cached automatically by the service worker");
+  listeners.get("fetch")({
+    request:{ method:"GET", url:"https://library.example/api/pdf/test-book?download=1" },
+    respondWith:()=>{pdfRequestHandled=true;}
+  });
+  assert.equal(pdfRequestHandled,false,"PDF proxy requests must bypass the service worker");
 
   listeners.get("message")({ data:{ type:"SKIP_WAITING" } });
   assert.equal(skipWaitingCalls,1);
